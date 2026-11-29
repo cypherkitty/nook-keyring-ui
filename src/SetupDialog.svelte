@@ -106,8 +106,8 @@
 <style>
   .accounts { display: grid; gap: 7px; min-width: 0; }
   legend { margin-bottom: 8px; font-size: .85rem; font-weight: 550; }
-  .accounts label { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 10px 13px; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; }
-  .accounts label:has(:checked) { border-color: var(--signal); background: #f4ebf1; }
+  .accounts label { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 10px 13px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
+  .accounts label:has(:checked) { border-color: var(--signal); background: #eaf1ff; }
   .accounts label:focus-within { outline: 2px solid var(--signal); outline-offset: 2px; }
   .accounts label span { flex: 1; overflow-wrap: anywhere; min-width: 0; }
   input { accent-color: var(--signal); }

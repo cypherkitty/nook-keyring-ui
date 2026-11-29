@@ -19,7 +19,7 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 - **Show the gain before the click.** Pair each action with its outcome. The first makes passwords available offline here. The second gives another device an independent copy. [GOV.UK — Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/)
 - **Show progress in place.** Show the same named vault on the first device, in cloud storage and on the receiving phone. Joining adds an offline copy while the first device keeps its own. [NN/g — Visibility of System Status](https://www.nngroup.com/articles/visibility-system-status/)
 - **Use familiar labels.** Say “This device” and “Your cloud account.” Keep provider names out of the UI. [NN/g — Match Between the System and the Real World](https://www.nngroup.com/articles/match-system-real-world/)
-- **Keep the app compact.** Use a light reading surface, a plum device index and a serif heading for the current task. Omit hero images, slogans, scenario pickers, topology diagrams and separate settings lists.
+- **Keep the app compact.** Use a compact transfer tray. Keep device switching in its toolbar, show the vault and storage locations together, and put the current action directly below. Omit hero images, slogans, scenario pickers, topology diagrams and separate settings lists.
 
 ## Workspace actions and feedback
 
