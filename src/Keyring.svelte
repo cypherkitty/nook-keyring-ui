@@ -99,11 +99,11 @@
     justify-content:center;
     margin:clamp(24px,6vh,68px) auto;
   }
-  .workpiece > :global(figure), .dock {
+  .dock {
     position:relative;
     isolation:isolate;
   }
-  .workpiece > :global(figure)::after, .dock::after {
+  .dock::after {
     content:"";
     position:absolute;
     z-index:-1;
@@ -112,9 +112,6 @@
     width:100cqw;
     transform:translateX(-50%);
     pointer-events:none;
-  }
-  .workpiece > :global(figure)::after {
-    background:linear-gradient(to bottom, transparent, #222425 18%, #222425 82%, transparent);
   }
   .setup-panel {
     --marker:44px;

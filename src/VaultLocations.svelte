@@ -52,7 +52,7 @@
 <style>
   figure {
     margin:0;
-    padding:clamp(16px,3vw,24px) 0;
+    padding-top:clamp(16px,3vw,24px);
   }
   figcaption { width:fit-content; max-width:100%; margin-inline:auto; }
   .caption-header { display:flex; align-items:center; gap:clamp(12px, 3vw, 24px); }
@@ -80,7 +80,7 @@
   }
   button[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg); }
   button[aria-expanded="true"], button:hover, button:focus-visible { border-color:var(--quiet); background:var(--muted); }
-  .explanation { contain:inline-size; max-width:46ch; margin-block:16px 24px; color:var(--quiet); }
+  .explanation { contain:inline-size; max-width:46ch; margin-top:16px; color:var(--quiet); }
   .intro {
     color:var(--ink);
     font-size:1.06rem;
@@ -106,8 +106,23 @@
     grid-template-columns:var(--setup-columns);
     grid-template-rows:auto auto;
     row-gap:10px;
-    margin-top:24px;
+    position:relative;
+    isolation:isolate;
+    margin-top:clamp(24px,4vw,36px);
+    padding-block:clamp(20px,3vw,28px);
     text-align:center;
+  }
+  .locations::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset-block:0;
+    left:50%;
+    width:100cqw;
+    transform:translateX(-50%);
+    border-top:1px solid #ffffff12;
+    background:linear-gradient(to bottom, #222425 75%, transparent);
+    pointer-events:none;
   }
   .location {
     min-width:0;
