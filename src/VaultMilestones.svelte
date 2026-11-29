@@ -92,7 +92,7 @@
             {/if}
           {:else}
             <a class="vault-link" href="#vault" title={vault}>
-              <Lock aria-hidden="true" /><span>{vault}</span><Forward aria-hidden="true" />
+              <Lock aria-hidden="true" /><span>Open passwords</span><Forward aria-hidden="true" />
             </a>
           {/if}
         {:else}

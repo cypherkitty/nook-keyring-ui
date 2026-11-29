@@ -1,6 +1,6 @@
 # Nook local keyring
 
-Nook is a local-first, decentralized password manager. A **vault** holds your passwords. A **keyring** is the group of your devices that share access to that vault. The main page opens directly in **My keyring**, where you create the vault, use your passwords, and link devices.
+Nook is a local-first, decentralized password manager. A **vault** holds your passwords. A **keyring** is the group of your devices that share access to that vault. The app has two views within the same vault. **Passwords** holds its saved logins. **Keyring** shows which devices have an offline copy and how they sync through your storage. The first visit opens Keyring for setup. Opening the app again from its home URL takes you to Passwords once a local vault exists.
 
 ## Where the vault lives
 
@@ -15,7 +15,7 @@ Each linked device keeps an encrypted copy for offline use. Your own cloud stora
 | Workspace state | Step shown | Devices | What changes on screen |
 | --- | --- | ---: | --- |
 | First visit | 1 of 2 | 0 | The orange tag waits beside the steel ring. Name the vault to create it on this device. |
-| Vault created | 2 of 2 | 1 | The orange device tag joins the ring. The password list opens immediately, and the next action connects personal storage. |
+| Vault created | 2 of 2 | 1 | The orange device tag joins the ring. Passwords becomes usable immediately. Keyring stays open for the next action, connecting personal storage. |
 | Cloud connected | 2 of 2 | 1 | The silver tag marks the encrypted sync copy. Open Nook on the second device with the same account to join. |
 | Second device linked | Complete | 2 | The graphite tag completes the ring. The menu shows the new device’s name. Both devices open the same named vault. |
 

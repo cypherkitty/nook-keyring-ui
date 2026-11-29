@@ -1,6 +1,7 @@
 <script>
   import { tick } from "svelte";
   import Chevron from "@lucide/svelte/icons/chevron-right";
+  import Key from "@lucide/svelte/icons/key-round";
   import Mail from "@lucide/svelte/icons/mail";
   import Plus from "@lucide/svelte/icons/plus";
   import { Button } from "$lib/components/ui/button";
@@ -20,10 +21,9 @@
 <section class="passwords" aria-labelledby="vault" bind:this={library}>
   <div class="passwords-toolbar">
     <div class="passwords-title">
-      <h2 id="vault" tabindex="-1" title={vault}>{vault}</h2>
-      <span>{example ? "1 password" : "0 passwords"}</span>
+      <h2 id="vault" tabindex="-1">Saved passwords</h2>
     </div>
-    {#if !example}
+    {#if vault && !example}
       <Button variant="outline" class="add-example secondary-action rounded-none" onclick={() => setExample(true)}>
         <Plus aria-hidden="true" />Add example login
       </Button>
@@ -48,6 +48,10 @@
       </div>
     </details>
   {:else}
-    <p class="empty-list">No saved passwords</p>
+    <div class="empty-list">
+      <Key aria-hidden="true" />
+      <p>No saved passwords</p>
+      {#if !vault}<a class="text-action" href="#keyring">Set up this vault</a>{/if}
+    </div>
   {/if}
 </section>
