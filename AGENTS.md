@@ -4,12 +4,12 @@
 
 Nook is a local-first password manager. A **personal cluster** is a group of devices that belong to one person. A **keyring** links those devices. Each device keeps an encrypted copy of the same vault and can open it offline.
 
-The first device can create a vault locally. To link another device, the owner connects a cloud storage account. The account stores the keyring and an encrypted copy of the vault. Linked devices sync changes through that account when they’re online.
+The first device can create a vault locally. To link another device, the owner connects their **personal cloud storage** account. The account stores the keyring and an encrypted copy of the vault. Linked devices sync changes through that account when they’re online.
 
 - **Device keys.** Each device generates its own key pair and keeps its private key.
 - **Keyring.** A keyring is a Nook account. It lists the public key of each device in the cluster. When a phone joins a laptop’s cluster, the keyring holds both public keys.
 - **Vaults.** Each vault is an encrypted YAML file. If a laptop is lost, a linked phone can still open its own copy.
-- **Cloud storage examples.** Dropbox, Google Drive and iCloud Drive.
+- **Personal cloud storage.** Examples include Dropbox, Google Drive and iCloud Drive.
 
 ## Vault file format
 
@@ -38,7 +38,7 @@ To open its local vault, a device uses its private key to decrypt its copy of th
 
 ## Main-screen design
 
-- **Group by keyring.** Keep the vault name and device count on one frame, both devices inside and the shared cloud account beneath them. Preserve that grouping on mobile.
+- **Group by keyring.** Keep the vault name and device count on one frame, both devices inside and the owner’s cloud account beneath them. Preserve that grouping on mobile.
 - **Show the gain before the click.** The first slot offers offline access here. The second shows where access survives if this device is lost. [GOV.UK — Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/)
 - **Show progress in place.** Outline a future copy. Fill a saved copy with its lock, name and offline status. [NN/g — Visibility of System Status](https://www.nngroup.com/articles/visibility-system-status/)
 - **Use familiar labels.** Say “This device” and “Your cloud account.” Keep provider names out of the UI. [NN/g — Match Between the System and the Real World](https://www.nngroup.com/articles/match-system-real-world/)
@@ -49,7 +49,7 @@ To open its local vault, a device uses its private key to decrypt its copy of th
 - **Runtime** — static Svelte app on GitHub Pages, using shadcn-svelte controls.
 - **Simulation** — one browser demonstrates one vault and its first two devices. Device key generation, encryption, cloud sign-in and cross-device transfer are outside the implemented UI. The email field identifies the storage account.
 - **Setup** — derives the stage from saved fields and handles user actions. [App.svelte](src/App.svelte)
-- **Keyring view** — renders device slots, offline copies and the shared cloud connection. [Keyring.svelte](src/Keyring.svelte)
+- **Keyring view** — renders device slots, offline copies and the connection to personal cloud storage. [Keyring.svelte](src/Keyring.svelte)
 - **Persistence** — saves only the vault name, account label and second device name in browser local storage. Each deployment path has its own workspace. [workspace.js](src/workspace.js)
 - **Resume** — reload restores the saved stage. Storage events update other tabs on the same deployment.
 - **Workspace actions** — allow account changes before the second device joins and require confirmation for reset. [SetupDialog.svelte](src/SetupDialog.svelte)
