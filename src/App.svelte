@@ -168,13 +168,13 @@
   <section class="keyring-workspace" aria-labelledby="keyring">
     <header class="keyring-heading">
       <div class="keyring-identity">
-        <h2 id="keyring" tabindex="-1">Where your passwords live</h2>
+        <h2 id="keyring" tabindex="-1">Your keyring</h2>
         <p class="membership" aria-live="polite" aria-atomic="true">{membershipByStage[stage]}</p>
       </div>
       <p class="phase-summary" class:complete={!!device} role="progressbar" aria-label="Keyring setup"
         aria-valuemin="0" aria-valuemax="2" aria-valuenow={completedSteps} aria-valuetext={completedSteps + " of 2 steps complete"}>
         {#if device}<Check aria-hidden="true" />Setup complete
-        {:else}Step {vault ? "2" : "1"} of 2<span class="phase-name"> · {vault ? "Link a device" : "Create vault"}</span>{/if}
+        {:else}Step {vault ? "2" : "1"} of 2{/if}
       </p>
     </header>
 
@@ -184,7 +184,6 @@
       {#if stage === "ready"}
         <form class="action-form" aria-label="Create a vault on this device" onsubmit={createVault}>
           <div class="field">
-            <label for="vault-name">Vault name</label>
             <Input id="vault-name" class="setup-input rounded-none" bind:value={vaultName}
               pattern={".*\\S.*"} title="Enter a vault name" required autocomplete="off" />
           </div>
@@ -197,7 +196,7 @@
             <Input id="cloud-email" class="setup-input rounded-none" type="email" bind:value={email}
               placeholder="you@example.com" required autocomplete="off" autocapitalize="none" spellcheck={false} />
           </div>
-          <Button type="submit" class="action rounded-none" aria-label="Connect account">Connect</Button>
+          <Button type="submit" class="action rounded-none">Connect storage</Button>
         </form>
       {:else if stage === "cloud"}
         <form class="action-form" aria-label="Join from the second device with the same cloud account" onsubmit={linkDevice}>

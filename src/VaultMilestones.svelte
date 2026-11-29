@@ -17,19 +17,19 @@
   const locations = $derived([
     {
       id: "vault", name: "This device", icon: Laptop, identity: vault,
-      status: vault ? "Available offline" : "Use passwords offline",
+      status: vault ? "Available offline" : "Encrypt passwords here",
       current: stage === "ready",
-      title: vault ? "Your local vault" : "Create your local vault",
+      title: vault ? "Your vault is ready on this device" : "Name your vault",
     },
     {
       id: "cloud", name: "Your cloud account", icon: Cloud, identity: account,
       status: account ? "Encrypted copy saved" : "Sync an encrypted copy",
       current: stage === "local",
-      title: account ? "Your connected storage" : "Connect your cloud account",
+      title: account ? "Your connected storage" : "Sync through your own cloud",
     },
     {
       id: "device", name: device || "Second device", icon: Phone, identity: device,
-      status: device ? "Available offline" : "Same vault, also offline",
+      status: device ? "Available offline" : "Open your vault offline",
       current: stage === "cloud",
       title: device ? "Your vault is on both devices" : "Link your second device",
     },
@@ -37,6 +37,22 @@
 </script>
 
 <Tabs.Root class="setup-workspace" bind:value={selected}>
+  <div class="setup-goals">
+    <div class="setup-goal" class:reached={!!vault}>
+      <span class="goal-index" aria-hidden="true">{#if vault}<Check aria-hidden="true" />{:else}1{/if}</span>
+      <div>
+        <h3><span class="sr-only">Step 1. </span>{vault ? "Local vault created" : "Create a local vault"}</h3>
+        <p>Open your passwords offline.</p>
+      </div>
+    </div>
+    <div class="setup-goal" class:reached={!!device}>
+      <span class="goal-index" aria-hidden="true">{#if device}<Check aria-hidden="true" />{:else}2{/if}</span>
+      <div>
+        <h3><span class="sr-only">Step 2. </span>{device ? "Second device linked" : "Link a second device"}{#if !account}<small>Optional</small>{/if}</h3>
+        <p>Keep access to your passwords if you lose this device.</p>
+      </div>
+    </div>
+  </div>
   <Tabs.List class="progress-menu" aria-label="Keyring setup progress">
     {#each locations as location, index (location.id)}
       {@const state = location.identity ? "done" : location.current ? "current" : "waiting"}
@@ -74,17 +90,20 @@
     {#each locations as location (location.id)}
       <Tabs.Content value={location.id} class="checkpoint-panel" tabindex={-1}>
         <div class="panel-intro">
-          <h2 id={"location-" + location.id} tabindex="-1">{location.title}</h2>
+          <h2 id={"location-" + location.id} tabindex="-1">
+            {#if location.current && location.id === "vault"}<label for="vault-name">{location.title}</label>
+            {:else}{location.title}{/if}
+          </h2>
           {#if location.current && location.id === "vault"}
-            <p>Your encrypted vault works without a cloud account. Connect your own storage when you want to sync.</p>
+            <p>Your vault stays on this device until you choose to sync.</p>
           {:else if location.id === "vault" && vault}
             <p>Your encrypted passwords are available on this device offline.</p>
           {:else if location.id === "device" && device}
             <p>If one device is unavailable, you can open your passwords on the other.</p>
           {:else if location.current && location.id === "cloud"}
-            <p>Only an encrypted copy goes into your cloud account. Your vault stays on this device.</p>
+            <p>Your local vault is ready. Connect your storage to share encrypted updates between devices.</p>
           {:else if location.current && location.id === "device"}
-            <p id="join-account">Open Nook on that device with <strong>{account}</strong>.</p>
+            <p id="join-account">Open Nook on the other device with <strong>{account}</strong> to get its own offline copy.</p>
           {:else if location.id === "cloud" && account}
             <p class="connected-account"><Lock aria-hidden="true" />{account}</p>
           {:else if !location.current && !location.identity}
