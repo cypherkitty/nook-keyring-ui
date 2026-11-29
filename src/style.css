@@ -187,15 +187,18 @@ input:focus-visible {
 
 
 .header-actions { display: flex; align-items: center; gap: 14px; }
-.utility-button { color: var(--quiet); font-size: .875rem; }
-.utility-button { width: 36px; height: 36px; }
-.utility-button:hover, .workspace-options button:hover { background: #383a39; color: var(--ink); }
-.workspace-options {
-  position: fixed; inset: 52px var(--gutter) auto auto;
-  margin: 0; padding: 4px; border: 1px solid var(--rule);
-  background: var(--surface); color: var(--ink); box-shadow: 0 8px 20px #372d3528;
+.workspace-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 9px;
+  border: 1px solid var(--rule);
+  color: var(--quiet);
+  font-size: .8rem;
+  white-space: nowrap;
 }
-.workspace-options button { padding: 10px 14px; font-size: .9rem; }
+.workspace-reset:hover { color: var(--ink); border-color: var(--quiet); }
 .session-status { color: var(--quiet); font: .75rem var(--mono); }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
 

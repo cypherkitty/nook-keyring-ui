@@ -1,7 +1,6 @@
 <script>
   import { onMount, tick } from "svelte";
-  import More from "@lucide/svelte/icons/ellipsis";
-  import { Button } from "$lib/components/ui/button";
+  import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import { createInvite, inviteProvider } from "./join-link.js";
   import SecondDevice from "./SecondDevice.svelte";
   import Keyring from "./Keyring.svelte";
@@ -16,8 +15,6 @@
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
   let opener;
-  let options = $state(null);
-  let optionsButton = $state(null);
   const { vault, account, device, invite } = $derived(workspace);
   const demoProvider = $derived(inviteProvider(token));
   const canReceive = $derived(inviteRoute ? !!demoProvider && (!vault || invite === token) : !!(invite || device));
@@ -99,9 +96,8 @@
     focusSection("join-qr");
   }
 
-  function openReset() {
-    options.hidePopover();
-    opener = optionsButton;
+  function openReset(event) {
+    opener = event.currentTarget;
     dialogOpen = true;
   }
 
@@ -130,11 +126,10 @@
     <div class="header-actions">
       {#if sessionOnly}<span class="session-status" role="status">This session only</span>{/if}
       {#if vault && !phoneView}
-        <Button variant="ghost" size="icon" class="utility-button" aria-label="Workspace actions"
-          popovertarget="workspace-options" bind:ref={optionsButton}><More aria-hidden="true" /></Button>
-        <div id="workspace-options" class="workspace-options" popover="auto" bind:this={options}>
-          <button type="button" onclick={openReset}>Reset workspace…</button>
-        </div>
+        <button class="workspace-reset" type="button" aria-haspopup="dialog" onclick={openReset}>
+          <RotateCcw size={15} aria-hidden="true" />
+          Reset workspace
+        </button>
       {/if}
     </div>
   </div>
