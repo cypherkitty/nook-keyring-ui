@@ -3,49 +3,33 @@
   import Cloud from "@lucide/svelte/icons/cloud";
   import Laptop from "@lucide/svelte/icons/laptop";
   import Phone from "@lucide/svelte/icons/smartphone";
-  import Devices from "@lucide/svelte/icons/monitor-smartphone";
   import Sync from "@lucide/svelte/icons/arrow-left-right";
   import Lock from "@lucide/svelte/icons/lock-keyhole";
   import { Button } from "$lib/components/ui/button";
   import { Progress } from "$lib/components/ui/progress";
   import KeyringScene from "./KeyringScene.svelte";
 
-  let { stage, vault, account, device, lastAttachment, plan = $bindable(), selected, onChoose, onEdit, children } = $props();
-  const choosing = $derived(stage === "ready");
+  let { stage, vault, account, device, lastAttachment, selected, onChoose, onEdit, children } = $props();
+  const preview = $derived(stage === "ready");
   const configureCloud = $derived(stage === "local" && selected !== "vault");
   const inspectAccount = $derived(!!account && selected === "cloud");
-  const paired = $derived(choosing ? plan === "linked" : !!account || configureCloud);
-  const artStage = $derived(choosing ? (paired ? "linked" : "local") : stage);
   const locations = $derived([
     { id: "vault", label: "This device", role: "Encrypted offline vault", icon: Laptop, saved: !!vault },
-    { id: "cloud", label: "Your cloud account", role: paired ? "Encrypted sync copy" : "Not connected", icon: Cloud, saved: !!account },
-    { id: "device", label: device || "Second device", role: paired ? "Offline vault copy" : "Not linked", icon: Phone, saved: !!device },
+    { id: "cloud", label: "Your cloud account", role: "Encrypted sync copy", icon: Cloud, saved: !!account },
+    { id: "device", label: device || "Second device", role: "Offline vault copy", icon: Phone, saved: !!device },
   ]);
 </script>
 
 <div class="configurator">
   <section class="settings-sheet" aria-label="Vault configuration">
-    {#if choosing}
-      <h2 tabindex="-1" id="setup-title">Where will you use your vault?</h2>
-      <fieldset class="mode-list">
-        <legend class="sr-only">Choose where to use your passwords</legend>
-        <label class="mode" class:chosen={plan === "local"}>
-          <Laptop aria-hidden="true" />
-          <span><strong>Just this device</strong><small>Open passwords offline. Nothing goes to the cloud.</small></span>
-          <input type="radio" name="vault-mode" value="local" bind:group={plan} />
-        </label>
-        <label class="mode" class:chosen={plan === "linked"}>
-          <Devices aria-hidden="true" />
-          <span><strong>This device and another</strong><small>Sync through your own cloud. Keep access if you lose one device.</small></span>
-          <input type="radio" name="vault-mode" value="linked" bind:group={plan} />
-        </label>
-      </fieldset>
+    {#if preview}
+      <h2 tabindex="-1" id="setup-title">Create your local vault</h2>
+      <p class="sheet-note">Start on this device. Then link a second through your own cloud account so either can open your passwords offline.</p>
       {@render children()}
     {:else if configureCloud}
       <h2 id="location-cloud" tabindex="-1">Connect your own storage</h2>
       <p class="sheet-note">Your local vault is ready. Your cloud account will hold the encrypted copy your devices use to sync.</p>
       <div id="location-device" tabindex="-1">{@render children()}</div>
-      <button class="sheet-link" onclick={() => onChoose("vault")}>Keep this vault local</button>
     {:else if inspectAccount}
       <h2 id="location-cloud" tabindex="-1">Your cloud account</h2>
       <p class="account-detail"><Lock aria-hidden="true" />{account}</p>
@@ -72,13 +56,13 @@
 
   <section class="object-view" aria-label="Vault storage layout">
     <div class="object-header">
-      <h2>{choosing ? "Keyring preview" : "Your keyring"}</h2>
-      <span aria-live="polite">{choosing ? (paired ? "Two-device setup" : "Local setup") : device ? "In sync" : account ? "Storage connected" : "Local only"}</span>
+      <h2>{preview ? "Keyring preview" : "Your keyring"}</h2>
+      <span aria-live="polite">{preview ? "Two-device setup" : device ? "In sync" : account ? "Storage connected" : "Local only"}</span>
     </div>
-    <div class="object-stage"><KeyringScene stage={artStage} attach={!choosing && lastAttachment === "vault"} /></div>
+    <div class="object-stage"><KeyringScene stage={preview ? "linked" : stage} attach={!preview && lastAttachment === "vault"} /></div>
     <div class="storage-path">
       {#each locations as place, index (place.id)}
-        <button type="button" class="place" class:included={index === 0 || paired} class:saved={place.saved}
+        <button type="button" class="place" disabled={preview} class:included={preview || place.saved || selected === place.id} class:saved={place.saved}
           aria-label={'Inspect ' + place.label + ', ' + place.role} onclick={() => onChoose(place.id)}>
           <span class="place-icon"><place.icon aria-hidden="true" /><Lock class="place-lock" aria-hidden="true" /></span>
           <strong title={place.label}>{place.label}</strong><small>{place.role}</small>

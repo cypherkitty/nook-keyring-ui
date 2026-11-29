@@ -14,7 +14,6 @@
   let deviceName = $state("My phone");
   let lastAttachment = $state("");
   let sessionOnly = $state(false);
-  let plan = $state("local");
   let dialogOpen = $state(false);
   let dialogKind = $state("cloud");
   let dialogValue = $state("");
@@ -23,7 +22,7 @@
   let optionsButton = $state(null);
   const { vault, account, device } = $derived(workspace);
   const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
-  const locationByStage = { ready: "vault", local: "vault", cloud: "device", linked: "device" };
+  const locationByStage = { ready: "vault", local: "cloud", cloud: "device", linked: "device" };
   // Inspecting a location changes the view. Only a saved action advances setup.
   let selectedLocation = $derived(locationByStage[stage]);
   const membershipByStage = {
@@ -43,7 +42,6 @@
   }
 
   function showLocation(id) {
-    if (stage === "ready") plan = id === "vault" ? "local" : "linked";
     selectedLocation = id;
     return focusSection(stage === "ready" ? "setup-title" : "location-" + id);
   }
@@ -68,7 +66,6 @@
   }
 
   function clearDrafts() {
-    plan = "local";
     vaultName = "Personal vault";
     email = "";
     deviceName = "My phone";
@@ -96,7 +93,7 @@
     if (stage !== "ready" || !name) return;
     lastAttachment = "vault";
     save({ ...workspace, vault: name });
-    showLocation(plan === "linked" ? "cloud" : "vault");
+    showLocation("cloud");
   }
 
   function connectAccount(event) {
@@ -168,7 +165,7 @@
     <p class="membership" aria-live="polite" aria-atomic="true">{membershipByStage[stage]}</p>
   </div>
   <VaultMilestones {stage} {vault} {account} {device} {lastAttachment}
-    bind:plan selected={selectedLocation} onChoose={showLocation}
+    selected={selectedLocation} onChoose={showLocation}
     onEdit={(trigger) => openDialog("cloud", trigger)}>
       {#if stage === "ready"}
         <form class="action-form" aria-label="Create a vault on this device" onsubmit={createVault}>
@@ -177,7 +174,7 @@
             <Input id="vault-name" class="setup-input rounded-none" bind:value={vaultName}
               pattern={".*\\S.*"} title="Enter a vault name" required autocomplete="off" />
           </div>
-          <Button type="submit" class="action rounded-none">{plan === "linked" ? "Create vault & continue" : "Create vault"}</Button>
+          <Button type="submit" class="action rounded-none">Create vault</Button>
         </form>
       {:else if stage === "local"}
         <form class="action-form" aria-label="Connect your own cloud account" onsubmit={connectAccount}>
