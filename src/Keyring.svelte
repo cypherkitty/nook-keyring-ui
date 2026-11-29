@@ -172,7 +172,7 @@
   }
   .marker { box-shadow:0 0 0 6px var(--canvas); position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
   .steps [aria-current] { color:var(--ink); font-weight:560; }
-  .steps [aria-current] .marker { border-color:var(--signal); background:var(--signal); color:var(--canvas); }
+  .steps [aria-current="step"] .marker { border:2px solid #fc6701; background:var(--signal); color:var(--canvas); }
   .done .marker { border-color:var(--quiet); color:var(--ink); }
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
   .dock {
@@ -200,7 +200,7 @@
     transform:translateX(-50%);
     width:40px;
     height:2px;
-    background:#fc6701;
+    background:var(--signal);
   }
   @media (max-width:540px) {
     .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:16px 4px; }
