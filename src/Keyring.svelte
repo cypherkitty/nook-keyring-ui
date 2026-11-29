@@ -1,7 +1,5 @@
 <script>
   import { tick } from "svelte";
-  import Laptop from "@lucide/svelte/icons/laptop";
-  import MonitorSmartphone from "@lucide/svelte/icons/monitor-smartphone";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
   import JoinLinkActions from "./JoinLinkActions.svelte";
   import VaultCopy from "./VaultCopy.svelte";
@@ -68,30 +66,15 @@
       {/if}
     </div>
   {/if}
-  {#if members.length}
-    <ul class="members" aria-label="Linked devices">
-      <li><Laptop size={18} aria-hidden="true" /><span>First device</span></li>
-      {#each members as member (member.id)}
-        <li><MonitorSmartphone size={18} aria-hidden="true" /><span>{member.name}</span></li>
-      {/each}
-    </ul>
-  {/if}
 {/snippet}
 
 {#snippet footer()}<p role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/snippet}
-<SetupWorkspace {current} {joinedName} completed={joinedName ? 5 : waiting ? 3 : current - 1}
+<SetupWorkspace {current} {members} completed={joinedName ? 5 : waiting ? 3 : current - 1}
   {action} footer={vault && !joinedName ? footer : undefined} />
 
 <style>
   .vault-toolbar { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
   .vault-toolbar button.primary { width:auto; flex:none; }
-  .members {
-    grid-column:1 / -1; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 155px),1fr));
-    gap:12px 18px; border-top:1px solid var(--rule); padding-top:16px;
-  }
-  .members li { display:flex; align-items:baseline; gap:9px; min-width:0; font-size:.95rem; line-height:1.4; }
-  .members li :global(svg) { flex:none; align-self:flex-start; margin-top:2px; color:var(--quiet); }
-  .members li span { min-width:0; overflow-wrap:anywhere; }
   .controls { min-width:0; text-align:right; }
   @media (max-width:540px) { .controls { text-align:left; } }
   .back-step {
