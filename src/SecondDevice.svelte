@@ -62,7 +62,7 @@
     </div>
   {:else if device}
     <div id="join-result" tabindex="-1">
-      <VaultCopy {vault} caption="Available offline on my device" />
+      <VaultCopy {vault} caption="Device linked" />
     </div>
     <p class="source">{device} · {account}</p>
   {:else if !preparedName}
@@ -75,7 +75,7 @@
     </form>
   {:else if found}
     <VaultCopy {vault} caption={"Found in " + account} />
-    <button class="primary" bind:this={saveButton} onclick={join}>Join and save offline copy</button>
+    <button class="primary" bind:this={saveButton} onclick={join}>Join vault</button>
   {:else}
     <VaultCopy {vault} caption={"Use the same " + account + " account."} />
     <div bind:this={picker}>

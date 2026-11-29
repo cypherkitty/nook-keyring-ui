@@ -46,13 +46,13 @@
     {/if}
   {/snippet}
   {#if joinedName}
-    <VaultCopy {vault} caption={"Available offline on " + joinedName} />
+    <VaultCopy {vault} caption={"Linked to " + joinedName} />
     <div class="controls"><button class="primary" id="add-device" onclick={onGenerate}>Add device</button></div>
   {:else if waiting}
     {#key url}<JoinLinkActions {url} {vault} {account} {inviteNavigation} />{/key}
   {:else}
     {#if activeStep === 2}{@render inviteNavigation()}{/if}
-    <VaultCopy {vault} caption={["Create an offline copy here", "Choose where to sync", "Open the link on my other device to get an offline copy"][activeStep]} />
+    <VaultCopy {vault} caption={["Create a key for my device", "Choose where to sync", "Invite another device"][activeStep]} />
     <div class="controls">
       {#if !vault}
         <button class="primary" id="set-up-device" onclick={onSetup}>Set up my device</button>
@@ -71,7 +71,7 @@
   {#if joinedName}
     <details class="members">
       <summary>{count} devices linked <ChevronDown size={14} aria-hidden="true" /></summary>
-      <ul aria-label="Devices with offline copies">
+      <ul aria-label="Linked devices">
         <li>First device</li>
         {#each members as member (member.id)}<li>{member.name}</li>{/each}
       </ul>

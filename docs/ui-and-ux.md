@@ -19,9 +19,9 @@ Use **My device** for the device in hand and **My other device** for the one rec
 2. **Cloud sync.** Offer Google Drive and Dropbox. Show the selected provider in setup.
 3. **Generate join link.** Once the link is ready, group back navigation and vault identity in an invitation header. Pair the QR code with the scan instruction, the selected provider and the secondary copy and preview actions. Show the URL for manual copying if clipboard access fails. Keep the first device on step 03 with its QR code and a checkmark for the generated link. Steps 04–05 stay pending until the join is confirmed. Open the second-device preview in a separate tab so the QR stays visible. Show “Waiting for my other device to join” beside the QR code. Confirm both steps together when the device joins.
 4. **Set up my device.** The link lands on step 04. Enter a device name and choose **Set up my device** to advance. Use the same vault header, progress markers and action area. Show the receiving device and its cloud in the diagram.
-5. **Sign in to my cloud.** Use the step 02 provider picker and name the account to reuse. When the vault is found, offer **Join and save offline copy**. Show the device name and the completed step once its copy is saved.
+5. **Sign in to my cloud.** Use the step 02 provider picker and name the account to reuse. When the vault is found, offer **Join vault**. Confirm with **Device linked**. Keep storage mechanics out of setup labels.
 
-After pairing, keep the diagram and completed tracker visible. Label the joining device with its saved name and show its offline vault copy in the action area beside **Add device**. Expand the linked-device count to see all member names in place. Each invitation reuses step 03 on the inviting device and steps 04–05 on the joining device. Keep the count at the confirmed membership until the join finishes.
+After pairing, keep the diagram and completed tracker visible. Label the joining device with its saved name and show the vault and linked device name in the action area beside **Add device**. Expand the linked-device count to see all member names in place. Each invitation reuses step 03 on the inviting device and steps 04–05 on the joining device. Keep the count at the confirmed membership until the join finishes.
 
 ## Main-screen design
 
