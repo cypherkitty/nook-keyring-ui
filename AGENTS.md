@@ -23,7 +23,6 @@ To open its local vault, a device uses its private key to decrypt its copy of th
 ## Storage and sync
 
 - **Devices** store the encrypted vault locally. Offline, each opens the last version it received.
-- **Nook’s web host** serves the application files.
 - **Changes flow both ways.** Either device encrypts a change locally and uploads it when online. The other device retrieves it through the same cloud account and updates its own copy.
 - **Open production decisions** include how to authorize a new device, revoke a device and resolve conflicting vault edits.
 
@@ -46,7 +45,7 @@ To open its local vault, a device uses its private key to decrypt its copy of th
 
 ## Prototype implementation
 
-- **Runtime** — static Svelte app on GitHub Pages, using shadcn-svelte controls.
+- **Loading the app.** When someone opens Nook, the browser downloads the app from GitHub Pages and runs it on the device. The interface uses Svelte and shadcn-svelte.
 - **Simulation** — one browser demonstrates one vault and its first two devices. Device key generation, encryption, cloud sign-in and cross-device transfer are outside the implemented UI. The email field identifies the storage account.
 - **Setup** — derives the stage from saved fields and handles user actions. [App.svelte](src/App.svelte)
 - **Keyring view** — renders device slots, offline copies and the connection to personal cloud storage. [Keyring.svelte](src/Keyring.svelte)
