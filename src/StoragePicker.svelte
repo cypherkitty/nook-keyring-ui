@@ -1,5 +1,4 @@
 <script>
-  import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import Check from "@lucide/svelte/icons/check";
   import CloudMark from "./CloudMark.svelte";
   import { storageProviders } from "./storage-accounts.js";
@@ -14,14 +13,12 @@
       {@const current = provider === currentProvider}
       <button type="button" aria-current={current ? "true" : undefined} onclick={() => onChoose(provider)}>
         <span class="seal">
-          <CloudMark {provider} />
+          <CloudMark {provider} size={compact ? 29 : 21} />
+          {#if current}
+            <span class="connected" aria-hidden="true"><Check size={12} strokeWidth={3} /></span>
+          {/if}
         </span>
         <span>{#if currentProvider}<span class="sr-only">{current ? "Keep" : "Switch to"} </span>{/if}{provider}</span>
-        {#if compact}
-          <span class="indicator" aria-hidden="true">
-            {#if current}<Check size={16} />{:else}<ArrowRight size={16} />{/if}
-          </span>
-        {/if}
       </button>
     {/each}
   </div>
@@ -36,28 +33,32 @@
   button:hover .seal,button:focus-visible .seal { border-color:var(--ink); background:var(--surface); }
   button:focus-visible { outline:none; }
   button:focus-visible .seal { outline:2px solid var(--signal); outline-offset:3px; }
-  .compact { width:100%; max-width:17rem; margin-inline:auto 0; }
-  @media (max-width:540px) { .compact { max-width:none; } }
-  .compact .providers { display:grid; gap:2px; }
-  .compact button {
-    display:grid;
-    grid-template-columns:20px 1fr 16px;
-    align-items:center;
-    justify-items:start;
-    gap:12px;
-    min-width:0;
-    min-height:44px;
-    padding:8px 12px;
+  .compact { width:fit-content; max-width:100%; margin-inline:auto 0; }
+  .compact .providers { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+  .compact button { min-width:0; padding:4px; gap:8px; font-size:.85rem; font-weight:500; }
+  .compact .seal {
+    position:relative;
+    width:54px;
+    height:54px;
+    border:1px solid var(--rule);
     background:var(--canvas);
-    text-align:left;
-    font-size:.875rem;
-    font-weight:500;
   }
-  .compact button[aria-current] { background:#424544; }
-  .compact .seal { width:20px; height:22px; border:0; background:transparent; }
-  .compact .indicator { display:grid; color:var(--dim); }
-  .compact button[aria-current] .indicator { color:var(--ink); }
-  .compact button:hover { background:#484b49; }
-  .compact button:focus-visible { outline:2px solid var(--signal); outline-offset:-2px; }
-  .compact button:focus-visible .seal { outline:0; }
+  .compact button[aria-current] .seal { background:#393c3b; border-color:var(--quiet); }
+  .compact button:hover .seal { background:#424544; border-color:var(--ink); }
+  .compact button:focus-visible .seal { border-color:var(--ink); outline:1px dashed var(--ink); outline-offset:3px; }
+  .connected {
+    position:absolute;
+    right:-5px;
+    bottom:-4px;
+    display:grid;
+    place-items:center;
+    width:17px;
+    height:17px;
+    border-radius:50%;
+    background:var(--signal);
+    color:var(--canvas);
+  }
+  @media (max-width:540px) {
+    .compact { margin-inline:auto; }
+  }
 </style>
