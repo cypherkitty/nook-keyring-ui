@@ -55,8 +55,8 @@
 <article class="workpiece" aria-labelledby="vault-identity">
   <VaultLocations />
 
-  <section class="setup-panel" id="location-cloud" tabindex="-1" aria-labelledby="setup-title">
-    <h2 id="setup-title">{device ? "Setup complete" : "Vault setup"}</h2>
+  <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={device ? "Setup complete" : "Device setup"}>
+    {#if device}<h2>Setup complete</h2>{/if}
     <ol class="steps" aria-label="Setup progress">
       {#each steps as step, i}
         {@const done = step.complete && i !== activeStep}
