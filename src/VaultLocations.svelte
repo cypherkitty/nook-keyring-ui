@@ -6,7 +6,7 @@
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import VaultPictogram from "./VaultPictogram.svelte";
 
-  let { receiving = false } = $props();
+  let { receiving = false, joinedName } = $props();
   let expanded = $state(false);
 </script>
 
@@ -59,7 +59,7 @@
         {#if !receiving}{@render connector()}{/if}
       </div>
     </div>
-    {#if !receiving}{@render device("New device", "phone")}{/if}
+    {#if !receiving}{@render device(joinedName || "New device", "phone")}{/if}
   </div>
 </figure>
 
@@ -121,6 +121,7 @@
     justify-content:center;
     align-items:center;
     align-self:end;
+    overflow-wrap:anywhere;
     gap:5px;
     padding-inline:2px;
     color:var(--quiet);

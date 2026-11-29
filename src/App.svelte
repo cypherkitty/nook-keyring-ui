@@ -3,7 +3,6 @@
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import { createInvite, inviteProvider } from "./join-link.js";
   import SecondDevice from "./SecondDevice.svelte";
-  import LinkedDevices from "./LinkedDevices.svelte";
   import Keyring from "./Keyring.svelte";
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
@@ -137,9 +136,7 @@
       <SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} device={joinedMember?.name} count={members.length + 1}
         {invitation} available={canReceive} showBack={!!vault} onJoin={linkDevice} />
     {/key}
-  {:else if members.length && !invite}
-    <LinkedDevices {members} {account} onAdd={generateLink} />
   {:else}
-    <Keyring {vault} {account} {invite} count={members.length + (vault ? 1 : 0)} onCancelInvite={cancelInvite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
+    <Keyring {vault} {account} {invite} {members} onCancelInvite={cancelInvite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
   {/if}
 </main>

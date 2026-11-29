@@ -1,17 +1,20 @@
 <script>
   import { tick } from "svelte";
+  import ChevronDown from "@lucide/svelte/icons/chevron-down";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
   import JoinLinkActions from "./JoinLinkActions.svelte";
   import VaultCopy from "./VaultCopy.svelte";
   import SetupWorkspace from "./SetupWorkspace.svelte";
   import StoragePicker from "./StoragePicker.svelte";
 
-  let { vault, account, count, invite, onCancelInvite, onSetup, onConnect, onGenerate } = $props();
+  let { vault, account, members, invite, onCancelInvite, onSetup, onConnect, onGenerate } = $props();
+  const count = $derived(members.length + (vault ? 1 : 0));
+  const joinedName = $derived(!invite && members.at(-1)?.name);
   let editing = $state(false);
   let field = $state(null);
   const activeStep = $derived(editing ? 1 : account ? 2 : vault ? 1 : 0);
   const waiting = $derived(activeStep === 2 && !!invite);
-  const current = $derived(activeStep + 1);
+  const current = $derived(joinedName ? null : activeStep + 1);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
 
   $effect(() => {
@@ -42,7 +45,10 @@
       </button>
     {/if}
   {/snippet}
-  {#if waiting}
+  {#if joinedName}
+    <VaultCopy {vault} caption={"Available offline on " + joinedName} />
+    <div class="controls"><button class="primary" id="add-device" onclick={onGenerate}>Add device</button></div>
+  {:else if waiting}
     {#key url}<JoinLinkActions {url} {vault} {account} {inviteNavigation} />{/key}
   {:else}
     {#if activeStep === 2}{@render inviteNavigation()}{/if}
@@ -61,11 +67,27 @@
   {/if}
 {/snippet}
 
-{#snippet footer()}<p role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/snippet}
-<SetupWorkspace {current} completed={waiting ? 3 : current - 1}
+{#snippet footer()}
+  {#if joinedName}
+    <details class="members">
+      <summary>{count} devices linked <ChevronDown size={14} aria-hidden="true" /></summary>
+      <ul aria-label="Devices with offline copies">
+        <li>First device</li>
+        {#each members as member (member.id)}<li>{member.name}</li>{/each}
+      </ul>
+    </details>
+  {:else}
+    <p role="status">{count} {count === 1 ? "device" : "devices"} linked</p>
+  {/if}
+{/snippet}
+<SetupWorkspace {current} {joinedName} completed={joinedName ? 5 : waiting ? 3 : current - 1}
   {action} footer={vault ? footer : undefined} />
 
 <style>
+  .members summary { display:inline-flex; align-items:center; gap:5px; min-height:40px; cursor:pointer; }
+  .members[open] summary :global(svg) { transform:rotate(180deg); }
+  .members ul { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; }
+  .members li { overflow-wrap:anywhere; min-width:0; }
   .controls { min-width:0; text-align:right; }
   @media (max-width:540px) { .controls { text-align:left; } }
   .back-step {

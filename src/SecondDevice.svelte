@@ -87,7 +87,7 @@
 
 {#snippet footer()}
   {#if available && device}<p role="status">{count} devices linked</p>{/if}
-  {#if showBack || !available}<a class="demo-link" href="#vault">{device ? "View linked devices" : "Back to vault"}</a>{/if}
+  {#if showBack || !available}<a class="demo-link" href="#vault">Back to vault</a>{/if}
 {/snippet}
 
 <SetupWorkspace receiving {current} completed={!available ? 0 : device ? 5 : current - 1} heading={available && device ? "Setup complete" : ""}
