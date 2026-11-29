@@ -100,23 +100,10 @@
     grid-template-columns:var(--setup-columns);
     grid-template-rows:auto auto;
     row-gap:10px;
-    position:relative;
-    isolation:isolate;
-    margin-top:clamp(24px,4vw,36px);
-    padding-block:clamp(20px,3vw,28px);
+    margin-top:clamp(18px,2.5vw,28px);
+    padding-block:6px clamp(20px,3vw,28px);
+    background:radial-gradient(ellipse closest-side, #232526 24%, transparent);
     text-align:center;
-  }
-  .locations::before {
-    content:"";
-    position:absolute;
-    z-index:-1;
-    inset-block:0;
-    left:50%;
-    width:100cqw;
-    transform:translateX(-50%);
-    border-top:1px solid #ffffff12;
-    background:linear-gradient(to bottom, #222425 75%, transparent);
-    pointer-events:none;
   }
   .location {
     min-width:0;
