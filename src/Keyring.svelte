@@ -86,6 +86,7 @@
 
 <style>
   .workpiece {
+    --vault-width:clamp(58px,10vw,76px);
     --end-track:clamp(92px,20vw,132px);
     --setup-columns:var(--end-track) minmax(0,1fr) var(--end-track);
     container-type:inline-size;
@@ -151,12 +152,13 @@
   .done .marker { border-color:var(--quiet); color:var(--ink); }
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
   .dock {
-    --anchor:calc(var(--end-track) / 2 + (var(--column) - 1) * (50% - var(--end-track) / 2));
+    --anchor:calc(var(--vault-width) / 2 + (var(--column) - 1) * (50% - var(--vault-width) / 2));
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
     gap:20px;
     align-items:center;
     margin-top:20px;
+    margin-inline:calc((var(--end-track) - var(--vault-width)) / 2);
     border-top:1px solid var(--rule);
     padding:20px 0 8px;
   }

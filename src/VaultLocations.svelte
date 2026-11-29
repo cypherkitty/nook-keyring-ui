@@ -50,7 +50,6 @@
     display:grid;
     grid-template-columns:var(--setup-columns);
     grid-template-rows:auto auto auto;
-    --vault-width:clamp(58px, 10vw, 76px);
     row-gap:10px;
     margin-top:24px;
     text-align:center;
