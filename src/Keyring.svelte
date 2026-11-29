@@ -39,13 +39,7 @@
     copyStatus = "";
     editing = true;
     await tick();
-    field?.querySelector("button")?.focus();
-  }
-
-  async function cancel() {
-    editing = false;
-    await tick();
-    document.getElementById(account ? "change-account" : "connect-storage")?.focus();
+    field?.querySelector('button[aria-current="true"]')?.focus();
   }
 
   function connect(selection) {
@@ -87,8 +81,7 @@
           <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>
         {:else if !account || editing}
           <div id="connect-storage" tabindex="-1" bind:this={field}>
-            <StoragePicker compact onChoose={connect} />
-            {#if editing}<button class="demo-link" onclick={cancel}>Cancel</button>{/if}
+            <StoragePicker compact currentProvider={account} onChoose={connect} />
           </div>
         {:else}
           {#if invite}
