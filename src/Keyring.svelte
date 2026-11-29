@@ -61,6 +61,7 @@
       {#each steps as step, i}
         {@const done = step.complete && i !== activeStep}
         <li class:done aria-current={i === activeStep ? "step" : undefined}>
+          {#if i === activeStep}<span class="step-pointer" aria-hidden="true"></span>{/if}
           <span class="marker" aria-hidden="true">{#if done}<Check size={18}/>{:else}0{i + 1}{/if}</span>
           <span>{step.label}</span>
           {#if done}<span class="sr-only">Complete</span>{/if}
@@ -99,11 +100,33 @@
   .workpiece > :global(*) { grid-column:1 / -1; }
   .setup-panel {
     --marker:44px;
-    margin-top:clamp(28px,5vh,44px);
+    --diagram-gap:clamp(28px,5vh,44px);
+    margin-top:var(--diagram-gap);
   }
   .setup-panel h2 { margin:0 0 16px; font-size:1.12rem; font-weight:560; }
   .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
+  .step-pointer {
+    position:absolute;
+    left:50%;
+    top:calc(0px - var(--diagram-gap));
+    height:calc(var(--diagram-gap) - 6px);
+    width:2px;
+    transform:translateX(-50%);
+    background:var(--quiet);
+    pointer-events:none;
+  }
+  .step-pointer::after {
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:0;
+    width:9px;
+    height:9px;
+    border:solid var(--quiet);
+    border-width:0 2px 2px 0;
+    transform:translateX(-50%) rotate(45deg);
+  }
   .steps li:not(:last-child)::after {
     content:"";
     position:absolute;
