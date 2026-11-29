@@ -1,24 +1,18 @@
 <script>
   import { onMount, tick } from "svelte";
   import Safe from "@lucide/svelte/icons/vault";
-  import Key from "@lucide/svelte/icons/key-round";
-  import Devices from "@lucide/svelte/icons/monitor-smartphone";
   import More from "@lucide/svelte/icons/ellipsis";
   import { Button } from "$lib/components/ui/button";
   import { Input } from "$lib/components/ui/input";
   import Check from "@lucide/svelte/icons/check";
-  import KeyringScene from "./KeyringScene.svelte";
   import VaultMilestones from "./VaultMilestones.svelte";
-  import VaultContents from "./VaultContents.svelte";
   import SetupDialog from "./SetupDialog.svelte";
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
-  const initialWorkspace = readWorkspace();
-  let workspace = $state(initialWorkspace);
+  let workspace = $state(readWorkspace());
   let vaultName = $state("Personal vault");
   let email = $state("");
   let deviceName = $state("My phone");
-  let view = $state(initialWorkspace.vault ? "passwords" : "keyring");
   let lastAttachment = $state("");
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
@@ -27,7 +21,7 @@
   let opener;
   let options = $state(null);
   let optionsButton = $state(null);
-  const { vault, account, device, example } = $derived(workspace);
+  const { vault, account, device } = $derived(workspace);
   const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
   const completedSteps = $derived(device ? 2 : vault ? 1 : 0);
   const locationByStage = { ready: "vault", local: "cloud", cloud: "device", linked: "device" };
@@ -56,20 +50,13 @@
 
   function followLink() {
     switch (location.hash) {
-      case "#vault":
-        lastAttachment = "";
-        view = "passwords";
-        return focusSection("vault");
       case "#keyring/cloud":
       case "#keyring/device":
-        view = "keyring";
         return showLocation(location.hash.split("/")[1]);
+      case "#vault":
       case "#vault/keyring":
       case "#keyring":
-        view = "keyring";
         return focusSection("keyring");
-      case "":
-        view = vault ? "passwords" : "keyring";
     }
   }
 
@@ -98,7 +85,6 @@
     opener = null;
     if (previous.vault !== workspace.vault) clearDrafts();
     if (!workspace.vault) {
-      view = "keyring";
       history.replaceState(null, "", location.pathname + location.search);
     }
   }
@@ -141,7 +127,6 @@
     if (value === null) {
       opener.focus();
     } else if (dialogKind === "reset") {
-      view = "keyring";
       save(emptyWorkspace());
       clearDrafts();
       history.replaceState(null, "", location.pathname + location.search);
@@ -154,7 +139,7 @@
 </script>
 
 <svelte:window onhashchange={followLink} onstorage={syncWorkspace} />
-<svelte:head><title>{view === "passwords" ? "Passwords" : "Keyring"} · {vault || "New vault"} · Nook</title></svelte:head>
+<svelte:head><title>Keyring · {vault || "New vault"} · Nook</title></svelte:head>
 
 <header class="masthead">
   <div class="header-inner">
@@ -177,22 +162,9 @@
 
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
   <div class="vault-heading">
-    {#if view === "passwords" && vault}
-      <div class="vault-thumbnail" aria-hidden="true"><KeyringScene {stage} /></div>
-    {:else}
-      <span class="vault-emblem"><Safe aria-hidden="true" /></span>
-    {/if}
+    <span class="vault-emblem"><Safe aria-hidden="true" /></span>
     <h1 id="vault-identity" title={vault || "New vault"}>{vault || "New vault"}</h1>
   </div>
-  <nav class="vault-views" aria-label="Vault workspace">
-    <a href="#vault" aria-current={view === "passwords" ? "page" : undefined}>
-      <Key aria-hidden="true" />Passwords <span>{example ? 1 : 0}</span>
-    </a>
-    <a href="#keyring" aria-current={view === "keyring" ? "page" : undefined}>
-      <Devices aria-hidden="true" />Keyring <span>{device ? 2 : vault ? 1 : 0}<span class="sr-only"> {vault && !device ? "device" : "devices"}</span></span>
-    </a>
-  </nav>
-  {#if view === "keyring"}
   <section class="keyring-workspace" aria-labelledby="keyring">
     <header class="keyring-heading">
       <div class="keyring-identity">
@@ -238,12 +210,7 @@
         </form>
       {/if}
     </VaultMilestones>
-
   </section>
-
-  {:else}
-    <VaultContents {vault} {example} onExample={(value) => save({ ...workspace, example: value })} />
-  {/if}
 </main>
 
 <SetupDialog bind:open={dialogOpen} kind={dialogKind} bind:value={dialogValue} {vault} onReturn={closeDialog} />

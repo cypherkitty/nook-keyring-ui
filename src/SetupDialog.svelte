@@ -56,7 +56,7 @@
         {actions[kind].title}
       </Dialog.Title>
       <Dialog.Description class="dialog-description">
-        {#if kind === "reset"}Clear the vault name, linked devices and sample data saved in this browser.
+        {#if kind === "reset"}Clear the vault name, cloud account and linked devices saved in this browser.
         {:else}Choose the account that will hold your encrypted copy of <strong>
             {vault}
           </strong>.{/if}

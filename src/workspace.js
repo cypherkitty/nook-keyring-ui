@@ -2,7 +2,7 @@
 export const storageKey = "nook.keyring.v1:" + new URL("./", document.baseURI).pathname;
 
 export function emptyWorkspace() {
-  return { vault: "", account: "", device: "", example: false };
+  return { vault: "", account: "", device: "" };
 }
 
 export function readWorkspace() {
@@ -14,7 +14,6 @@ export function readWorkspace() {
       vault: saved.vault.trim(),
       account,
       device: account && typeof saved.device === "string" ? saved.device.trim() : "",
-      example: saved.example === true,
     };
   } catch {
     return emptyWorkspace();

@@ -93,18 +93,10 @@
         </div>
         {#if location.current}
           {@render children()}
-        {:else if location.identity}
-          {#if location.id === "cloud"}
-            {#if !device}
-              <Button variant="outline" class="secondary-action rounded-none" aria-haspopup="dialog"
-                onclick={(event) => onEdit(event.currentTarget)}><Pencil aria-hidden="true" />Change cloud account</Button>
-            {/if}
-          {:else}
-            <a class="vault-link" href="#vault" title={vault}>
-              <Lock aria-hidden="true" /><span>Open passwords</span><Forward aria-hidden="true" />
-            </a>
-          {/if}
-        {:else}
+        {:else if location.id === "cloud" && account && !device}
+          <Button variant="outline" class="secondary-action rounded-none" aria-haspopup="dialog"
+            onclick={(event) => onEdit(event.currentTarget)}><Pencil aria-hidden="true" />Change cloud account</Button>
+        {:else if !location.identity}
           <Button variant="outline" class="secondary-action rounded-none" onclick={onResume}>
             {vault ? "Connect your cloud first" : "Create your vault first"}<Forward aria-hidden="true" />
           </Button>
