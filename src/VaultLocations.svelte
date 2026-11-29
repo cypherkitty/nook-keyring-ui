@@ -8,7 +8,7 @@
 
 <figure>
   <figcaption>
-    <h2>One vault. On your devices. Synced by your cloud.</h2>
+    <h2>One vault across your devices</h2>
   </figcaption>
   <ul aria-label="Vault locations">
     {#snippet copy(name, Icon, caption, connectionLabel = "")}

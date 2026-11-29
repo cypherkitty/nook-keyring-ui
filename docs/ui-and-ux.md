@@ -1,6 +1,6 @@
 # Nook UI and UX
 
-Lead with **One vault. On your devices. Synced by your cloud.** and the device–cloud illustration. Place the progress stepper below the illustration, then the current setup action in its own panel. Show the linked-device count once the first device is set up.
+Lead with **One vault across your devices** and the device–cloud illustration. Place the progress stepper below the illustration, then the current setup action in its own panel. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
