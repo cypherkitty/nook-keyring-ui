@@ -8,7 +8,6 @@
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
   let workspace = $state(readWorkspace());
-  let vaultName = $state("Personal vault");
   let email = $state("");
   let deviceName = $state("My phone");
   let sessionOnly = $state(false);
@@ -49,7 +48,6 @@
   }
 
   function clearDrafts() {
-    vaultName = "Personal vault";
     email = "";
     deviceName = "My phone";
   }
@@ -68,11 +66,9 @@
     }
   }
 
-  function setUpDevice(event) {
-    event.preventDefault();
-    const name = vaultName.trim();
-    if (stage !== "ready" || !name) return;
-    save({ ...workspace, vault: name });
+  function setUpDevice() {
+    if (stage !== "ready") return;
+    save({ ...workspace, vault: "Personal vault" });
     focusSection("cloud-email");
   }
 
@@ -106,7 +102,7 @@
       save(emptyWorkspace());
       clearDrafts();
       history.replaceState(null, "", location.pathname + location.search);
-      focusSection("vault-name");
+      focusSection("set-up-device");
     } else if (stage === "cloud") {
       save({ ...workspace, account: value });
       focusSection("device-name");
@@ -139,14 +135,8 @@
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
   <Keyring {stage} {vault} {account} {device} onEdit={(trigger) => openDialog("cloud", trigger)}>
     {#if stage === "ready"}
-      <form class="action-form" aria-label="Set up this device" aria-describedby="device-setup-purpose" onsubmit={setUpDevice}>
-        <div class="field">
-          <label for="vault-name">Vault name</label>
-          <Input id="vault-name" class="setup-input rounded-none" bind:value={vaultName}
-            pattern={".*\\S.*"} title="Enter a vault name" required autocomplete="off" />
-        </div>
-        <Button type="submit" class="action rounded-none">Set up this device</Button>
-      </form>
+      <Button id="set-up-device" type="button" class="action rounded-none"
+        aria-describedby="device-setup-purpose" onclick={setUpDevice}>Set up this device</Button>
     {:else if stage === "local"}
       <form class="action-form" aria-label="Connect your own cloud account" onsubmit={connectAccount}>
         <div class="field">
