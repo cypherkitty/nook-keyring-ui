@@ -1,90 +1,120 @@
 <script>
   import ArrowLeftRight from "@lucide/svelte/icons/arrow-left-right";
-  import KeyRound from "@lucide/svelte/icons/key-round";
-  import Cloud from "@lucide/svelte/icons/cloud";
-  import Lock from "@lucide/svelte/icons/lock-keyhole";
+  import Laptop from "@lucide/svelte/icons/laptop";
+  import Smartphone from "@lucide/svelte/icons/smartphone";
+  import VaultCopy from "./VaultCopy.svelte";
 
   let { vault } = $props();
-  const vaultName = $derived(vault || "Personal vault");
 </script>
 
 <figure>
   <figcaption>
     <h2>One vault across your devices</h2>
   </figcaption>
-  <ul aria-label="Vault locations">
-    {#snippet location(name, kind, caption, connectionLabel = "")}
-      <li>
-        <div class="symbol">
-          {#if kind === "cloud"}
-            <span class="cloud" aria-hidden="true">
-              <Cloud size={54} strokeWidth={1.25} />
-              <span class="cloud-lock"><Lock size={15} strokeWidth={2} /></span>
-            </span>
-          {:else}
-            <div class="screen" class:laptop={kind === "laptop"} class:phone={kind === "phone"}>
-              <span class="vault-copy" title={vaultName}>
-                <KeyRound size={18} aria-hidden="true" />
-                <span class="copy-name">{vaultName}</span>
-              </span>
-            </div>
-          {/if}
-        </div>
-        {#if connectionLabel}
-          <span class="connection" role="img" aria-label={connectionLabel}>
-            <ArrowLeftRight size={16} strokeWidth={1.5} aria-hidden="true" />
-          </span>
-        {/if}
-        <strong>{name}</strong>
-        <small>{caption}</small>
-      </li>
+
+  <div class="locations">
+    {#snippet device(label, Icon)}
+      <div class="device">
+        <div class="device-label"><Icon size={16} aria-hidden="true" />{label}</div>
+        <div class="copy"><VaultCopy {vault} caption="Offline copy" /></div>
+      </div>
     {/snippet}
-    {@render location("This device", "laptop", "Offline copy", "This device syncs both ways through your cloud.")}
-    {@render location("Your cloud", "cloud", "Syncs both copies", "The other device syncs through the same cloud account.")}
-    {@render location("Another device", "phone", "Offline copy")}
-  </ul>
+
+    {@render device("This device", Laptop)}
+    <div class="sync">
+      <span class="sync-label">
+        <ArrowLeftRight size={16} aria-hidden="true" />
+        Your cloud
+      </span>
+      <span class="sr-only">keeps both offline copies in sync.</span>
+    </div>
+    {@render device("Another device", Smartphone)}
+  </div>
 </figure>
 
 <style>
   figure {
-    --node-width:clamp(72px,17vw,136px);
-    --node-height:88px;
     margin:0;
     padding:clamp(16px,3vw,24px) 0;
     background:color-mix(in srgb,var(--canvas) 90%,black);
     box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rule) 20%,transparent);
   }
-  figcaption h2 { max-width:100%; padding-inline:14px; margin-inline:auto; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
-  ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:clamp(12px,2.5vh,22px) 0 0; }
-  li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; padding:12px 5px 0; text-align:center; }
-  .connection {
-    position:absolute;
-    top:calc(12px + var(--node-height)/2);
-    z-index:1;
-    left:calc(50% + var(--node-width)/2 + 2px);
-    width:calc(100% - var(--node-width) - 4px);
+  figcaption h2 { padding-inline:14px; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
+
+  .locations {
     display:grid;
-    grid-template-columns:1fr auto 1fr;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:auto auto;
+    row-gap:8px;
+    margin:24px 0 0;
+    --device-inset:14px;
+  }
+  .device {
+    display:grid;
+    grid-row:span 2;
+    grid-template-rows:subgrid;
+    min-width:0;
+    padding-inline:var(--device-inset);
+  }
+  .device:last-child { grid-column:3; grid-row:1 / 3; }
+  .device-label, .sync-label {
+    display:flex;
     align-items:center;
-    gap:clamp(2px,0.5vw,6px);
-    transform:translateY(-50%);
+    justify-content:center;
+    gap:6px;
     color:var(--quiet);
+    font-size:.82rem;
   }
-  .connection::before, .connection::after {
+  .copy {
+    display:grid;
+    align-items:center;
+    padding:12px;
+    background:var(--surface);
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rule) 55%,transparent);
+  }
+  .sync {
+    grid-column:2;
+    grid-row:2;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-inline:calc(-1 * var(--device-inset));
+  }
+  .sync::before, .sync::after {
     content:"";
+    flex:1;
     height:1px;
-    background:var(--rule);
+    background:var(--dim);
   }
-  .symbol { display:grid; place-items:center; width:var(--node-width); height:var(--node-height); margin-bottom:10px; color:var(--quiet); }
-  .cloud { position:relative; display:grid; place-items:center; }
-  .cloud-lock { position:absolute; transform:translate(-3px,1px); color:var(--ink); }
-  .screen { position:relative; display:grid; place-items:center; border:2px solid var(--dim); background:var(--canvas); }
-  .laptop { width:90%; height:64px; margin-bottom:6px; }
-  .laptop::after { content:""; position:absolute; top:calc(100% + 4px); width:112%; height:3px; background:var(--dim); }
-  .phone { width:min(100%,78px); height:84px; padding-bottom:4px; }
-  .phone::after { content:""; position:absolute; bottom:4px; width:14px; height:2px; background:var(--dim); }
-  .vault-copy { width:min(calc(var(--node-width) * .90 - 8px),64px); min-width:0; display:grid; justify-items:center; gap:3px; padding:3px 1px; background:var(--signal); color:var(--canvas); }
-  .copy-name { max-width:100%; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; font-size:.70rem; font-weight:600; line-height:1.2; }
-  strong { font-weight:520; font-size:.95rem; overflow-wrap:anywhere; max-width:100%; }
-  small { color:var(--quiet); font-size:.78rem; }
+  @media (max-width:600px) {
+    .locations {
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:auto;
+      gap:0;
+      padding-inline:16px;
+      max-width:380px;
+      margin:20px auto 0;
+    }
+    .device, .device:last-child {
+      grid-area:auto;
+      grid-template-columns:minmax(80px,.7fr) minmax(0,1.3fr);
+      grid-template-rows:auto;
+      align-items:center;
+      padding:0;
+    }
+    .device-label { justify-content:start; padding-right:8px; }
+    .device-label :global(svg) { flex:none; }
+    .copy { --vault-gap:8px; --vault-mark-size:32px; padding:8px; }
+    .sync {
+      grid-area:auto;
+      flex-direction:column;
+      justify-self:end;
+      width:65%;
+      height:55px;
+      gap:3px;
+      margin:0;
+    }
+    .sync::before, .sync::after { width:1px; height:auto; }
+    .sync-label :global(svg) { transform:rotate(90deg); }
+  }
 </style>
