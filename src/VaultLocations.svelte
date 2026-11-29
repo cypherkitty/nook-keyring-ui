@@ -1,9 +1,6 @@
 <script>
   import ArrowLeftRight from "@lucide/svelte/icons/arrow-left-right";
-  import Laptop from "@lucide/svelte/icons/laptop";
-  import Smartphone from "@lucide/svelte/icons/smartphone";
-  import Cloud from "@lucide/svelte/icons/cloud";
-  import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
+  import VaultPictogram from "./VaultPictogram.svelte";
 </script>
 
 <figure>
@@ -15,27 +12,23 @@
     {#snippet connector()}
       <span class="connector" aria-hidden="true"><ArrowLeftRight size={14} /></span>
     {/snippet}
-    {#snippet device(label, Icon)}
+    {#snippet device(label, kind)}
       <div class="location">
-        <div class="location-label"><Icon size={15} aria-hidden="true" /><span>{label}</span></div>
-        <div class="symbol">
-          <span class="vault" role="img" aria-label="Encrypted vault copy">
-            <LockKeyhole size={27} strokeWidth={1.8} aria-hidden="true" />
-          </span>
-        </div>
+        <div class="location-label">{label}</div>
+        <div class="symbol"><VaultPictogram {kind} /></div>
       </div>
     {/snippet}
 
-    {@render device("My device", Laptop)}
+    {@render device("My device", "laptop")}
     <div class="location">
       <div class="location-label">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
       <div class="symbol">
         {@render connector()}
-        <Cloud size="var(--cloud-size)" strokeWidth={1.85} aria-hidden="true" />
+        <VaultPictogram kind="cloud" />
         {@render connector()}
       </div>
     </div>
-    {@render device("My other device", Smartphone)}
+    {@render device("My other device", "phone")}
   </div>
 </figure>
 
@@ -47,7 +40,7 @@
   figcaption h2 { padding-inline:14px; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
 
   .locations {
-    --cloud-size:38px;
+    --cloud-size:calc(17 * var(--dot-pitch));
     display:grid;
     grid-template-columns:var(--setup-columns);
     grid-template-rows:auto auto;
@@ -73,7 +66,6 @@
     font-weight:500;
     line-height:1.25;
   }
-  .location-label :global(svg) { flex:none; }
   .symbol {
     position:relative;
     grid-row:2;
@@ -81,42 +73,9 @@
     place-items:center;
     color:var(--signal);
   }
-  .vault {
-    position:relative;
-    display:grid;
-    place-items:center;
-    width:var(--vault-width);
-    aspect-ratio:1.26;
-    padding-left:5px;
-    color:#303633;
-    background:linear-gradient(135deg, #dadcd6, #a5ada8 68%, #959c98);
-    outline:1px solid #69716d;
-    outline-offset:-1px;
-    box-shadow:inset 0 1px #eceee7, inset 0 -4px #6e7671;
-  }
-  .vault::after {
-    content:"";
-    position:absolute;
-    inset:4px 4px 7px 5px;
-    border:1px solid #7b837d;
-    box-shadow:inset 1px 1px #dce0d9;
-  }
-  .vault::before {
-    content:"";
-    position:absolute;
-    z-index:1;
-    top:20%;
-    bottom:24%;
-    left:3px;
-    width:6px;
-    mask:linear-gradient(to bottom, black 30%, transparent 30% 70%, black 70%);
-    background:linear-gradient(to right, #616a64, #87918a 70%, #646d67);
-    border-right:1px solid #d5d9d2;
-  }
   .connector {
     position:absolute;
-    --vault-edge:calc((var(--vault-width) - var(--end-track)) / 2 + 3px);
-    left:var(--vault-edge);
+    left:calc(3px - var(--laptop-inset));
     right:calc(50% + var(--cloud-size) / 2 + 4px);
     display:flex;
     align-items:center;
@@ -125,7 +84,7 @@
   }
   .connector:last-child {
     left:calc(50% + var(--cloud-size) / 2 + 4px);
-    right:var(--vault-edge);
+    right:calc(3px - var(--phone-inset));
   }
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
 </style>

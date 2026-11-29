@@ -86,8 +86,12 @@
 
 <style>
   .workpiece {
-    --vault-width:clamp(58px,10vw,66px);
+    --dot-pitch:clamp(3px,.55vw,3.5px);
+    --laptop-width:calc(21 * var(--dot-pitch));
+    --phone-width:calc(11 * var(--dot-pitch));
     --end-track:clamp(92px,20vw,132px);
+    --laptop-inset:calc((var(--end-track) - var(--laptop-width)) / 2);
+    --phone-inset:calc((var(--end-track) - var(--phone-width)) / 2);
     --setup-columns:var(--end-track) minmax(0,1fr) var(--end-track);
     container-type:inline-size;
     display:grid;
@@ -152,13 +156,14 @@
   .done .marker { border-color:var(--quiet); color:var(--ink); }
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
   .dock {
-    --anchor:calc(var(--vault-width) / 2 + (var(--column) - 1) * (50% - var(--vault-width) / 2));
+    --step-gap:calc(50% - (var(--laptop-width) + var(--phone-width)) / 4);
+    --anchor:calc(var(--laptop-width) / 2 + (var(--column) - 1) * var(--step-gap));
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
     gap:20px;
     align-items:center;
     margin-top:20px;
-    margin-inline:calc((var(--end-track) - var(--vault-width)) / 2);
+    margin-inline:var(--laptop-inset) var(--phone-inset);
     border-top:1px solid var(--rule);
     padding:20px 0 8px;
   }
