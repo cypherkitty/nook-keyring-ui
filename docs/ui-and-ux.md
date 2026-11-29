@@ -21,7 +21,7 @@ Use **My device** for the device in hand and **My other device** for the one rec
 4. **Set up my device.** The link lands on step 04. Enter a device name and choose **Set up my device** to advance. Use the same vault header, progress markers and action area. Show the receiving device and its cloud in the diagram.
 5. **Sign in to my cloud.** Use the step 02 provider picker and name the account to reuse. When the vault is found, offer **Join vault**. Confirm with **Device linked**. Keep storage mechanics out of setup labels.
 
-After pairing, keep the diagram and completed tracker visible. Label the joining device with its saved name and show the vault and linked device name in the action area beside **Add device**. Expand the linked-device count to see all member names in place. Each invitation reuses step 03 on the inviting device and steps 04–05 on the joining device. Keep the count at the confirmed membership until the join finishes.
+After pairing, keep the diagram and completed tracker visible. Label the joining device with its saved name and show the vault and member count beside **Add device**. Display every confirmed device by name in a wrapping list directly below, including while another invitation is pending. Each invitation reuses step 03 on the inviting device and steps 04–05 on the joining device. Keep the count at the confirmed membership until the join finishes.
 
 ## Main-screen design
 
