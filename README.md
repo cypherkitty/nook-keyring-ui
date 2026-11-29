@@ -14,20 +14,20 @@ Each linked device keeps an encrypted copy for offline use. Your own cloud stora
 
 | Workspace state | Step shown | Devices | What changes on screen |
 | --- | --- | ---: | --- |
-| First visit | 1 of 2 | 0 | Preview the two-device keyring and name the vault on this device. |
+| First visit | 1 of 2 | 0 | Try an access scenario and name the local vault. |
 | Vault created | 2 of 2 | 1 | The local vault is ready offline. Setup advances to connecting the user’s cloud storage. |
-| Cloud connected | 2 of 2 | 1 | The silver tag marks the encrypted sync copy. Open Nook on the second device with the same account to join. |
-| Second device linked | Complete | 2 | The graphite tag completes the ring. The menu shows the new device’s name. Both devices open the same named vault. |
+| Cloud connected | 2 of 2 | 1 | Personal storage now holds an encrypted sync copy. Open Nook on the second device with the same account to join. |
+| Second device linked | Complete | 2 | The preview shows where the named second device can open the vault. Both devices open the same named vault. |
 
 ## What the prototype implements
 
-The Svelte 5 and shadcn-svelte app previews the two-device keyring beside the vault creation form. The preview shows the intended storage path before either device joins. After creation, the keyring shows saved copies. The cloud account can be changed until the second device joins.
+The Svelte 5 and shadcn-svelte app lets users compare password access after local creation and after device linking. The scenario preview changes only the access results. The setup form, real device count and saved state are independent of the simulated situation. The cloud account can be changed until the second device joins.
 
 Encryption, cloud sign-in, and cross-device sync are simulated. `src/workspace.js` saves the vault name, account label, and device name in browser local storage, scoped to each deployment path. Reloading restores setup progress. Tabs on the same deployment share updates. If a save cannot persist, the app shows **This session only**.
 
 To run locally, use `bun install --frozen-lockfile` followed by `bun --bun run dev`.
 
-For guidance on the first screen, progress menu, and keyring artwork, see [UX guidance for Nook](AGENTS.md).
+For guidance on the first screen and access preview, see [UX guidance for Nook](AGENTS.md).
 
 ## GitHub Pages
 

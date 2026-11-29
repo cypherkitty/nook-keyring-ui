@@ -12,7 +12,6 @@
   let vaultName = $state("Personal vault");
   let email = $state("");
   let deviceName = $state("My phone");
-  let lastAttachment = $state("");
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
   let dialogKind = $state("cloud");
@@ -69,7 +68,6 @@
     vaultName = "Personal vault";
     email = "";
     deviceName = "My phone";
-    lastAttachment = "";
   }
 
   function syncWorkspace(event) {
@@ -78,7 +76,6 @@
     workspace = readWorkspace();
     sessionOnly = false;
     if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device) return;
-    lastAttachment = "";
     dialogOpen = false;
     opener = null;
     if (previous.vault !== workspace.vault) clearDrafts();
@@ -91,7 +88,6 @@
     event.preventDefault();
     const name = vaultName.trim();
     if (stage !== "ready" || !name) return;
-    lastAttachment = "vault";
     save({ ...workspace, vault: name });
     showLocation("cloud");
   }
@@ -99,7 +95,6 @@
   function connectAccount(event) {
     event.preventDefault();
     if (stage !== "local" || !email.trim()) return;
-    lastAttachment = "cloud";
     save({ ...workspace, account: email.trim() });
     showLocation("device");
   }
@@ -108,7 +103,6 @@
     event.preventDefault();
     const name = deviceName.trim();
     if (stage !== "cloud" || !name) return;
-    lastAttachment = "device";
     save({ ...workspace, device: name });
     showLocation("device");
   }
@@ -164,7 +158,7 @@
     <h1 id="vault-identity" tabindex="-1" title={vault || "My keyring"}>{vault || "My keyring"}</h1>
     <p class="membership" aria-live="polite" aria-atomic="true">{membershipByStage[stage]}</p>
   </div>
-  <VaultMilestones {stage} {vault} {account} {device} {lastAttachment}
+  <VaultMilestones {stage} {vault} {account} {device}
     selected={selectedLocation} onChoose={showLocation}
     onEdit={(trigger) => openDialog("cloud", trigger)}>
       {#if stage === "ready"}
