@@ -109,7 +109,9 @@
   <div class="header-inner">
     <div class="brand">
       <span class="wordmark"><img src={import.meta.env.BASE_URL + "nook.svg"} alt="" width="23" height="23" />nook</span>
-      <span class="brand-purpose">Local-first password manager</span>
+      {#if !phoneView}
+        <h1 class="vault-name" id="vault-identity" tabindex="-1">{vault || "Personal vault"}</h1>
+      {/if}
     </div>
     <div class="header-actions">
       {#if sessionOnly}<span class="session-status" role="status">This session only</span>{/if}

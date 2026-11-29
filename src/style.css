@@ -74,7 +74,8 @@ input:focus-visible {
   width: 23px;
   height: 23px;
 }
-.brand-purpose {
+.vault-name {
+  min-width: 0; overflow-wrap: anywhere;
   --quiet:#b0bfb1; --rule:#3c4b42;
   padding-left: 17px;
   border-left: 1px solid var(--rule);
@@ -209,7 +210,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--warm); outline
   .header-inner { min-height: 47px; }
   .brand { gap: 9px; }
   .wordmark { font-size: 1.55rem; }
-  .brand-purpose { padding-left: 9px; font-size: .7rem; }
+  .vault-name { padding-left: 9px; font-size: .7rem; }
   .session-status { font-size: .63rem; }
 }
 @media (prefers-reduced-motion: reduce) {
