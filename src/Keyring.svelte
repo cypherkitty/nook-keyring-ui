@@ -74,7 +74,7 @@
   </section>
 
   {#if !device}
-    <section class="dock" aria-label="Current setup action">
+    <section class="dock" style:--column={activeStep + 1} class:sharing={invite && !editing} aria-label="Current setup action">
       {#if !vault}
         <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>
       {:else if !account || editing}
@@ -99,7 +99,8 @@
 </article>
 
 <style>
-  .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; }
+  .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .workpiece > :global(*) { grid-column:1 / -1; }
   .setup-panel {
     --marker:44px;
     --gap:44px;
@@ -134,7 +135,34 @@
   .steps [aria-current] .marker { border-color:var(--signal); background:var(--signal); color:var(--canvas); }
   .done .marker { border-color:var(--quiet); color:var(--ink); }
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
-  .dock { margin:26px auto 0; width:min(100%,460px); padding:18px; border-radius:12px; background:var(--surface); text-align:center; }
+  /* Each action sits on the same column as its progress marker. */
+  .workpiece > .dock {
+    --anchor:50%;
+    grid-column:var(--column);
+    position:relative;
+    margin-top:14px;
+    padding:16px 10px;
+    border-radius:12px;
+    background:var(--surface);
+    text-align:center;
+  }
+  .dock::before {
+    content:"";
+    position:absolute;
+    left:var(--anchor);
+    bottom:100%;
+    transform:translateX(-50%);
+    border:7px solid transparent;
+    border-top:0;
+    border-bottom-color:var(--surface);
+  }
+  .workpiece > .dock.sharing { grid-column:2 / -1; --anchor:75%; }
+  @media (max-width:680px) {
+    .workpiece > .dock, .workpiece > .dock.sharing {
+      grid-column:1 / -1;
+      --anchor:calc((var(--column) - .5) * 100% / 3);
+    }
+  }
   .primary { min-height:44px; padding:10px 20px; border-radius:24px; background:var(--signal); color:var(--canvas); font-weight:600; }
   .dock .demo-link { display:block; width:fit-content; margin:12px auto 0; }
   .share button { border:1px solid var(--quiet); border-radius:30px; padding:8px 16px; min-height:44px; font-size:.87rem; }
