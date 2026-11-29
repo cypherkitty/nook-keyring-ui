@@ -4,7 +4,7 @@
 
 Nook is a local-first password manager. A **personal cluster** is a group of devices that belong to one person. A **keyring** links those devices. Each device keeps an encrypted copy of the same vault and can open it offline.
 
-The first device can create a vault locally. To link another device, the owner connects their **personal cloud storage** account. The account stores the keyring and an encrypted copy of the vault. Linked devices sync changes through that account when they’re online.
+During local setup, the first device generates its own key pair. Nook automatically creates the keyring and the first vault. To link another device, the owner connects their **personal cloud storage** account. The account stores the keyring and an encrypted copy of the vault. Linked devices sync changes through that account when they’re online.
 
 - **Device keys.** Each device generates its own key pair and keeps its private key.
 - **Keyring.** A keyring is a Nook account. It lists the public key of each device in the cluster. When a phone joins a laptop’s cluster, the keyring holds both public keys.
@@ -28,7 +28,7 @@ To open its local vault, a device uses its private key to decrypt its copy of th
 
 ## Device membership
 
-- **Create a vault.** The first device becomes a member and keeps its encrypted offline copy.
+- **Generate the first device’s key pair.** The private key stays on the device. Nook creates a local keyring with the public key as its first entry and initializes the first encrypted vault with a copy of the DEK encrypted for that public key.
 - **Connect personal cloud storage.** The account holds the keyring and encrypted vault. The member count stays at one.
 - **Link another device.** Its public key joins the keyring. The device gets its own offline copy of the same vault through the owner’s cloud account.
 
