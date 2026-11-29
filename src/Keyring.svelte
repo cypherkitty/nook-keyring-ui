@@ -10,7 +10,8 @@
   let editing = $state(false);
   let field = $state(null);
   const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
-  const current = $derived(device ? null : activeStep === 2 && invite ? 4 : activeStep + 1);
+  const waiting = $derived(activeStep === 2 && !!invite);
+  const current = $derived(device || waiting ? null : activeStep + 1);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
   const count = $derived(device ? 2 : vault ? 1 : 0);
 
@@ -58,8 +59,8 @@
 {/snippet}
 
 {#snippet footer()}<p role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/snippet}
-<SetupWorkspace {current} completed={device ? 5 : current - 1}
-  heading={device ? "Setup complete" : ""} action={device ? undefined : action} footer={vault ? footer : undefined} />
+<SetupWorkspace {current} completed={device ? 5 : waiting ? 3 : current - 1}
+  heading={device ? device + " joined the vault" : ""} action={device ? undefined : action} footer={vault ? footer : undefined} />
 
 <style>
   .controls { min-width:0; text-align:right; }

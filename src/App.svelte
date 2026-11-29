@@ -142,9 +142,9 @@
 
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
   {#if phoneView}
-    {#key [route, account].join(":")}
+    {#key [route, account, invite].join(":")}
       <SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} {device}
-        available={canReceive} showBack={!!vault} onJoin={linkDevice} />
+        invitation={inviteRoute ? token : invite} available={canReceive} showBack={!!vault} onJoin={linkDevice} />
     {/key}
   {:else}
     <Keyring {vault} {account} {device} {invite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />

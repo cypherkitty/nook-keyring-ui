@@ -38,8 +38,8 @@
   <div class="scan">
     <img id="join-qr" tabindex="-1" src={qrImage} alt="Join link for my other device" width="168" height="168" />
     <div class="instructions">
-      <h3 id="scan-title">Continue on my other device</h3>
-      <p>Scan with the camera, then use the same {account} account.</p>
+      <h3 id="scan-title">Waiting for my other device to join</h3>
+      <p>Scan on that device to set it up with the same {account} account.</p>
       <div class="alternatives">
         <button onclick={copyLink}>
           {#if copied}<Check size={16} aria-hidden="true" />{:else}<Copy size={16} aria-hidden="true" />{/if}

@@ -1,25 +1,53 @@
 <script>
-  import { tick } from "svelte";
+  import { onMount, tick } from "svelte";
+  import { storageKey } from "./workspace.js";
   import { Input } from "$lib/components/ui/input";
   import SetupWorkspace from "./SetupWorkspace.svelte";
   import VaultCopy from "./VaultCopy.svelte";
   import StoragePicker from "./StoragePicker.svelte";
 
-  let { vault, account, device, available, showBack, onJoin } = $props();
+  let { vault, account, device, invitation, available, showBack, onJoin } = $props();
   let connected = $state("");
+  const draftKey = storageKey + ":receiver";
+  function readPreparedName(invite) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(draftKey));
+      return saved?.invite === invite && typeof saved.name === "string" ? saved.name.trim() : "";
+    } catch {
+      return "";
+    }
+  }
+
+  // The parent remounts this screen when the invitation changes.
+  let preparedName = $state("");
   let deviceName = $state("My phone");
-  let nameInput = $state(null);
+  let picker = $state(null);
+  let saveButton = $state(null);
   const found = $derived(!!account && connected === account);
+  const current = $derived(!available || device ? null : preparedName ? 5 : 4);
+  onMount(() => { preparedName = readPreparedName(invitation); });
+
+  async function prepare(event) {
+    event.preventDefault();
+    if (!available || !deviceName.trim()) return;
+    preparedName = deviceName.trim();
+    try {
+      sessionStorage.setItem(draftKey, JSON.stringify({ invite: invitation, name: preparedName }));
+    } catch {
+      // Keep the local setup in memory when browser storage is unavailable.
+    }
+    await tick();
+    picker?.querySelector("button")?.focus();
+  }
+
   async function connect(provider) {
     connected = provider;
     await tick();
-    if (found) nameInput?.focus();
+    if (found) saveButton?.focus();
   }
 
-  function join(event) {
-    event.preventDefault();
-    const name = deviceName.trim();
-    if (found && name && !device) onJoin(name, connected);
+  function join() {
+    if (available && found && preparedName && !device) onJoin(preparedName, connected);
   }
 </script>
 
@@ -34,17 +62,20 @@
       <VaultCopy {vault} caption="Available offline on my device" />
     </div>
     <p class="source">{device} · {account}</p>
+  {:else if !preparedName}
+    <VaultCopy {vault} caption="Create a key for my device" />
+    <form onsubmit={prepare}>
+      <label for="device-name">Device name</label>
+      <Input id="device-name" bind:value={deviceName} class="setup-input"
+        pattern={".*\\S.*"} title="Enter a device name" required autocomplete="off"/>
+      <button class="primary" type="submit">Set up my device</button>
+    </form>
   {:else if found}
     <VaultCopy {vault} caption={"Found in " + account} />
-    <form onsubmit={join}>
-      <label for="device-name">Device name</label>
-      <Input id="device-name" bind:ref={nameInput} bind:value={deviceName} class="setup-input"
-        pattern={".*\\S.*"} title="Enter a device name" required autocomplete="off"/>
-      <button class="primary" type="submit">Save offline copy</button>
-    </form>
+    <button class="primary" bind:this={saveButton} onclick={join}>Join and save offline copy</button>
   {:else}
-    <VaultCopy {vault} caption={"Use the " + account + " account from step 02."} />
-    <div>
+    <VaultCopy {vault} caption={"Use the same " + account + " account."} />
+    <div bind:this={picker}>
       <StoragePicker compact onChoose={connect} />
       {#if connected}<p class="error" role="status">No vault in {connected}. Choose {account}.</p>{/if}
     </div>
@@ -56,7 +87,7 @@
   {#if showBack || !available}<a class="demo-link" href="#vault">Back to vault</a>{/if}
 {/snippet}
 
-<SetupWorkspace receiving current={!available ? 4 : device ? null : 5} completed={!available ? 0 : device ? 5 : 4} heading={available && device ? "Setup complete" : ""}
+<SetupWorkspace receiving {current} completed={!available ? 0 : device ? 5 : current - 1} heading={available && device ? "Setup complete" : ""}
   {action} footer={showBack || device || !available ? footer : undefined} />
 
 <style>
