@@ -9,6 +9,7 @@
 
   let workspace = $state(readWorkspace());
   let secondDeviceView = $state(location.hash === "#second-device");
+  let phonePreview = $state(location.hash === "#keyring/phone-preview");
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
   let dialogKind = $state("cloud");
@@ -28,7 +29,8 @@
 
   function followLink() {
     secondDeviceView = location.hash === "#second-device";
-    if (secondDeviceView) return focusSection("second-device-title");
+    phonePreview = location.hash === "#keyring/phone-preview";
+    if (secondDeviceView || (phonePreview && account)) return focusSection("second-device-title");
     switch (location.hash) {
       case "#keyring/cloud":
       case "#keyring/device":
@@ -44,6 +46,7 @@
 
   function save(next) {
     workspace = next;
+    if (!next.account) phonePreview = false;
     sessionOnly = !writeWorkspace(next);
   }
 
@@ -56,6 +59,7 @@
     dialogOpen = false;
     opener = null;
     if (!workspace.vault && !secondDeviceView) {
+      phonePreview = false;
       history.replaceState(null, "", location.pathname + location.search);
     }
   }
@@ -68,7 +72,7 @@
 
   function linkDevice(name, connectedAccount) {
     const current = sessionOnly ? workspace : readWorkspace();
-    if (!secondDeviceView || !current.vault || current.account !== connectedAccount || current.device) {
+    if (!(secondDeviceView || phonePreview) || !current.vault || current.account !== connectedAccount || current.device) {
       workspace = current;
       return;
     }
@@ -125,18 +129,23 @@
       <SecondDevice {vault} {account} {device} onJoin={linkDevice} />
     {/key}
   {:else}
-    <Keyring {stage} {vault} {account} {device} onEdit={(trigger) => openDialog("cloud", trigger)}>
-      {#if stage === "ready"}
-        <Button id="set-up-device" type="button" class="action rounded-none"
-          aria-describedby="device-setup-purpose" onclick={setUpDevice}>Set up this device</Button>
-      {:else if stage === "local"}
-        <Button id="connect-storage" type="button" class="action rounded-none"
-          onclick={(event) => openDialog("cloud", event.currentTarget)}>Connect my cloud storage</Button>
-      {:else if stage === "cloud"}
-        <a class="demo-link" href="#second-device" target={sessionOnly ? "_self" : "_blank"} rel="noopener">
-          Preview the second device{sessionOnly ? "" : " in a new tab"}
-        </a>
-      {/if}
+    <Keyring {stage} {vault} {account} {device} onEdit={(trigger) => openDialog("cloud", trigger)} showPhone={phonePreview && Boolean(account)}>
+      {#snippet receiver()}
+        {#key account}
+          <SecondDevice {vault} {account} {device} embedded onJoin={linkDevice} />
+        {/key}
+      {/snippet}
+      {#snippet children()}
+        {#if stage === "ready"}
+          <Button id="set-up-device" type="button" class="action rounded-none"
+            aria-describedby="device-setup-purpose" onclick={setUpDevice}>Set up this device</Button>
+        {:else if stage === "local"}
+          <Button id="connect-storage" type="button" class="action rounded-none"
+            onclick={(event) => openDialog("cloud", event.currentTarget)}>Connect my cloud storage</Button>
+        {:else if stage === "cloud"}
+          {#if !phonePreview}<a class="demo-link" href="#keyring/phone-preview">Open phone preview</a>{/if}
+        {/if}
+      {/snippet}
     </Keyring>
   {/if}
 </main>
