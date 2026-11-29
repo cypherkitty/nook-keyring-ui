@@ -1,20 +1,20 @@
 :root {
-  --canvas: #101713;
-  --surface: #1a221e;
+  --canvas: #17191a;
+  --surface: #212426;
   --ink: #e8f0e5;
   --quiet: #b0bfb1;
   --dim: #9b9b99;
   --rule: #3c4b42;
-  --signal: #d3ef91;
-  --warm: #d3ef91;
+  --signal: #ffb982;
+  --warm: #ffb982;
   --success: #7cd39a;
   --background: var(--canvas);
   --foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
   --primary: var(--signal);
-  --primary-foreground: #101713;
-  --muted: #2b382e;
+  --primary-foreground: #17191a;
+  --muted: #38332f;
   --muted-foreground: var(--quiet);
   --input: #75877a;
   --border: var(--rule);
@@ -126,8 +126,8 @@ input:focus-visible {
 }
 .action:hover {
   color: var(--canvas);
-  background: #e2ffaf;
-  border-color: #e2ffaf;
+  background: #ffd0a6;
+  border-color: #ffd0a6;
 }
 .setup-dialog {
   display: grid;
