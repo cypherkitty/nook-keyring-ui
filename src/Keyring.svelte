@@ -1,7 +1,6 @@
 <script>
   import { tick } from "svelte";
   import Check from "@lucide/svelte/icons/check";
-  import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import VaultLocations from "./VaultLocations.svelte";
   import StoragePicker from "./StoragePicker.svelte";
 
@@ -12,9 +11,9 @@
   let copyStatus = $state("");
   const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
   const steps = $derived([
-    { label: vault ? "Device set up" : "This device", complete: !!vault },
-    { label: account && !editing ? account : "Cloud storage", complete: !!account },
-    { label: device ? device + " joined" : invite ? "Waiting to join" : "Another device", complete: !!device }
+    { label: vault ? "Device set up" : "Set up device", complete: !!vault },
+    { label: account && !editing ? account : "Connect cloud", complete: !!account },
+    { label: device ? device + " joined" : invite ? "Waiting to join" : "Link device", complete: !!device }
   ]);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
   async function copyLink() {
@@ -57,14 +56,11 @@
   <VaultLocations />
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-labelledby="setup-title">
-    <h2 class="sr-only" id="setup-title">{device ? "Setup complete" : "Vault setup"}</h2>
+    <h2 id="setup-title">{device ? "Setup complete" : "Vault setup"}</h2>
     <ol class="steps" aria-label="Setup progress">
       {#each steps as step, i}
         {@const done = step.complete && i !== activeStep}
         <li class:done aria-current={i === activeStep ? "step" : undefined}>
-          {#if i === activeStep}
-            <span class="step-pointer" aria-hidden="true"><ArrowDown size={26} strokeWidth={1.4}/></span>
-          {/if}
           <span class="marker" aria-hidden="true">{#if done}<Check size={18}/>{:else}0{i + 1}{/if}</span>
           <span>{step.label}</span>
           {#if done}<span class="sr-only">Complete</span>{/if}
@@ -103,20 +99,9 @@
   .workpiece > :global(*) { grid-column:1 / -1; }
   .setup-panel {
     --marker:44px;
-    --gap:44px;
-    margin-top:var(--gap);
+    margin-top:clamp(28px,5vh,44px);
   }
-  .step-pointer {
-    position:absolute;
-    left:50%;
-    bottom:100%;
-    transform:translateX(-50%);
-    height:var(--gap);
-    display:grid;
-    place-items:center;
-    color:var(--quiet);
-    pointer-events:none;
-  }
+  .setup-panel h2 { margin:0 0 16px; font-size:1.12rem; font-weight:560; }
   .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
   .steps li:not(:last-child)::after {
