@@ -1,6 +1,7 @@
 <script>
   import { tick } from "svelte";
   import Check from "@lucide/svelte/icons/check";
+  import VaultCopy from "./VaultCopy.svelte";
   import VaultLocations from "./VaultLocations.svelte";
   import StoragePicker from "./StoragePicker.svelte";
 
@@ -11,9 +12,9 @@
   let copyStatus = $state("");
   const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
   const steps = $derived([
-    { label: vault ? "Device set up" : "Set up device", complete: !!vault },
-    { label: account && !editing ? account : "Connect cloud", complete: !!account },
-    { label: device ? device + " joined" : invite ? "Waiting to join" : "Link device", complete: !!device }
+    { label: "Local access", complete: !!vault },
+    { label: account && !editing ? account : "Cloud sync", complete: !!account },
+    { label: device ? device + " joined" : invite ? "Waiting to join" : "Second device", complete: !!device }
   ]);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
   async function copyLink() {
@@ -71,25 +72,28 @@
   </section>
 
   {#if !device}
-    <section class="dock" style:--column={activeStep + 1} class:sharing={invite && !editing} aria-label="Current setup action">
-      {#if !vault}
-        <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>
-      {:else if !account || editing}
-        <div id="connect-storage" tabindex="-1" bind:this={field}>
-          <StoragePicker onChoose={connect} />
-          {#if editing}<button class="demo-link" onclick={cancel}>Cancel</button>{/if}
-        </div>
-      {:else}
-        {#if invite}
-          <label for="join-url">Open on your other device</label>
-          <div class="share"><input id="join-url" bind:this={urlField} value={url} readonly onclick={(event) => event.currentTarget.select()} /><button onclick={copyLink}>Copy link</button></div>
-          <span role="status">{copyStatus}</span>
-          <a class="demo-link" href={url}>Preview join link</a>
+    <section class="dock" style:--column={activeStep + 1} aria-label="Current setup action">
+      <VaultCopy {vault} caption={["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
+      <div class="controls">
+        {#if !vault}
+          <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>
+        {:else if !account || editing}
+          <div id="connect-storage" tabindex="-1" bind:this={field}>
+            <StoragePicker compact onChoose={connect} />
+            {#if editing}<button class="demo-link" onclick={cancel}>Cancel</button>{/if}
+          </div>
         {:else}
-          <button class="primary" id="generate-link" onclick={onGenerate}>Generate join link</button>
+          {#if invite}
+            <label for="join-url">Open on your other device</label>
+            <div class="share"><input id="join-url" bind:this={urlField} value={url} readonly onclick={(event) => event.currentTarget.select()} /><button onclick={copyLink}>Copy link</button></div>
+            <span role="status">{copyStatus}</span>
+            <a class="demo-link" href={url}>Preview join link</a>
+          {:else}
+            <button class="primary" id="generate-link" onclick={onGenerate}>Generate join link</button>
+          {/if}
+          <button class="demo-link" id="change-account" onclick={edit}>Change cloud account</button>
         {/if}
-        <button class="demo-link change" id="change-account" onclick={edit}>Change cloud account</button>
-      {/if}
+      </div>
     </section>
   {/if}
   {#if vault}<p class="membership" role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/if}
@@ -137,16 +141,18 @@
   .steps [aria-current] .marker { border-color:var(--signal); background:var(--signal); color:var(--canvas); }
   .done .marker { border-color:var(--quiet); color:var(--ink); }
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
-  /* Each action sits on the same column as its progress marker. */
-  .workpiece > .dock {
-    --anchor:50%;
-    grid-column:var(--column);
+  .dock {
+    --anchor:calc((var(--column) - .5) * 100% / 3);
     position:relative;
-    margin-top:14px;
-    padding:16px 10px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+    gap:20px;
+    align-items:center;
+    margin-top:16px;
+    padding:20px;
     background:var(--surface);
-    text-align:center;
   }
+  .controls { min-width:0; text-align:right; }
   .dock::before {
     content:"";
     position:absolute;
@@ -157,15 +163,14 @@
     border-top:0;
     border-bottom-color:var(--surface);
   }
-  .workpiece > .dock.sharing { grid-column:2 / -1; --anchor:75%; }
-  @media (max-width:680px) {
-    .workpiece > .dock, .workpiece > .dock.sharing {
-      grid-column:1 / -1;
-      --anchor:calc((var(--column) - .5) * 100% / 3);
-    }
+  @media (max-width:540px) {
+    .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding:16px; }
+    .controls { text-align:left; }
+    .primary { width:100%; }
   }
   .primary { min-height:44px; padding:10px 20px; background:var(--signal); color:var(--canvas); font-weight:600; }
-  .dock .demo-link { display:block; width:fit-content; margin:12px auto 0; }
+  .dock .demo-link { display:inline-block; margin:8px 0 0; }
+  .demo-link + .demo-link { margin-inline-start:14px; }
   .share button { border:1px solid var(--quiet); padding:8px 16px; min-height:44px; font-size:.87rem; }
   .dock label { font-weight:600; font-size:.9rem; }
   .share { display:flex; gap:8px; margin:7px 0; }
