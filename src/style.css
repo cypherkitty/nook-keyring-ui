@@ -401,22 +401,39 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--warm); outline
 .checkpoint[data-status="current"] { --status-color: var(--warm); background: #28221e; }
 .checkpoint[data-status="done"] { --status-color: var(--success); }
 .checkpoint-button {
+  justify-items: center;
   position: relative; display: grid; align-content: start; gap: 6px; width: 100%; height: 100%;
-  padding: 19px var(--station-inset) 38px; background: transparent; text-align: left;
+  padding: 19px var(--station-inset) 38px; background: transparent; text-align: center;
 }
 .checkpoint-button:hover { background: #ffffff06; }
 .checkpoint-button:focus-visible { outline-offset: -4px; }
 .checkpoint[data-selected="true"] .checkpoint-button { box-shadow: inset 0 2px var(--status-color); }
 .checkpoint[data-selected="true"]:not([data-status="current"]) { background: #242729; }
-.checkpoint-label { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.checkpoint-label { max-width: 100%; display: flex; align-items: baseline; gap: 9px; min-width: 0; }
 .checkpoint-label > span {
   color: var(--ink); font: 565 clamp(.96rem, 1.45vw, 1.17rem)/1.25 var(--sans); letter-spacing: -.021em;
 }
 .checkpoint-label .named-device { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.location-icon { flex: none; width: 20px; height: 20px; color: var(--status-color); }
+.copy-symbol {
+  position: relative; display: grid; place-items: center; width: 100%; height: 48px;
+  color: var(--status-color); margin-bottom: 3px;
+}
+.copy-symbol::before, .copy-symbol::after {
+  content: ""; position: absolute; top: 50%; width: calc(50% - 30px + var(--station-inset));
+  border-top: 1px dashed #5c5f60;
+}
+.copy-symbol::before { right: calc(50% + 30px); }
+.copy-symbol::after { left: calc(50% + 30px); }
+.checkpoint:first-child .copy-symbol::before, .checkpoint:last-child .copy-symbol::after { display: none; }
+[data-status="done"] .copy-symbol::before,
+.checkpoint:has(+ [data-status="done"]) .copy-symbol::after { border-top: 1px solid var(--success); }
+.location-icon { width: 49px; height: 49px; }
+.copy-mark { position: absolute; width: 12px; height: 12px; }
+[data-location="cloud"] .copy-mark { transform: translateY(2px); }
+[data-location="device"] .copy-mark { width: 11px; height: 11px; }
 .saved-check { flex: none; width: 15px; height: 15px; margin-left: auto; color: var(--success); }
 .checkpoint-detail {
-  display: flex; gap: .32em; min-width: 0;
+  display: flex; gap: .32em; min-width: 0; max-width: 100%;
   color: var(--status-color); font: .88rem/1.4 var(--sans);
 }
 .checkpoint-detail > :not(.checkpoint-identity) { flex-shrink: 0; }
@@ -434,7 +451,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--warm); outline
 }
 [data-status="done"] .checkpoint-meter { border-color: #609f75; background: #25342b; }
 .sync-bridge {
-  position: absolute; left: 0; bottom: 13px; transform: translateX(-50%); pointer-events: none;
+  position: absolute; left: 0; top: 35px; transform: translateX(-50%); pointer-events: none; background: #1c1e20;
   color: #929798;
 }
 .sync-bridge svg { width: 16px; height: 16px; stroke-width: 1.55; }
@@ -490,19 +507,24 @@ h1[tabindex="-1"], h2[tabindex="-1"] { scroll-margin-block: 14px; }
   .phase-summary { font-size: .71rem; }
   .setup-workspace { --station-inset: clamp(8px, 2.5vw, 16px); }
   .checkpoint-button {
-    grid-template-rows: subgrid; grid-row: span 2;
+    grid-template-rows: subgrid; grid-row: span 3;
     gap: 0; padding: 13px var(--station-inset) 29px;
   }
-  .checkpoint { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  .checkpoint { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
   .checkpoint-label {
-    position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    justify-content: center;
   }
   .checkpoint-label > span { font-size: clamp(.83rem, 3.2vw, 1rem); }
-  .location-icon { width: 18px; height: 18px; }
-  .saved-check { position: absolute; right: 0; top: 0; width: 13px; height: 13px; }
+  .copy-symbol { height: 30px; margin-bottom: 5px; }
+  .location-icon { width: 32px; height: 32px; }
+  .copy-mark, [data-location="device"] .copy-mark { width: 9px; height: 9px; }
+  .copy-symbol::before, .copy-symbol::after { width: calc(50% - 18px + var(--station-inset)); }
+  .copy-symbol::before { right: calc(50% + 18px); }
+  .copy-symbol::after { left: calc(50% + 18px); }
+  .saved-check { position: absolute; right: 5px; top: 5px; width: 13px; height: 13px; }
   .checkpoint-detail { display: block; margin-top: 4px; font-size: clamp(.71rem, 2.55vw, .84rem); line-height: 1.3; }
   .checkpoint-meter { height: 7px; bottom: 12px; }
-  .sync-bridge { bottom: 10px; }
+  .sync-bridge { top: 23px; }
   .sync-bridge svg { width: 11px; height: 11px; }
   .checkpoint-body {
     --body-inset: clamp(12px, 3.8vw, 20px);
@@ -521,6 +543,9 @@ h1[tabindex="-1"], h2[tabindex="-1"] { scroll-margin-block: 14px; }
   }
   .ring-view .photo-stack { width: 111%; }
   .checkpoint-panel .action-form { margin-top: 13px; }
+  .panel-intro p { grid-column: 1 / -1; }
+  .panel-intro:has(p) { grid-template-columns: minmax(0, 1fr) var(--art-width); column-gap: 7px; padding-right: 0; }
+  .panel-intro:has(p) h2 { align-self: center; min-height: calc(.76 * var(--art-width)); align-content: center; }
   .action-form .action { padding-inline: 11px; }
   .passwords-title { display: grid; gap: 4px; }
 }
@@ -529,6 +554,17 @@ h1[tabindex="-1"], h2[tabindex="-1"] { scroll-margin-block: 14px; }
   .wordmark { font-size: 1.5rem; }
   .wordmark img { width: 19px; height: 19px; }
   .brand-purpose { border: 0; padding: 0; font-size: .65rem; }
+}
+@media (max-width: 380px) and (max-height: 650px) {
+  .workbench { padding-top: 10px; }
+  .vault-views { margin-top: 3px; }
+  .vault-emblem { width: 31px; height: 31px; }
+  .keyring-heading { padding-top: 10px; margin-bottom: 10px; }
+  .checkpoint-button { padding-block: 8px 24px; }
+  .sync-bridge { top: 18px; }
+  .checkpoint-panel { padding-top: 12px; }
+  .checkpoint-panel .action-form { margin-top: 9px; }
+  .checkpoint-body { --art-width: 77px; }
 }
 @media (max-width: 355px) {
   .utility-button { width: 27px; }
@@ -543,7 +579,7 @@ h1[tabindex="-1"], h2[tabindex="-1"] { scroll-margin-block: 14px; }
   .keyring-heading { margin-bottom: 11px; }
   .checkpoint-button { padding-block: 11px 30px; }
   .checkpoint-meter { bottom: 12px; }
-  .sync-bridge { bottom: 8px; }
+  .sync-bridge { top: 27px; }
   .checkpoint-panel { padding-block: 16px; }
   .checkpoint-panel .action-form { margin-top: 12px; }
   .ring-view { max-width: 195px; justify-self: center; }

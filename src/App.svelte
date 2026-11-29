@@ -196,7 +196,7 @@
   <section class="keyring-workspace" aria-labelledby="keyring">
     <header class="keyring-heading">
       <div class="keyring-identity">
-        <h2 id="keyring" tabindex="-1">Devices &amp; sync</h2>
+        <h2 id="keyring" tabindex="-1">Where your passwords live</h2>
         <p class="membership" aria-live="polite" aria-atomic="true">{membershipByStage[stage]}</p>
       </div>
       <p class="phase-summary" class:complete={!!device} role="progressbar" aria-label="Keyring setup"

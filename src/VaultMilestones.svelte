@@ -17,19 +17,19 @@
   const locations = $derived([
     {
       id: "vault", name: "This device", icon: Laptop, identity: vault,
-      status: vault ? "Saved offline" : "Encrypted offline vault",
+      status: vault ? "Available offline" : "Use passwords offline",
       current: stage === "ready",
       title: vault ? "Your local vault" : "Create your local vault",
     },
     {
       id: "cloud", name: "Your cloud account", icon: Cloud, identity: account,
-      status: account ? "Encrypted copy saved" : "Encrypted sync copy",
+      status: account ? "Encrypted copy saved" : "Sync an encrypted copy",
       current: stage === "local",
       title: account ? "Your connected storage" : "Connect your cloud account",
     },
     {
       id: "device", name: device || "Second device", icon: Phone, identity: device,
-      status: device ? "Saved offline" : account ? "Ready to link" : "Offline vault copy",
+      status: device ? "Available offline" : "Same vault, also offline",
       current: stage === "cloud",
       title: device ? "Your vault is on both devices" : "Link your second device",
     },
@@ -45,8 +45,11 @@
         data-status={state} data-selected={selected === location.id}>
         <Tabs.Trigger value={location.id} class="checkpoint-button"
           aria-current={location.current ? "step" : undefined}>
+          <span class="copy-symbol" aria-hidden="true">
+            <location.icon class="location-icon" strokeWidth={1.25} />
+            <Lock class="copy-mark" strokeWidth={2} />
+          </span>
           <span class="checkpoint-label">
-            <location.icon class="location-icon" strokeWidth={1.7} aria-hidden="true" />
             <span class:named-device={location.id === "device" && !!device} title={location.name}>{location.name}</span>
             {#if location.identity}<Check class="saved-check" strokeWidth={2.7} aria-hidden="true" />{/if}
           </span>
@@ -72,14 +75,20 @@
       <Tabs.Content value={location.id} class="checkpoint-panel" tabindex={-1}>
         <div class="panel-intro">
           <h2 id={"location-" + location.id} tabindex="-1">{location.title}</h2>
-          {#if location.current && location.id === "cloud"}
-            <p>Your storage syncs the encrypted vault to your next device.</p>
+          {#if location.current && location.id === "vault"}
+            <p>Your encrypted vault works without a cloud account. Connect your own storage when you want to sync.</p>
+          {:else if location.id === "vault" && vault}
+            <p>Your encrypted passwords are available on this device offline.</p>
+          {:else if location.id === "device" && device}
+            <p>If one device is unavailable, you can open your passwords on the other.</p>
+          {:else if location.current && location.id === "cloud"}
+            <p>Only an encrypted copy goes into your cloud account. Your vault stays on this device.</p>
           {:else if location.current && location.id === "device"}
             <p id="join-account">Open Nook on that device with <strong>{account}</strong>.</p>
           {:else if location.id === "cloud" && account}
             <p class="connected-account"><Lock aria-hidden="true" />{account}</p>
           {:else if !location.current && !location.identity}
-            <p>{location.id === "cloud" ? "Your storage will hold an encrypted copy of your vault." : "This device will keep an offline copy from your cloud account."}</p>
+            <p>{location.id === "cloud" ? "Your storage will hold an encrypted copy of your vault." : "Keep a second offline copy so you can still open your passwords if the first device is unavailable."}</p>
           {/if}
         </div>
         {#if location.current}

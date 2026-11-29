@@ -22,6 +22,7 @@
   <div class="passwords-toolbar">
     <div class="passwords-title">
       <h2 id="vault" tabindex="-1">Saved passwords</h2>
+      {#if vault}<span>Available offline</span>{/if}
     </div>
     {#if vault && !example}
       <Button variant="outline" class="add-example secondary-action rounded-none" onclick={() => setExample(true)}>
