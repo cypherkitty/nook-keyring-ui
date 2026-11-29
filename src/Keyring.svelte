@@ -170,6 +170,16 @@
   }
   .primary { min-height:44px; padding:10px 20px; background:var(--signal); color:var(--canvas); font-weight:600; }
   .dock .demo-link { display:inline-block; margin:8px 0 0; }
+  .primary + .demo-link {
+    display:block;
+    width:fit-content;
+    margin:12px 0 0 auto;
+    color:var(--quiet);
+    font-size:.82rem;
+  }
+  @media (max-width:540px) {
+    .primary + .demo-link { margin-inline:auto; }
+  }
   .demo-link + .demo-link { margin-inline-start:14px; }
   .share button { border:1px solid var(--quiet); padding:8px 16px; min-height:44px; font-size:.87rem; }
   .dock label { font-weight:600; font-size:.9rem; }
