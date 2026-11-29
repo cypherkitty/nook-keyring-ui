@@ -125,8 +125,13 @@
   .steps {
     display:grid;
     grid-template-columns:var(--setup-columns);
-    background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--dim) 55%,transparent) 0 1px,transparent 1px 7px)
-      center calc(var(--marker)/2 - 3px) / calc(100% - var(--end-track)) 6px no-repeat;
+    --tick-spacing:8px;
+    --track-width:calc(100% - var(--end-track));
+    background:
+      repeating-linear-gradient(90deg,var(--quiet) 0 1px,transparent 1px calc(6 * var(--tick-spacing)))
+        center calc(var(--marker)/2 - 7px) / var(--track-width) 14px no-repeat,
+      repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px var(--tick-spacing))
+        center calc(var(--marker)/2 - 3.5px) / var(--track-width) 7px no-repeat;
   }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
   .step-pointer {
