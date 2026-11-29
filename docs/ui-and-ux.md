@@ -1,24 +1,24 @@
 # Nook UI and UX
 
-Open directly on the keyring. Keep it visible as the first vault is created and the second device joins.
+Open directly on **My devices**. Show which devices hold an offline copy of the vault.
 
 ## Minimal UI text
 
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
-- Make the first device key the setup control. Attach it to the ring on success and label it **Offline copy**. Add a matching file mark to cloud storage once it holds the encrypted copy.
+- Use a device icon alongside **Set up this device**. On success, show a locked-file icon labeled **Offline copy** beneath the device name. Add a matching file mark to cloud storage once it holds the encrypted copy.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 
 ## Device setup
 
-Use **My devices** as the heading. The ring illustrates membership. Reserve the word *keyring* for technical documentation.
+Use the device name and a familiar device icon. Reserve the keyring metaphor for technical documentation.
 
 1. **Set up this device.** Create the default vault and show the device’s offline copy.
 2. **Add your cloud.** Offer Google Drive and Dropbox. Show the selected provider beside the encrypted sync copy.
 3. **Generate join link.** Show a link to copy and open on the other device. Generating the link leaves the device count at one.
 
-On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Add the second device to the ring after it joins.
+On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Show the second device under **My devices** after it joins.
 
 ## Main-screen design
 
