@@ -4,7 +4,7 @@
 
 <figure>
   <figcaption>
-    <h2>One vault, offline on each device</h2>
+    <h2>One vault. Every screen.</h2>
   </figcaption>
 
   <div class="locations">
