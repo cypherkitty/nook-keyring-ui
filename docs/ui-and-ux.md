@@ -9,7 +9,8 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
    - After creating the keyring · **1 device** — show this device as the first keyring member with its named offline copy. Keep the second slot outlined.
 2. **Link another device through the user’s cloud.**
    - Offer **Connect my cloud storage** on the first device. The prototype presents a demo account picker.
-   - After connecting storage · **1 device** — connecting storage identifies the encrypted sync copy. Show the selected account on both the cloud connection and the second device. Prompt the user to open Nook there, connect that same account and choose **Join this keyring**.
+   - After connecting storage · **1 device** — the first device waits. Show the account name and tell the owner to open Nook on the second device.
+   - On the second device, offer **Connect my cloud storage**. Show the discovered vault and **Join this keyring** only after the owner chooses the same account. A different account can be changed before joining.
    - After linking the second device · **2 devices** — fill the second slot with the device’s name and its offline copy from the cloud. Both copies carry the same vault name.
 
 ## Main-screen design

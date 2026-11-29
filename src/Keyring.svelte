@@ -47,8 +47,8 @@
         {#if device}
           {@render copy(true, "Offline copy from your cloud")}
         {:else if stage === "cloud"}
-          {@render copy(false, "Ready to copy from your cloud")}
-          <p class="purpose" id="join-account">Open Nook on the second device and connect the same account, <strong>{account}</strong>, to join this keyring.</p>
+          {@render copy(false, "Waiting for the second device")}
+          <p class="purpose" id="join-account">On your second device, open Nook, connect <strong>{account}</strong> and choose <strong>Join this keyring</strong> to get an offline copy.</p>
           {@render children()}
         {:else}
           {@render copy(false, "Link through your cloud to keep a copy here")}

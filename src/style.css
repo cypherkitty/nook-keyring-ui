@@ -230,3 +230,4 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--warm); outline
 @media (prefers-reduced-motion: reduce) {
   [data-slot="dialog-content"], [data-slot="dialog-overlay"], [data-slot="progress-indicator"], .action, .setup-input { animation: none; transition: none; }
 }
+.demo-link { color: var(--warm); font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }

@@ -17,6 +17,7 @@
   let submittedValue = null;
   const actions = {
     cloud: { title: "Choose cloud storage", submit: "Use this account" },
+    join: { title: "Connect storage on this device", submit: "Use this account" },
     reset: { title: "Reset this workspace?", submit: "Reset workspace" },
   };
 
@@ -25,7 +26,7 @@
     submittedValue = null;
     if (kind === "reset") cancelButton?.focus();
     else {
-      selection = account || demoAccounts[0];
+      selection = kind === "join" ? "" : account || demoAccounts[0];
       picker?.focus();
     }
   }
@@ -59,6 +60,7 @@
       </Dialog.Title>
       <Dialog.Description class="dialog-description">
         {#if kind === "reset"}Clear the vault name, cloud account and linked devices saved in this browser.
+        {:else if kind === "join"}Choose the demo account connected on the first device.
         {:else}Try connecting <strong>{vault}</strong> with a demo account. On the second device, use the same account.{/if}
       </Dialog.Description>
     </Dialog.Header>
@@ -67,6 +69,7 @@
         <div class="field">
           <label for="setup-account">Demo storage account</label>
           <select id="setup-account" class="setup-input" bind:this={picker} bind:value={selection}>
+            {#if kind === "join"}<option value="" disabled>Choose an account</option>{/if}
             {#each choices as choice}<option value={choice}>{choice}</option>{/each}
           </select>
         </div>
@@ -85,7 +88,7 @@
             </Button>
           {/snippet}
         </Dialog.Close>
-        <Button type="submit" class="action rounded-none">
+        <Button type="submit" class="action rounded-none" disabled={kind === "join" && !selection}>
           {actions[kind].submit}
         </Button>
       </Dialog.Footer>
