@@ -13,7 +13,7 @@ Lead with **Keys, not accounts** and the device–cloud illustration. Place a sm
 
 ## Device setup
 
-Use **My device** for the device in hand and **My other device** for the one receiving the invitation. On the receiving screen, **My device** refers to the device opening the link. Pair device labels with familiar icons. Reserve the keyring metaphor for technical documentation.
+Use **My device** for the device in hand. In the architecture illustration, label the stacked screens **My other devices** to show that more devices can join. On the receiving screen, **My device** refers to the device opening the link. Pair device labels with familiar icons. Reserve the keyring metaphor for technical documentation.
 
 1. **Set up my device.** Setting up the device creates the default vault and its first offline copy. Once setup succeeds, check step 01.
 2. **Cloud sync.** Offer Google Drive and Dropbox. Show the selected provider in setup.
@@ -21,7 +21,7 @@ Use **My device** for the device in hand and **My other device** for the one rec
 4. **Set up my device.** The link lands on step 04. Enter a device name and choose **Set up my device** to advance. Use the same vault header, progress markers and action area. Show the receiving device and its cloud in the diagram.
 5. **Sign in to my cloud.** Use the step 02 provider picker and name the account to reuse. When the vault is found, offer **Join vault**. Confirm with **Device linked**. Keep storage mechanics out of setup labels.
 
-After pairing, keep the diagram and completed tracker visible. Place each confirmed device on a branch from **My cloud**. Put its saved name below its locked pictogram. The branches wrap across rows as devices join. Keep this diagram visible during subsequent invitations, with the QR code at step 03. Show the vault and member count beside **Add device**. Each invitation reuses step 03 on the inviting device and steps 04–05 on the joining device. Keep the count at the confirmed membership until the join finishes.
+The architecture illustration stays the same as devices join. After pairing, keep the completed tracker and offer **Add device** beside the vault. The linked-device count opens **My devices**, where each confirmed device appears by name. Once cloud storage is connected, branches from the cloud show which devices share the vault. Wrap the branches as the cluster grows. **Back to vault** returns to the current setup action. Each invitation reuses step 03 on the inviting device and steps 04–05 on the joining device. Keep the count at the confirmed membership until the join finishes.
 
 ## Main-screen design
 

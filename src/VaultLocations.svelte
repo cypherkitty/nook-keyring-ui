@@ -4,10 +4,9 @@
   import Cloud from "@lucide/svelte/icons/cloud";
   import KeyRound from "@lucide/svelte/icons/key-round";
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
-  import LinkedDeviceDiagram from "./LinkedDeviceDiagram.svelte";
   import VaultPictogram from "./VaultPictogram.svelte";
 
-  let { receiving = false, members = [] } = $props();
+  let { receiving = false } = $props();
   let expanded = $state(false);
 </script>
 
@@ -37,9 +36,6 @@
     </div>
   </figcaption>
 
-  {#if members.length}
-    <LinkedDeviceDiagram {members} />
-  {:else}
   <div class="locations">
     {#snippet connector()}
       <span class="connector" aria-hidden="true"><ArrowRightLeft size={24} strokeWidth={2} aria-hidden="true" /></span>
@@ -63,9 +59,8 @@
         {#if !receiving}{@render connector()}{/if}
       </div>
     </div>
-    {#if !receiving}{@render device("New device", "phone")}{/if}
+    {#if !receiving}{@render device("My other devices", "devices")}{/if}
   </div>
-  {/if}
 </figure>
 
 <style>
@@ -128,7 +123,7 @@
     align-self:end;
     overflow-wrap:anywhere;
     gap:5px;
-    padding-inline:2px;
+    margin-inline:-8px;
     color:var(--quiet);
     font-size:.875rem;
     font-weight:500;

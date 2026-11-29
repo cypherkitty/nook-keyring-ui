@@ -3,11 +3,13 @@
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import { createInvite, inviteProvider } from "./join-link.js";
   import SecondDevice from "./SecondDevice.svelte";
+  import MyDevices from "./MyDevices.svelte";
   import Keyring from "./Keyring.svelte";
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
   let workspace = $state(readWorkspace());
   let route = $state(location.hash);
+  const devicesView = $derived(route === "#devices");
   const inviteRoute = $derived(route.startsWith("#join/"));
   const token = $derived(inviteRoute ? route.slice(6) : "");
   const phoneView = $derived(inviteRoute || route === "#second-device" || route === "#keyring/phone-preview");
@@ -31,6 +33,8 @@
     route = location.hash;
     if (phoneView) return focusSection(canReceive ? "vault-identity" : "second-device-title");
     switch (location.hash) {
+      case "#devices":
+        return focusSection("devices-title");
       case "#keyring/cloud":
       case "#keyring/device":
         return focusSection(location.hash.endsWith("/cloud") && account ? "location-cloud" : "vault-identity");
@@ -52,7 +56,7 @@
     if (event.key !== storageKey && event.key !== null) return;
     workspace = readWorkspace();
     sessionOnly = false;
-    if (!workspace.vault && !phoneView) {
+    if (!workspace.vault && !phoneView && !devicesView) {
       route = "";
       history.replaceState(null, "", location.pathname + location.search);
     }
@@ -110,7 +114,7 @@
 </script>
 
 <svelte:window onhashchange={followLink} onstorage={syncWorkspace} />
-<svelte:head><title>{phoneView ? "Link my device" : vault ? vault : "Set up my device"} · Nook</title></svelte:head>
+<svelte:head><title>{devicesView ? "My devices" : phoneView ? "Link my device" : vault ? vault : "Set up my device"} · Nook</title></svelte:head>
 
 <header class="masthead">
   <div class="header-inner">
@@ -131,7 +135,9 @@
 </header>
 
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
-  {#if phoneView}
+  {#if devicesView}
+    <MyDevices {vault} {account} {members} />
+  {:else if phoneView}
     {#key [route, account, invitation].join(":")}
       <SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} device={joinedMember?.name} count={members.length + 1}
         {invitation} available={canReceive} showBack={!!vault} onJoin={linkDevice} />

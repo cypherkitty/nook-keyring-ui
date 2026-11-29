@@ -4,7 +4,7 @@
   import Smartphone from "@lucide/svelte/icons/smartphone";
   import VaultLocations from "./VaultLocations.svelte";
 
-  let { current, completed, receiving = false, members = [], heading = "", action, footer } = $props();
+  let { current, completed, receiving = false, heading = "", action, footer } = $props();
   const groups = [
     { label: "Inviting device", icon: Laptop, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
     { label: "Joining device", icon: Smartphone, start: 4, labels: ["Set up", "Join vault"] }
@@ -12,7 +12,7 @@
 </script>
 
 <article class="workpiece" class:receiving aria-labelledby="vault-identity">
-  <VaultLocations {receiving} {members} />
+  <VaultLocations {receiving} />
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
@@ -53,7 +53,7 @@
   .workpiece {
     --dot-pitch:clamp(3px,.55vw,3.5px);
     --first-width:calc(21 * var(--dot-pitch));
-    --last-width:calc(11 * var(--dot-pitch));
+    --last-width:calc(13 * var(--dot-pitch));
     --end-track:clamp(92px,20vw,132px);
     --first-inset:calc((var(--end-track) - var(--first-width)) / 2);
     --last-inset:calc((var(--end-track) - var(--last-width)) / 2);

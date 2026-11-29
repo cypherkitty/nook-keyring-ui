@@ -1,5 +1,6 @@
 <script>
   import { tick } from "svelte";
+  import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
   import JoinLinkActions from "./JoinLinkActions.svelte";
   import VaultCopy from "./VaultCopy.svelte";
@@ -46,7 +47,7 @@
   {/snippet}
   {#if joinedName}
     <div class="vault-toolbar">
-      <VaultCopy {vault} caption={count + " devices linked"} />
+      <VaultCopy {vault} caption={"Syncs through " + account} />
       <button class="primary" id="add-device" onclick={onGenerate}>Add device</button>
     </div>
   {:else if waiting}
@@ -68,11 +69,18 @@
   {/if}
 {/snippet}
 
-{#snippet footer()}<p role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/snippet}
-<SetupWorkspace {current} {members} completed={joinedName ? 5 : waiting ? 3 : current - 1}
-  {action} footer={vault && !joinedName ? footer : undefined} />
+{#snippet footer()}
+  <a class="device-link" href="#devices" aria-label={"View my devices, " + count + " linked"}>
+    <span>{count} {count === 1 ? "device" : "devices"} linked</span>
+    <ArrowRight size={16} aria-hidden="true" />
+  </a>
+{/snippet}
+<SetupWorkspace {current} completed={joinedName ? 5 : waiting ? 3 : current - 1}
+  {action} footer={vault ? footer : undefined} />
 
 <style>
+  .device-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--quiet); font:500 .875rem var(--sans); }
+  .device-link:is(:hover,:focus-visible) { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
   .vault-toolbar { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
   .vault-toolbar button.primary { width:auto; flex:none; }
   .controls { min-width:0; text-align:right; }
