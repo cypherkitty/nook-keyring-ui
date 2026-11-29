@@ -6,6 +6,7 @@
       "name": "nook-vault",
       "dependencies": {
         "@fontsource-variable/instrument-sans": "^5.3.0",
+        "@fontsource/dm-serif-text": "^5.3.0",
         "@fontsource/ibm-plex-mono": "^5.3.0",
         "svelte": "^5.0.0",
       },
@@ -85,6 +86,8 @@
     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
 
     "@fontsource-variable/instrument-sans": ["@fontsource-variable/instrument-sans@5.3.0", "", {}, "sha512-u4gKbDBTNFGkg997tfQn3eHOhHuquWUFTRT/rwzuKtrxX5P2ekfs2x+LgBPP4P32+cC+vUwF1Cr+IdRoPQbrGw=="],
+
+    "@fontsource/dm-serif-text": ["@fontsource/dm-serif-text@5.3.0", "", {}, "sha512-4G+/AwGx1RMTVSvLNA4k2X/yzzuA5npFNnFu2VgcNZbbvQacEjGOqYubItnt/6yVKwfKxQ0C7Iyddhd6nYnjOQ=="],
 
     "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@5.3.0", "", {}, "sha512-eTgnZjZEGk1QtD3ZstF+Vclo2HLAni8YMy34/DxllwZvyz1lR/1RF/xTiAquOBO7MvqBx8D2Ig2WCPMVfdZu7Q=="],
 

@@ -118,7 +118,7 @@
     <div class="header-actions">
       {#if sessionOnly}<span class="session-status" role="status">This session only</span>{/if}
       {#if vault && route !== "#second-device"}
-        <Button variant="ghost" size="icon" class="utility-button rounded-none" aria-label="Workspace actions"
+        <Button variant="ghost" size="icon" class="utility-button" aria-label="Workspace actions"
           popovertarget="workspace-options" bind:ref={optionsButton}><More aria-hidden="true" /></Button>
         <div id="workspace-options" class="workspace-options" popover="auto" bind:this={options}>
           <button type="button" onclick={() => { options.hidePopover(); openDialog("reset", optionsButton); }}>Reset workspace…</button>
@@ -137,10 +137,10 @@
     {/snippet}
     {#snippet children()}
       {#if stage === "ready"}
-        <Button id="set-up-device" type="button" class="action rounded-none"
+        <Button id="set-up-device" type="button" class="action"
           aria-describedby="device-setup-purpose" onclick={setUpDevice}>Set up this device</Button>
       {:else if stage === "local"}
-        <Button id="connect-storage" type="button" class="action rounded-none"
+        <Button id="connect-storage" type="button" class="action"
           onclick={(event) => openDialog("cloud", event.currentTarget)}>Connect my cloud storage</Button>
       {/if}
     {/snippet}

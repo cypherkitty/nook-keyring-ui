@@ -1,4 +1,6 @@
 <script>
+  import Cloud from "@lucide/svelte/icons/cloud";
+  import { tick } from "svelte";
   import { Button } from "$lib/components/ui/button";
   import * as Dialog from "$lib/components/ui/dialog";
 
@@ -21,13 +23,14 @@
     reset: { title: "Reset this workspace?", submit: "Reset workspace" },
   };
 
-  function focusField(event) {
+  async function focusField(event) {
     event.preventDefault();
     submittedValue = null;
     if (kind === "reset") cancelButton?.focus();
     else {
       selection = kind === "join" ? "" : account || demoAccounts[0];
-      picker?.focus();
+      await tick();
+      (picker?.querySelector("input:checked") ?? picker?.querySelector("input"))?.focus();
     }
   }
 
@@ -49,7 +52,7 @@
 
 <Dialog.Root bind:open>
   <Dialog.Content
-    class="setup-dialog rounded-none"
+    class="setup-dialog"
     showCloseButton={false}
     onOpenAutoFocus={focusField}
     onCloseAutoFocus={finishClose}
@@ -66,13 +69,16 @@
     </Dialog.Header>
     <form class="dialog-form" onsubmit={submit}>
       {#if kind !== "reset"}
-        <div class="field">
-          <label for="setup-account">Demo storage account</label>
-          <select id="setup-account" class="setup-input" bind:this={picker} bind:value={selection}>
-            {#if kind === "join"}<option value="" disabled>Choose an account</option>{/if}
-            {#each choices as choice}<option value={choice}>{choice}</option>{/each}
-          </select>
-        </div>
+        <fieldset class="accounts" bind:this={picker}>
+          <legend>Demo storage account</legend>
+          {#each choices as choice}
+            <label>
+              <Cloud size={18} aria-hidden="true" />
+              <span>{choice}</span>
+              <input type="radio" name="storage-account" value={choice} bind:group={selection} required />
+            </label>
+          {/each}
+        </fieldset>
       {/if}
       <Dialog.Footer class="dialog-actions">
         <Dialog.Close>
@@ -82,16 +88,27 @@
               bind:ref={cancelButton}
               type="button"
               variant="outline"
-              class="cancel-action rounded-none"
+              class="cancel-action"
             >
               Cancel
             </Button>
           {/snippet}
         </Dialog.Close>
-        <Button type="submit" class="action rounded-none" disabled={kind === "join" && !selection}>
+        <Button type="submit" class="action" disabled={kind === "join" && !selection}>
           {actions[kind].submit}
         </Button>
       </Dialog.Footer>
     </form>
   </Dialog.Content>
 </Dialog.Root>
+
+
+<style>
+  .accounts { display: grid; gap: 7px; min-width: 0; }
+  legend { margin-bottom: 8px; font-size: .85rem; font-weight: 550; }
+  .accounts label { display: flex; align-items: center; gap: 11px; min-height: 44px; padding: 10px 13px; border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; }
+  .accounts label:has(:checked) { border-color: var(--signal); background: #f4ebf1; }
+  .accounts label:focus-within { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .accounts label span { flex: 1; overflow-wrap: anywhere; min-width: 0; }
+  input { accent-color: var(--signal); }
+</style>
