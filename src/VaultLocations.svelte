@@ -1,17 +1,28 @@
 <script>
+  import Cloud from "@lucide/svelte/icons/cloud";
+  import KeyRound from "@lucide/svelte/icons/key-round";
+  import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import VaultPictogram from "./VaultPictogram.svelte";
+
+  let expanded = $state(false);
 </script>
 
 <figure>
   <figcaption>
-    <h2>Keys, not accounts.</h2>
-    <details>
-      <summary>How Nook works</summary>
-      <div class="explanation">
-        <p class="intro">Nook is a passwordless, local first, decentralized secrets manager.</p>
-        <p>Your vault is encrypted before it leaves the browser, replicated only through storage you choose, and opened only by identities you authorize.</p>
-      </div>
-    </details>
+    <div class="caption-header">
+      <h2>Keys, not accounts.</h2>
+      <button type="button" aria-expanded={expanded} aria-controls="nook-explanation" onclick={() => expanded = !expanded}>
+        How Nook works
+      </button>
+    </div>
+    <div class="explanation" id="nook-explanation" hidden={!expanded}>
+      <p class="intro">Nook is a passwordless, local first, decentralized secrets manager.</p>
+      <p class="principles">
+        <span><LockKeyhole size={17} aria-hidden="true" /><span>Your vault is <strong>encrypted</strong> before it leaves the browser,</span></span>
+        <span><Cloud size={17} aria-hidden="true" /><span><strong>replicated</strong> only through storage you choose,</span></span>
+        <span><KeyRound size={17} aria-hidden="true" /><span>and <strong>opened</strong> only by identities you authorize.</span></span>
+      </p>
+    </div>
   </figcaption>
 
   <div class="locations">
@@ -43,42 +54,52 @@
     margin:0;
     padding:clamp(16px,3vw,24px) 0;
   }
-  figcaption h2 { padding-inline:14px; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
-  details { margin-top:6px; color:var(--quiet); text-align:center; }
-  summary {
-    display:grid;
-    justify-items:center;
-    align-content:center;
-    gap:4px;
-    width:fit-content;
+  figcaption { margin-inline:var(--laptop-inset) var(--phone-inset); }
+  .caption-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  h2 { text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
+  button {
+    display:inline-flex;
+    flex:none;
+    align-items:center;
+    gap:8px;
     min-height:44px;
-    margin-inline:auto;
-    padding-inline:8px;
-    cursor:pointer;
+    padding-inline:3px;
+    color:var(--quiet);
     font-size:.84rem;
     font-weight:500;
   }
-  summary::-webkit-details-marker { display:none; }
-  summary::after {
+  button::after {
     content:"";
     width:7px;
     height:7px;
     border:solid currentColor;
     border-width:0 1.5px 1.5px 0;
-    transform:rotate(45deg);
+    transform:translateY(-2px) rotate(45deg);
   }
-  details[open] summary::after { transform:translateY(2px) rotate(225deg); }
-  summary:hover, summary:focus-visible { color:var(--ink); }
-  .explanation {
+  button[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg); }
+  button:hover, button:focus-visible { color:var(--ink); }
+  .explanation { max-width:46ch; margin-block:16px 24px; color:var(--quiet); }
+  @media (max-width:540px) {
+    figcaption { margin-inline:0; }
+  }
+  .intro {
+    color:var(--ink);
+    font-size:1.06rem;
+    line-height:1.45;
+    text-wrap:pretty;
+  }
+  .principles {
     display:grid;
-    justify-items:center;
-    gap:8px;
-    margin:8px auto 22px;
-    padding-inline:12px;
-    text-wrap:balance;
+    gap:9px;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--rule);
+    font-size:.875rem;
+    line-height:1.5;
   }
-  .explanation p { max-width:55ch; font-size:.9rem; line-height:1.55; }
-  .explanation .intro { max-width:43ch; font-size:1.05rem; line-height:1.4; color:var(--ink); }
+  .principles > span { display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:baseline; }
+  .principles :global(svg) { align-self:start; margin-top:2px; color:var(--dim); }
+  .principles strong { color:var(--ink); font-weight:560; }
 
   .locations {
     --cloud-size:calc(17 * var(--dot-pitch));
@@ -86,7 +107,7 @@
     grid-template-columns:var(--setup-columns);
     grid-template-rows:auto auto;
     row-gap:10px;
-    margin-top:8px;
+    margin-top:24px;
     text-align:center;
   }
   .location {
