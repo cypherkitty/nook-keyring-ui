@@ -8,8 +8,9 @@
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
   let workspace = $state(readWorkspace());
-  let secondDeviceView = $state(location.hash === "#second-device");
-  let phonePreview = $state(location.hash === "#keyring/phone-preview");
+  let route = $state(location.hash);
+  const phoneView = $derived(route === "#second-device" ||
+    (Boolean(workspace.account) && (route === "#keyring/phone-preview" || (!route && !workspace.device))));
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
   let dialogKind = $state("cloud");
@@ -28,13 +29,12 @@
   }
 
   function followLink() {
-    secondDeviceView = location.hash === "#second-device";
-    phonePreview = location.hash === "#keyring/phone-preview";
-    if (secondDeviceView || (phonePreview && account)) return focusSection("second-device-title");
+    route = location.hash;
+    if (phoneView) return focusSection("second-device-title");
     switch (location.hash) {
       case "#keyring/cloud":
       case "#keyring/device":
-        return focusSection(location.hash.endsWith("/cloud") && account ? "location-cloud" : stage === "cloud" ? "handoff" : "vault-identity");
+        return focusSection(location.hash.endsWith("/cloud") && account ? "location-cloud" : "vault-identity");
       case "#vault":
       case "#vault/keyring":
       case "#keyring":
@@ -46,7 +46,6 @@
 
   function save(next) {
     workspace = next;
-    if (!next.account) phonePreview = false;
     sessionOnly = !writeWorkspace(next);
   }
 
@@ -58,8 +57,8 @@
     if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device) return;
     dialogOpen = false;
     opener = null;
-    if (!workspace.vault && !secondDeviceView) {
-      phonePreview = false;
+    if (!workspace.vault && route !== "#second-device") {
+      route = "";
       history.replaceState(null, "", location.pathname + location.search);
     }
   }
@@ -72,9 +71,13 @@
 
   function linkDevice(name, connectedAccount) {
     const current = sessionOnly ? workspace : readWorkspace();
-    if (!(secondDeviceView || phonePreview) || !current.vault || current.account !== connectedAccount || current.device) {
+    if (!phoneView || !current.vault || current.account !== connectedAccount || current.device) {
       workspace = current;
       return;
+    }
+    if (!route) {
+      route = "#keyring/phone-preview";
+      history.replaceState(null, "", route);
     }
     save({ ...current, device: name });
     focusSection("second-device-title");
@@ -92,17 +95,19 @@
       opener.focus();
     } else if (dialogKind === "reset") {
       save(emptyWorkspace());
+      route = "";
       history.replaceState(null, "", location.pathname + location.search);
       focusSection("set-up-device");
     } else if (stage === "local" || stage === "cloud") {
       save({ ...workspace, account: value });
-      focusSection("handoff");
+      location.hash = "#keyring/phone-preview";
+      followLink();
     }
   }
 </script>
 
 <svelte:window onhashchange={followLink} onstorage={syncWorkspace} />
-<svelte:head><title>{secondDeviceView ? "Second device" : vault ? "Keyring · " + vault : "Set up this device"} · Nook</title></svelte:head>
+<svelte:head><title>{phoneView ? "Second device" : vault ? "Keyring · " + vault : "Set up this device"} · Nook</title></svelte:head>
 
 <header class="masthead">
   <div class="header-inner">
@@ -112,7 +117,7 @@
     </div>
     <div class="header-actions">
       {#if sessionOnly}<span class="session-status" role="status">This session only</span>{/if}
-      {#if vault && !secondDeviceView}
+      {#if vault && route !== "#second-device"}
         <Button variant="ghost" size="icon" class="utility-button rounded-none" aria-label="Workspace actions"
           popovertarget="workspace-options" bind:ref={optionsButton}><More aria-hidden="true" /></Button>
         <div id="workspace-options" class="workspace-options" popover="auto" bind:this={options}>
@@ -123,31 +128,23 @@
   </div>
 </header>
 
-<main class="workbench" data-stage={stage} aria-labelledby={secondDeviceView ? "second-device-title" : "vault-identity"}>
-  {#if secondDeviceView}
-    {#key account}
-      <SecondDevice {vault} {account} {device} onJoin={linkDevice} />
-    {/key}
-  {:else}
-    <Keyring {stage} {vault} {account} {device} onEdit={(trigger) => openDialog("cloud", trigger)} showPhone={phonePreview && Boolean(account)}>
-      {#snippet receiver()}
-        {#key account}
-          <SecondDevice {vault} {account} {device} embedded onJoin={linkDevice} />
-        {/key}
-      {/snippet}
-      {#snippet children()}
-        {#if stage === "ready"}
-          <Button id="set-up-device" type="button" class="action rounded-none"
-            aria-describedby="device-setup-purpose" onclick={setUpDevice}>Set up this device</Button>
-        {:else if stage === "local"}
-          <Button id="connect-storage" type="button" class="action rounded-none"
-            onclick={(event) => openDialog("cloud", event.currentTarget)}>Connect my cloud storage</Button>
-        {:else if stage === "cloud"}
-          {#if !phonePreview}<a class="demo-link" href="#keyring/phone-preview">Open phone preview</a>{/if}
-        {/if}
-      {/snippet}
-    </Keyring>
-  {/if}
+<main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
+  <Keyring {stage} {vault} {account} {device} showPhone={phoneView} onEdit={(trigger) => openDialog("cloud", trigger)}>
+    {#snippet receiver()}
+      {#key account}
+        <SecondDevice {vault} {account} {device} onJoin={linkDevice} />
+      {/key}
+    {/snippet}
+    {#snippet children()}
+      {#if stage === "ready"}
+        <Button id="set-up-device" type="button" class="action rounded-none"
+          aria-describedby="device-setup-purpose" onclick={setUpDevice}>Set up this device</Button>
+      {:else if stage === "local"}
+        <Button id="connect-storage" type="button" class="action rounded-none"
+          onclick={(event) => openDialog("cloud", event.currentTarget)}>Connect my cloud storage</Button>
+      {/if}
+    {/snippet}
+  </Keyring>
 </main>
 
 <SetupDialog bind:open={dialogOpen} kind={dialogKind} {account} {vault} onReturn={closeDialog} />

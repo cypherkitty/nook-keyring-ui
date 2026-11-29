@@ -1,104 +1,71 @@
 <script>
-  import Key from "@lucide/svelte/icons/key-round";
+  import Laptop from "@lucide/svelte/icons/laptop";
+  import Phone from "@lucide/svelte/icons/smartphone";
+  import Link from "@lucide/svelte/icons/link-2";
   import Check from "@lucide/svelte/icons/check";
-  import Cloud from "@lucide/svelte/icons/cloud";
   import VaultCopy from "./VaultCopy.svelte";
 
   let { stage, vault, account, device, onEdit, children, showPhone, receiver } = $props();
   const count = $derived(device ? 2 : vault ? 1 : 0);
 </script>
 
-<section class="keyring-workspace" aria-labelledby="vault-identity">
-  <header>
-    <div class="identity"><Key aria-hidden="true" size={25} /><h1 id="vault-identity" tabindex="-1">My keyring</h1></div>
-    <span class="count" role="status">{count} {count === 1 ? "device" : "devices"} linked</span>
+<section class="workspace" aria-labelledby="vault-identity">
+  <header class="identity">
+    <h1 id="vault-identity" tabindex="-1">My keyring</h1>
+    <span class="membership" role="status"><Link size={15} aria-hidden="true"/>{count} {count === 1 ? "device" : "devices"} linked</span>
   </header>
-  <ol class="members" aria-label="Build your keyring">
-    <li class:built={vault} aria-current={!vault ? "step" : undefined}>
-      <span class="binding" aria-hidden="true">{#if vault}<Check size={14}/>{:else}1{/if}</span>
-      <div class="entry">
-        <div class="instruction">
-          {#if vault}
-            <h2>First device added</h2>
-          {:else}
-            <h2>Start your keyring here</h2>
-            <p id="device-setup-purpose">Keep your passwords on this device, even offline.</p>
-            {@render children()}
-          {/if}
-        </div>
-        {#key Boolean(vault)}
-          <VaultCopy {vault} kind="local" holder="This device" pending={!vault} />
-        {/key}
+  <nav aria-label="Device view">
+    <a href="#keyring" aria-current={!showPhone ? "page" : undefined}><Laptop size={19} aria-hidden="true"/>This device
+      {#if vault}<Check size={13} aria-label="Linked"/>{/if}
+    </a>
+    {#if account || showPhone}
+      <a href="#keyring/phone-preview" aria-current={showPhone ? "page" : undefined}><Phone size={17} aria-hidden="true"/>{device || "Phone preview"}
+        {#if device}<Check size={13} aria-label="Linked"/>{/if}
+      </a>
+    {:else}
+      <span class="upcoming"><Phone size={17} aria-hidden="true"/>Your phone</span>
+    {/if}
+  </nav>
+  <div class="desk">
+    {#if account || showPhone}
+      <div hidden={!showPhone}>{@render receiver()}</div>
+    {/if}
+    {#if !showPhone && stage === "ready"}
+      <VaultCopy holder="This device" kind="local" pending {vault} />
+      <div class="command">
+        <p id="device-setup-purpose">Start with an offline vault here. Use your cloud to bring it to your phone.</p>
+        {@render children()}
       </div>
-    </li>
-    <li class:built={device} class:upcoming={!vault} aria-current={vault && !device ? "step" : undefined}>
-      <span class="binding" aria-hidden="true">{#if device}<Check size={14}/>{:else}2{/if}</span>
-      <div class="entry" class:single={!account}>
-        <div class="instruction">
-          {#if device}
-            <h2>Phone added to your keyring</h2>
-            <p>Copy received through <strong>{account}</strong>.</p>
-          {:else if stage === "cloud"}
-            <h2 id="handoff" tabindex="-1">Continue on your phone</h2>
-            <p>Open Nook on your phone and connect <strong>{account}</strong> to join this keyring.</p>
-            {@render children()}
-            {#if showPhone}<div class="origin"><VaultCopy {vault} kind="cloud" holder={account} /></div>{/if}
-          {:else}
-            <h2>Give your phone an offline copy</h2>
-            <p>Your phone gets the same vault through your own cloud account.</p>
-            {#if stage === "local"}{@render children()}{/if}
-          {/if}
-        </div>
-        {#if showPhone}
-          {@render receiver()}
-        {:else if device}
-          <VaultCopy {vault} kind="phone" holder={device} />
-        {:else if account}
-          <VaultCopy {vault} kind="cloud" holder={account} />
+    {:else if !showPhone}
+      <VaultCopy holder="This device" kind="local" {vault} />
+      <div class="command">
+        {#if stage === "local"}
+          <p>Connect your cloud so your phone can get its own encrypted copy.</p>
+          {@render children()}
+        {:else}
+          <p id="location-cloud" tabindex="-1">Sync through <strong>{account}</strong></p>
+          {#if !device}<button class="demo-link" aria-label="Change cloud account" onclick={(e) => onEdit(e.currentTarget)}>Change account</button>{/if}
         {/if}
       </div>
-      {#if account}
-        <div class="source" id="location-cloud" tabindex="-1">
-          <Cloud size={16} aria-hidden="true"/>
-          <span>{device ? "Encrypted sync" : "Connected storage"} · {account}</span>
-          {#if !device}<button aria-label="Change cloud account" onclick={(e) => onEdit(e.currentTarget)}>Change account</button>{/if}
-        </div>
-      {/if}
-    </li>
-  </ol>
+    {/if}
+  </div>
 </section>
 
 <style>
-  .keyring-workspace { max-width: 850px; margin: 8px auto; }
-  header, .identity { display: flex; align-items: center; }
-  header { flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-bottom: 22px; }
-  .identity { gap: 12px; }
-  .identity :global(svg) { color: var(--signal); }
-  h1 { font: 580 clamp(1.85rem, 4vw, 2.65rem)/1.1 var(--sans); letter-spacing: -.055em; }
-  .count { color: var(--quiet); font: .78rem var(--mono); }
-  .members { margin: 0; padding: 0 0 0 15px; list-style: none; }
-  li { position: relative; padding: clamp(22px,3vw,32px) clamp(16px,3vw,30px) clamp(22px,3vw,32px) clamp(24px,4vw,44px); border-left: 2px solid #72756b; background: #202320; }
-  li + li { border-top: 1px solid #40443e; }
-  li[aria-current] { border-left-color: var(--signal); }
-  li.built { border-left-color: #c7cdbd; }
-  li.upcoming { background: #191b19; }
-  .binding { position: absolute; left: -13px; top: clamp(22px,3vw,32px); display: grid; place-items: center; width: 24px; height: 24px; color: #b4b7ab; background: #1d201d; border: 1px solid #73766b; border-radius: 50%; font: .75rem var(--mono); }
-  [aria-current] .binding { color: #231e18; background: var(--signal); border-color: var(--signal); }
-  .built .binding { background: #eaece3; color: #2a3828; border-color: #eaece3; }
-  .entry { display: grid; grid-template-columns: minmax(0,1fr) minmax(190px, .76fr); align-items: center; gap: clamp(15px,3vw,32px); }
-  .entry:has(:global(.receiver)) { grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: start; }
-  .entry.single { grid-template-columns: 1fr; }
-  .origin { margin-top: 16px; }
-  .instruction { min-width: 0; }
-  h2 { font: 580 clamp(1.15rem,2.8vw,1.65rem)/1.14 var(--sans); letter-spacing: -.04em; overflow-wrap: anywhere; }
-  .upcoming h2 { font-size: 1.15rem; color: #cecec5; }
-  p { margin: 7px 0 0; max-width: 49ch; color: var(--quiet); font-size: .93rem; line-height: 1.45; overflow-wrap: anywhere; }
-  .instruction :global(button), .instruction :global(a) { display: inline-flex; margin-top: 16px; }
-  .source { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 20px; padding-top: 13px; border-top: 1px solid #41463d; color: var(--quiet); font-size: .8rem; overflow-wrap: anywhere; }
-  .source button { margin-left: auto; color: var(--warm); text-decoration: underline; text-underline-offset: 3px; }
-  @media(max-width: 620px) {
-    .entry, .entry:has(:global(.receiver)) { grid-template-columns: 1fr; }
-    .entry :global(.copy) { max-width: 28rem; }
-    header { margin-bottom: 16px; }
-  }
+  .workspace { max-width: 720px; margin: clamp(0px,2vh,24px) auto; }
+  .identity, .membership, nav, nav a, .upcoming, .command { display: flex; align-items: center; }
+  .identity { justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; padding-bottom: 24px; }
+  h1 { font: 580 clamp(1.65rem,3vw,2.1rem)/1.1 var(--sans); letter-spacing: -.055em; }
+  .membership { gap: 7px; color: var(--quiet); font: .74rem var(--mono); }
+  nav { gap: 3px; align-items: stretch; }
+  nav a, .upcoming { gap: 8px; padding: 11px clamp(10px,2vw,20px); min-width: 0; overflow-wrap: anywhere; font-size: .9rem; font-weight: 570; }
+  nav :global(svg) { flex: none; }
+  nav a { color: #d5d4cf; background: #242625; border-top: 2px solid transparent; }
+  nav a:hover { background: #343631; }
+  nav a[aria-current] { color: #292923; background: #eeeee7; border-top-color: var(--signal); }
+  .upcoming { color: #a5a69f; border: 1px dashed #50524c; border-bottom: 0; }
+  .desk { background: #eeeee7; color: #272920; padding: clamp(20px,4vw,42px); }
+  .command { justify-content: space-between; flex-wrap: wrap; gap: 16px 20px; margin-top: 24px; border-top: 1px solid #c8c9bf; padding-top: 20px; }
+  .command p { flex: 1 1 190px; max-width: 44ch; color: #474c41; font-size: .95rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .command :global(.demo-link) { color: #744018; }
 </style>

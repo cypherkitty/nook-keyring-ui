@@ -1,38 +1,34 @@
 <script>
-  import Lock from "@lucide/svelte/icons/lock-keyhole";
-  import Laptop from "@lucide/svelte/icons/laptop";
-  import Phone from "@lucide/svelte/icons/smartphone";
+  import Vault from "@lucide/svelte/icons/vault";
   import Cloud from "@lucide/svelte/icons/cloud";
-
+  import HardDrive from "@lucide/svelte/icons/hard-drive";
   let { vault, holder, kind, pending = false } = $props();
-  const Icon = $derived(kind === "cloud" ? Cloud : kind === "phone" ? Phone : Laptop);
 </script>
 
-<div class="copy" class:pending class:remote={kind === "cloud"}>
-  <div class="seal"><Lock size={23} strokeWidth={1.6} aria-hidden="true" /></div>
+<div class="document" class:pending>
+  <div class="cover" aria-hidden="true"><Vault size={34} strokeWidth={1.4}/></div>
   <div class="details">
-    <span class="holder"><Icon size={14} aria-hidden="true" />{holder}</span>
-    <strong>{vault || "Personal vault"}</strong>
-    <span class="type">{pending ? "Offline copy after setup" : kind === "cloud" ? "Encrypted sync copy" : "Available offline"}</span>
+    <span class="location">
+      {#if kind === "cloud"}<Cloud size={14} aria-hidden="true" /> Found in {holder}
+      {:else}<HardDrive size={14} aria-hidden="true" /> {holder}{/if}
+    </span>
+    <h2>{vault || "Personal vault"}</h2>
+    <p>{pending ? "Ready to create" : kind === "cloud" ? "Encrypted copy" : "Available offline"}</p>
   </div>
 </div>
 
 <style>
-  .copy { display: flex; align-items: stretch; border: 1px solid #dedfd6; background: #eaece3; color: #222a22; min-width: 0; }
-  .seal { display: grid; place-items: center; flex: none; width: 54px; color: #81471d; border-right: 1px solid #bdbfb4; background: #e4e5d9; }
-  .details { display: grid; gap: 3px; padding: 12px 14px; min-width: 0; }
-  .holder { display: flex; gap: 6px; align-items: center; font: .73rem/1.4 var(--mono); overflow-wrap: anywhere; }
-  .holder :global(svg) { flex: none; }
-  strong { font: 610 1.15rem/1.2 var(--sans); letter-spacing: -.035em; overflow-wrap: anywhere; }
-  .type { color: #4d584a; font-size: .81rem; }
-  .remote { background: #35322c; color: #f8ede1; border-color: #7c6c59; }
-  .remote .seal { background: #3f372d; color: #ffc998; border-color: #74634f; }
-  .remote .type { color: #dbcbb9; }
-  .pending { background: transparent; border: 1px dashed #73756b; color: #dfdfd6; }
-  .pending .seal { background: transparent; color: #a9aa9e; border-right: 1px dashed #73756b; }
-  .pending .type { color: #b9bcb1; }
+  .document { display: flex; align-items: center; gap: 20px; min-width: 0; }
+  .cover { display: grid; place-items: center; flex: none; width: 62px; height: 76px; border-left: 5px solid #ef8745; color: #ffbb89; background: #292c27; }
+  .pending .cover { color: #686c60; background: #e3e5db; border: 1px dashed #949888; border-left: 5px solid #b5baac; }
+  .details { min-width: 0; overflow-wrap: anywhere; }
+  h2 { margin: 5px 0 1px; font: 580 clamp(1.55rem,4vw,2.4rem)/1.07 var(--sans); letter-spacing: -.05em; }
+  p { color: #515849; font-size: .88rem; }
+  .location { display: flex; align-items: center; gap: 6px; font: .76rem/1.4 var(--mono); color: #50554b; }
+  .location :global(svg) { flex: none; }
+  @media (max-width: 450px) { .document { gap: 13px; } .cover { width: 48px; height: 62px; } }
   @media(prefers-reduced-motion: no-preference) {
-    .copy:not(.pending) { animation: receive .3s ease-out; }
-    @keyframes receive { from { opacity: .5; transform: translateY(-6px); } }
+    .document:not(.pending) { animation: receive .25s ease-out; }
+    @keyframes receive { from { opacity: .65; transform: translateY(-5px); } }
   }
 </style>
