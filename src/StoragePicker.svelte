@@ -35,5 +35,7 @@
   button { display:grid; justify-items:center; gap:6px; min-width:85px; font:.8rem var(--sans); color:var(--ink); }
   .seal { display:grid; place-items:center; width:50px; height:50px; border:1px solid var(--dim); border-radius:50%; }
   button:hover .seal,button:focus-visible .seal { border-color:var(--ink); background:var(--surface); }
+  button:focus-visible { outline:none; }
+  button:focus-visible .seal { outline:2px solid var(--signal); outline-offset:3px; }
   svg { width:21px; height:21px; }
 </style>
