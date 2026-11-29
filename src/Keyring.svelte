@@ -12,7 +12,7 @@
   let field = $state(null);
   const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
   const steps = $derived([
-    { label: "Local access", complete: !!vault },
+    { label: vault ? "First device added" : "Add first device", complete: !!vault },
     { label: account && !editing ? account : "Cloud sync", complete: !!account },
     { label: device ? device + " joined" : invite ? "Waiting to join" : "Second device", complete: !!device }
   ]);

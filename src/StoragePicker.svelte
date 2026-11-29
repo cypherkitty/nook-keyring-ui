@@ -21,7 +21,7 @@
 
 <style>
   fieldset { min-width:0; margin:auto; text-align:center; }
-  legend { width:100%; font-size:1.05rem; margin-bottom:12px; }
+  legend:not(.sr-only) { width:100%; font-size:1.05rem; margin-bottom:12px; }
   .providers { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
   button { display:grid; justify-items:center; gap:6px; min-width:85px; font:.8rem var(--sans); color:var(--ink); }
   .seal { display:grid; place-items:center; width:50px; height:50px; border:1px solid var(--dim); }
