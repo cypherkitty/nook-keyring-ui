@@ -1,11 +1,9 @@
 <script>
   import { onMount, tick } from "svelte";
-  import Safe from "@lucide/svelte/icons/vault";
   import More from "@lucide/svelte/icons/ellipsis";
   import { Button } from "$lib/components/ui/button";
   import { Input } from "$lib/components/ui/input";
-  import LinkedVault from "./LinkedVault.svelte";
-  import VaultMilestones from "./VaultMilestones.svelte";
+  import Keyring from "./Keyring.svelte";
   import SetupDialog from "./SetupDialog.svelte";
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
@@ -22,12 +20,6 @@
   let optionsButton = $state(null);
   const { vault, account, device } = $derived(workspace);
   const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
-  const membershipByStage = {
-    ready: "0 devices linked",
-    local: "1 device · Local only",
-    cloud: "1 device · Cloud connected",
-  };
-
   async function focusSection(id) {
     await tick();
     const heading = document.getElementById(id);
@@ -88,7 +80,7 @@
     event.preventDefault();
     if (stage !== "local" || !email.trim()) return;
     save({ ...workspace, account: email.trim() });
-    focusSection(device ? "location-device" : "device-name");
+    focusSection("device-name");
   }
 
   function linkDevice(event) {
@@ -96,7 +88,7 @@
     const name = deviceName.trim();
     if (stage !== "cloud" || !name) return;
     save({ ...workspace, device: name });
-    focusSection("vault-identity");
+    focusSection("location-device");
   }
 
   function openDialog(kind, trigger) {
@@ -117,7 +109,7 @@
       focusSection("vault-name");
     } else if (stage === "cloud") {
       save({ ...workspace, account: value });
-      focusSection(device ? "location-device" : "device-name");
+      focusSection("device-name");
     }
   }
 </script>
@@ -145,46 +137,36 @@
 </header>
 
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
-  {#if stage === "linked"}
-    <LinkedVault {vault} {device} {account} />
-  {:else}
-    <div class="vault-heading">
-      <span class="vault-emblem"><Safe aria-hidden="true" /></span>
-      <h1 id="vault-identity" tabindex="-1" title={vault || "My keyring"}>{vault || "My keyring"}</h1>
-      <p class="membership" aria-live="polite" aria-atomic="true"><span class="member-meter" aria-hidden="true"><i class:filled={!!vault}></i><i class:filled={!!device}></i></span>{membershipByStage[stage]}</p>
-    </div>
-    <VaultMilestones {stage} {vault} {account}
-      onEdit={(trigger) => openDialog("cloud", trigger)}>
-        {#if stage === "ready"}
-          <form class="action-form" aria-label="Create a vault on this device" onsubmit={createVault}>
-            <div class="field">
-              <label for="vault-name">Vault name</label>
-              <Input id="vault-name" class="setup-input rounded-none" bind:value={vaultName}
-                pattern={".*\\S.*"} title="Enter a vault name" required autocomplete="off" />
-            </div>
-            <Button type="submit" class="action rounded-none">Create vault</Button>
-          </form>
-        {:else if stage === "local"}
-          <form class="action-form" aria-label="Connect your own cloud account" onsubmit={connectAccount}>
-            <div class="field">
-              <label for="cloud-email">Cloud account email</label>
-              <Input id="cloud-email" class="setup-input rounded-none" type="email" bind:value={email}
-                placeholder="you@example.com" required autocomplete="off" autocapitalize="none" spellcheck={false} />
-            </div>
-            <Button type="submit" class="action rounded-none">Connect storage</Button>
-          </form>
-        {:else if stage === "cloud"}
-          <form class="action-form" aria-label="Join from the second device with the same cloud account" onsubmit={linkDevice}>
-            <div class="field">
-              <label for="device-name">Device name</label>
-              <Input id="device-name" class="setup-input rounded-none" bind:value={deviceName} aria-describedby="join-account"
-                pattern={".*\\S.*"} title="Enter a device name" required autocomplete="off" />
-            </div>
-            <Button type="submit" class="action rounded-none">Link device</Button>
-          </form>
-        {/if}
-    </VaultMilestones>
-  {/if}
+  <Keyring {stage} {vault} {account} {device} onEdit={(trigger) => openDialog("cloud", trigger)}>
+    {#if stage === "ready"}
+      <form class="action-form" aria-label="Create a vault on this device" onsubmit={createVault}>
+        <div class="field">
+          <label for="vault-name">Vault name</label>
+          <Input id="vault-name" class="setup-input rounded-none" bind:value={vaultName}
+            pattern={".*\\S.*"} title="Enter a vault name" required autocomplete="off" />
+        </div>
+        <Button type="submit" class="action rounded-none">Create vault</Button>
+      </form>
+    {:else if stage === "local"}
+      <form class="action-form" aria-label="Connect your own cloud account" onsubmit={connectAccount}>
+        <div class="field">
+          <label for="cloud-email">Cloud account email</label>
+          <Input id="cloud-email" class="setup-input rounded-none" type="email" bind:value={email}
+            placeholder="you@example.com" required autocomplete="off" autocapitalize="none" spellcheck={false} />
+        </div>
+        <Button type="submit" class="action rounded-none">Connect storage</Button>
+      </form>
+    {:else if stage === "cloud"}
+      <form class="action-form" aria-label="Join from the second device with the same cloud account" onsubmit={linkDevice}>
+        <div class="field">
+          <label for="device-name">Device name</label>
+          <Input id="device-name" class="setup-input rounded-none" bind:value={deviceName} aria-describedby="join-account"
+            pattern={".*\\S.*"} title="Enter a device name" required autocomplete="off" />
+        </div>
+        <Button type="submit" class="action rounded-none">Link device</Button>
+      </form>
+    {/if}
+  </Keyring>
 </main>
 
 <SetupDialog bind:open={dialogOpen} kind={dialogKind} bind:value={dialogValue} {vault} onReturn={closeDialog} />

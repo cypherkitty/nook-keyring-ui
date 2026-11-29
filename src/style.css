@@ -217,75 +217,15 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--warm); outline
   margin-inline: auto;
 }
 .workbench { padding-block: clamp(23px, 4.5svh, 46px) 38px; }
-.vault-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-.vault-heading h1 { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 560 clamp(1.65rem,3vw,2.35rem)/1.1 var(--sans); letter-spacing: -.045em; }
-.vault-emblem { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 1px solid #664433; background: #28221e; color: var(--warm); }
-.vault-emblem svg { width: 22px; }
-.membership { flex: none; margin: 0 0 0 auto; color: var(--quiet); font: .78rem var(--mono); }
-/* Each device earns a local copy. Its setup control lives in the same row. */
-.membership { display: flex; align-items: center; gap: 9px; }
-.member-meter { display: flex; gap: 3px; }
-.member-meter i { width: 10px; height: 7px; border: 1px solid #72736d; }
-.member-meter i.filled { background: var(--warm); border-color: var(--warm); }
-.setup-list { border-block: 1px solid #535451; background: #191b1b; }
-.step {
-  --step-pad: clamp(17px, 2.5vw, 34px);
-  display: grid; position: relative;
-  grid-template-columns: 34px minmax(0, 1.1fr) minmax(0, 1fr); align-items: center;
-  gap: clamp(14px, 2.3vw, 32px); padding: 34px var(--step-pad); min-height: 165px;
-}
-.step + .step { border-top: 1px solid #393b39; }
-.step.active { background: #e8e8e1; color: #202420; box-shadow: inset 3px 0 var(--signal); color-scheme: light; }
-.step-number {
-  position: relative; display: grid; place-items: center; width: 34px; height: 34px;
-  border: 1px solid #646661; color: #c7c8c2; font: 500 .83rem var(--mono);
-}
-.step.active .step-number { color: #57290d; border-color: #b1805e; background: #ffceab; }
-.step.saved .step-number { color: var(--success); border-color: #496a53; background: #213128; }
-.step-number svg { width: 18px; height: 18px; }
-.gain, .step-action { min-width: 0; }
-.device-label { display: flex; align-items: center; gap: 8px; color: #bcbfb8; font: .8rem/1.4 var(--mono); overflow-wrap: anywhere; }
-.device-label svg { flex: none; width: 20px; height: 20px; }
-.step.active .device-label, .step.active .capability { color: #4a514a; }
-.gain h2 { margin: 9px 0 10px; font: 560 clamp(1.35rem, 2.4vw, 2rem)/1.12 var(--sans); letter-spacing: -.045em; text-wrap: balance; }
-.capability, .account-line { display: flex; align-items: center; gap: 7px; font-size: .86rem; color: var(--quiet); }
-.capability svg, .account-line svg { flex: none; width: 15px; height: 15px; }
-.step-action { display: grid; gap: 12px; }
-.future-copy, .vault-copy {
-  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 15px;
-  color: #c2c4be; border: 1px dashed #5b605a; font-size: .92rem; overflow-wrap: anywhere;
-}
-.vault-copy { color: var(--ink); border: 1px solid #49574b; background: #222824; }
-.future-copy svg, .vault-copy svg { width: 18px; flex: none; }
-.status { margin-left: auto; white-space: nowrap; color: var(--quiet); font: .7rem var(--mono); }
-.account-line { color: inherit; overflow-wrap: anywhere; }
-.account-line span { min-width: 0; }
-.account-line button { margin-left: auto; padding: 4px; text-decoration: underline; text-underline-offset: 3px; }
-.step.active .field label { color: #41453f; }
-.step.active .setup-input { color: #20231f; background: #fafaf5; border-color: #878d84; box-shadow: none; }
-.step.active .setup-input::placeholder { color: #646b60; }
-.step.active .action { color: white; border-color: #252b25; background: #252b25; }
-.step.active .action:hover { background: #404940; }
-.step.active :focus-visible { outline: 2px solid #9a4b1c; outline-offset: 3px; }
 [tabindex="-1"]:focus { outline: none; }
-@media (max-width: 800px) {
-  .step { grid-template-columns: 34px minmax(0, 1fr); gap: 14px; padding-block: 23px; }
-  .step-number { align-self: start; }
-  .step-action { grid-column: 2; }
-}
 @media (max-width: 460px) {
   .header-inner { min-height: 47px; }
   .brand { gap: 9px; }
   .wordmark { font-size: 1.55rem; }
   .brand-purpose { padding-left: 9px; font-size: .7rem; }
-  .vault-heading { flex-wrap: wrap; gap: 6px 9px; }
-  .vault-heading h1 { max-width: calc(100% - 46px); }
-  .membership, .session-status { font-size: .63rem; }
-  .step { grid-template-columns: 27px minmax(0,1fr); gap: 12px; padding-inline: 12px; }
-  .step-number { width: 27px; height: 27px; font-size: .72rem; }
+  .session-status { font-size: .63rem; }
   .action-form { flex-wrap: wrap; }
   .action-form .field { flex-basis: 145px; }
-  .future-copy, .vault-copy { padding: 9px; gap: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-slot="dialog-content"], [data-slot="dialog-overlay"], [data-slot="progress-indicator"], .action, .setup-input { animation: none; transition: none; }
