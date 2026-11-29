@@ -36,7 +36,7 @@
 </script>
 
 <article class="workpiece" aria-labelledby="vault-identity">
-  <VaultLocations {vault} {account} />
+  <VaultLocations {vault} />
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={device ? "Setup complete" : "Device setup"}>
     {#if device}<h2>Setup complete</h2>{/if}

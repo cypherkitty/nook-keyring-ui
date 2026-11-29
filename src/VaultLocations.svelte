@@ -2,10 +2,10 @@
   import ArrowLeftRight from "@lucide/svelte/icons/arrow-left-right";
   import Laptop from "@lucide/svelte/icons/laptop";
   import Smartphone from "@lucide/svelte/icons/smartphone";
-  import CloudMark from "./CloudMark.svelte";
+  import Cloud from "@lucide/svelte/icons/cloud";
   import VaultCopy from "./VaultCopy.svelte";
 
-  let { vault, account } = $props();
+  let { vault } = $props();
 </script>
 
 <figure>
@@ -28,8 +28,8 @@
       {/snippet}
       {@render connector()}
       <span class="sync-label">
-        <span class="cloud-mark"><CloudMark provider={account} size={26} /></span>
-        <span>{account || "Your cloud"}</span>
+        <Cloud size={26} strokeWidth={1.6} aria-hidden="true" />
+        <span>Your cloud</span>
       </span>
       {@render connector()}
       <span class="sr-only">keeps both offline copies in sync.</span>
@@ -94,7 +94,6 @@
     font-size:.82rem;
     font-weight:520;
   }
-  .cloud-mark { display:grid; place-items:center; }
   .sync-label > span:last-child {
     position:absolute;
     top:calc(100% + 3px);
