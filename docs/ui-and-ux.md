@@ -7,7 +7,7 @@ Lead with **One vault. On your devices. Synced by your cloud.** and the device�
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
 - Keep the architecture illustration stable throughout setup. Label each device’s offline copy and use two-way arrows to show encrypted sync through the owner’s cloud.
-- Set the three circular setup controls in a distinct strip below the illustration. A single downward arrow crosses the gap at the current step. Hide it when setup is complete. Keep the short tick marks within the strip. Show the current action, completed steps, chosen provider and linked-device count there.
+- Set the three circular setup controls directly on the page background, with whitespace below the illustration. A single downward arrow crosses the gap at the current step. Hide it when setup is complete. Keep the short tick marks between the controls. Show the current action, completed steps, chosen provider and linked-device count there.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 

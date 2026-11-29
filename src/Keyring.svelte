@@ -110,17 +110,13 @@
   .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; }
   .setup-panel {
     --marker:44px;
-    --inset:18px;
-    --gap:38px;
+    --gap:44px;
     margin-top:var(--gap);
-    padding:var(--inset) 0 14px;
-    border-radius:14px;
-    background:var(--surface);
   }
   .step-pointer {
     position:absolute;
     left:50%;
-    bottom:calc(100% + var(--inset));
+    bottom:100%;
     transform:translateX(-50%);
     height:var(--gap);
     display:grid;
