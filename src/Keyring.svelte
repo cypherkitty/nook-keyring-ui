@@ -86,6 +86,8 @@
 
 <style>
   .workpiece {
+    --end-track:clamp(92px,20vw,132px);
+    --setup-columns:var(--end-track) minmax(0,1fr) var(--end-track);
     container-type:inline-size;
     display:grid;
     grid-template-columns:minmax(0, min(704px, 100% - 32px));
@@ -117,9 +119,9 @@
   .setup-panel h2 { margin:0 0 16px; font-size:1.12rem; font-weight:560; }
   .steps {
     display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:var(--setup-columns);
     background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--dim) 55%,transparent) 0 1px,transparent 1px 7px)
-      left calc(var(--marker)/2 - 3px) / 100% 6px no-repeat;
+      center calc(var(--marker)/2 - 3px) / calc(100% - var(--end-track)) 6px no-repeat;
   }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
   .step-pointer {
@@ -149,7 +151,7 @@
   .done .marker { border-color:var(--quiet); color:var(--ink); }
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
   .dock {
-    --anchor:calc((var(--column) - .5) * 100% / 3);
+    --anchor:calc(var(--end-track) / 2 + (var(--column) - 1) * (50% - var(--end-track) / 2));
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
     gap:20px;

@@ -15,27 +15,27 @@
     {#snippet connector()}
       <span class="connector" aria-hidden="true"><ArrowLeftRight size={14} /></span>
     {/snippet}
-    {#snippet device(label, Icon, connectsToCloud)}
+    {#snippet device(label, Icon)}
       <div class="location">
         <div class="device-label"><Icon size={15} aria-hidden="true" /><span>{label}</span></div>
         <div class="symbol">
           <span class="vault" aria-hidden="true">
             <KeyRound size={27} strokeWidth={1.8} />
           </span>
-          {#if connectsToCloud}{@render connector()}{/if}
         </div>
       </div>
     {/snippet}
 
-    {@render device("My device", Laptop, true)}
+    {@render device("My device", Laptop)}
     <div class="location relay">
       <div class="symbol">
+        {@render connector()}
         <Cloud size={30} strokeWidth={1.6} aria-hidden="true" />
         {@render connector()}
       </div>
       <div class="caption">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
     </div>
-    {@render device("My other device", Smartphone, false)}
+    {@render device("My other device", Smartphone)}
   </div>
 </figure>
 
@@ -48,7 +48,7 @@
 
   .locations {
     display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-columns:var(--setup-columns);
     grid-template-rows:auto auto auto;
     --vault-width:clamp(58px, 10vw, 76px);
     row-gap:10px;
@@ -114,16 +114,17 @@
   }
   .connector {
     position:absolute;
-    left:calc(50% + var(--vault-width) / 2 + 3px);
-    right:calc(-50% + 19px);
+    --vault-edge:calc((var(--vault-width) - var(--end-track)) / 2 + 3px);
+    left:var(--vault-edge);
+    right:calc(50% + 19px);
     display:flex;
     align-items:center;
     gap:3px;
     color:var(--dim);
   }
-  .relay .connector {
+  .connector:last-child {
     left:calc(50% + 19px);
-    right:calc(-50% + var(--vault-width) / 2 + 3px);
+    right:var(--vault-edge);
   }
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
   .caption {
