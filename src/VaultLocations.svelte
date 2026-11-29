@@ -1,4 +1,5 @@
 <script>
+  import CircleQuestionMark from "@lucide/svelte/icons/circle-question-mark";
   import Cloud from "@lucide/svelte/icons/cloud";
   import KeyRound from "@lucide/svelte/icons/key-round";
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
@@ -11,8 +12,16 @@
   <figcaption>
     <div class="caption-header">
       <h2>Keys, not accounts.</h2>
-      <button type="button" aria-expanded={expanded} aria-controls="nook-explanation" onclick={() => expanded = !expanded}>
-        How Nook works
+      <button
+        class="help"
+        type="button"
+        aria-label="How Nook works"
+        title="How Nook works"
+        aria-expanded={expanded}
+        aria-controls="nook-explanation"
+        onclick={() => expanded = !expanded}
+      >
+        <CircleQuestionMark size={18} strokeWidth={1.6} aria-hidden="true" />
       </button>
     </div>
     <div class="explanation" id="nook-explanation" hidden={!expanded}>
@@ -55,31 +64,17 @@
     padding-top:clamp(16px,3vw,24px);
   }
   figcaption { width:fit-content; max-width:100%; margin-inline:auto; }
-  .caption-header { display:flex; align-items:center; gap:clamp(12px, 3vw, 24px); }
+  .caption-header { display:flex; align-items:center; gap:2px; }
   h2 { text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
-  button {
-    display:inline-flex;
+  .help {
+    display:grid;
     flex:none;
-    align-items:center;
-    gap:10px;
-    min-height:44px;
-    padding:8px 14px;
-    border:1px solid var(--rule);
-    background:var(--surface);
-    color:var(--ink);
-    font-size:.84rem;
-    font-weight:500;
+    place-items:center;
+    width:44px;
+    height:44px;
+    color:var(--dim);
   }
-  button::after {
-    content:"";
-    width:7px;
-    height:7px;
-    border:solid currentColor;
-    border-width:0 1.5px 1.5px 0;
-    transform:translateY(-2px) rotate(45deg);
-  }
-  button[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg); }
-  button[aria-expanded="true"], button:hover, button:focus-visible { border-color:var(--quiet); background:var(--muted); }
+  .help:hover, .help:focus-visible, .help[aria-expanded="true"] { color:var(--ink); }
   .explanation { contain:inline-size; max-width:46ch; margin-top:16px; color:var(--quiet); }
   .intro {
     color:var(--ink);
