@@ -128,9 +128,7 @@
   {#if phoneView}
     {#key account}<SecondDevice {vault} {account} {device} onJoin={linkDevice} />{/key}
   {:else}
-    {#key Boolean(vault)}
-      <Keyring {stage} {vault} {account} {device} onSetup={setUpDevice} onConnect={connectStorage} />
-    {/key}
+    <Keyring {stage} {vault} {account} {device} onSetup={setUpDevice} onConnect={connectStorage} />
   {/if}
 </main>
 
