@@ -4,7 +4,6 @@
   import { createInvite, inviteProvider } from "./join-link.js";
   import SecondDevice from "./SecondDevice.svelte";
   import Keyring from "./Keyring.svelte";
-  import SetupDialog from "./SetupDialog.svelte";
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
   let workspace = $state(readWorkspace());
@@ -13,8 +12,6 @@
   const token = $derived(inviteRoute ? route.slice(6) : "");
   const phoneView = $derived(inviteRoute || route === "#second-device" || route === "#keyring/phone-preview");
   let sessionOnly = $state(false);
-  let dialogOpen = $state(false);
-  let opener;
   const { vault, account, device, invite } = $derived(workspace);
   const demoProvider = $derived(inviteProvider(token));
   const canReceive = $derived(inviteRoute ? !!demoProvider && (!vault || invite === token) : !!(invite || device));
@@ -51,12 +48,8 @@
 
   function syncWorkspace(event) {
     if (event.key !== storageKey && event.key !== null) return;
-    const previous = workspace;
     workspace = readWorkspace();
     sessionOnly = false;
-    if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device && previous.invite === workspace.invite) return;
-    dialogOpen = false;
-    opener = null;
     if (!workspace.vault && !phoneView) {
       route = "";
       history.replaceState(null, "", location.pathname + location.search);
@@ -96,21 +89,11 @@
     focusSection("join-qr");
   }
 
-  function openReset(event) {
-    opener = event.currentTarget;
-    dialogOpen = true;
-  }
-
-  function closeDialog(value) {
-    if (!opener) return;
-    if (value === null) {
-      opener.focus();
-    } else {
-      save(emptyWorkspace());
-      route = "";
-      history.replaceState(null, "", location.pathname + location.search);
-      focusSection("set-up-device");
-    }
+  function resetWorkspace() {
+    save(emptyWorkspace());
+    route = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    focusSection("set-up-device");
   }
 </script>
 
@@ -126,7 +109,7 @@
     <div class="header-actions">
       {#if sessionOnly}<span class="session-status" role="status">This session only</span>{/if}
       {#if vault && !phoneView}
-        <button class="workspace-reset" type="button" aria-haspopup="dialog" onclick={openReset}>
+        <button class="workspace-reset" type="button" onclick={resetWorkspace}>
           <RotateCcw size={15} aria-hidden="true" />
           Reset workspace
         </button>
@@ -145,5 +128,3 @@
     <Keyring {vault} {account} {device} {invite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
   {/if}
 </main>
-
-<SetupDialog bind:open={dialogOpen} onReturn={closeDialog} />

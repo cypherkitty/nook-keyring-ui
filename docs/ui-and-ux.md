@@ -33,7 +33,7 @@ Use **My device** for the device in hand and **My other device** for the one rec
 ## Workspace actions and feedback
 
 - Before the second device joins, place a square, thinly outlined back button in the upper-left corner of the action panel with a left arrow, step 02 and “Back to cloud sync.” Show the two provider logos side by side with their names underneath. When revisiting storage, focus the current provider and attach a small check to its logo. Keeping the provider returns to step 03 with its existing join link.
-- Once setup begins, show **Reset workspace** in the first device’s header. It opens the reset confirmation directly.
+- Once setup begins, show **Reset workspace** in the first device’s header. One click clears saved setup progress and returns focus to **Set up my device**.
 - Show **This session only** if setup progress cannot be saved.
 
 ## Checks for setup changes
