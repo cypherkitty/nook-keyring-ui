@@ -1,10 +1,10 @@
 <script>
-  import Vault from "@lucide/svelte/icons/vault";
+  import KeyRound from "@lucide/svelte/icons/key-round";
   let { vault, caption } = $props();
 </script>
 
 <div class="vault-file">
-  <span class="vault-mark"><Vault size={32} strokeWidth={1.7} aria-hidden="true" /></span>
+  <span class="vault-mark"><KeyRound size={32} strokeWidth={1.7} aria-hidden="true" /></span>
   <div><strong>{vault || "Personal vault"}</strong><small>{caption}</small></div>
 </div>
 

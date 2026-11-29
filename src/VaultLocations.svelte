@@ -1,9 +1,9 @@
 <script>
   import ArrowLeftRight from "@lucide/svelte/icons/arrow-left-right";
-  import Laptop from "@lucide/svelte/icons/laptop";
+  import Laptop from "@lucide/svelte/icons/laptop-minimal";
   import Phone from "@lucide/svelte/icons/smartphone";
   import Cloud from "@lucide/svelte/icons/cloud";
-  import Vault from "@lucide/svelte/icons/vault";
+  import Lock from "@lucide/svelte/icons/lock-keyhole";
 
 </script>
 
@@ -15,8 +15,12 @@
     {#snippet copy(name, Icon, caption, connectionLabel = "")}
       <li>
         <span class="symbol" aria-hidden="true">
-          <Icon size={42} strokeWidth={1.35} />
-          <span class="vault-mark"><Vault size={23} strokeWidth={1.8} /></span>
+          <Icon size={54} strokeWidth={1.25} />
+          {#if Icon === Cloud}
+            <span class="cloud-lock"><Lock size={15} strokeWidth={2} /></span>
+          {:else}
+            <span class="password">•••</span>
+          {/if}
         </span>
         {#if connectionLabel}
           <span class="connection" role="img" aria-label={connectionLabel}>
@@ -27,9 +31,9 @@
         <small>{caption}</small>
       </li>
     {/snippet}
-    {@render copy("This device", Laptop, "Offline copy", "This device syncs both ways through your cloud.")}
+    {@render copy("This device", Laptop, "Passwords offline", "This device syncs both ways through your cloud.")}
     {@render copy("Your cloud", Cloud, "Encrypted sync", "The other device syncs through the same cloud account.")}
-    {@render copy("Another device", Phone, "Offline copy")}
+    {@render copy("Another device", Phone, "Passwords offline")}
   </ul>
 </figure>
 
@@ -61,8 +65,17 @@
     height:1px;
     background:var(--rule);
   }
-  .symbol { display:grid; place-items:center; position:relative; width:60px; height:60px; border:1px solid var(--rule); margin-bottom:10px; color:var(--quiet); }
-  .vault-mark { position:absolute; right:-1px; bottom:-1px; display:grid; place-items:center; width:25px; height:25px; color:var(--canvas); background:var(--signal); }
+  .symbol { display:grid; place-items:center; position:relative; width:60px; height:60px; margin-bottom:10px; color:var(--quiet); }
+  .cloud-lock { position:absolute; transform:translate(-3px,1px); color:var(--ink); }
+  .password {
+    position:absolute;
+    transform:translateY(-3px);
+    padding:0 2px;
+    border:1px solid var(--dim);
+    color:var(--ink);
+    font:12px/10px var(--mono);
+    letter-spacing:-1px;
+  }
   strong { font-weight:520; font-size:.95rem; overflow-wrap:anywhere; max-width:100%; }
   small { color:var(--quiet); font-size:.78rem; }
 </style>

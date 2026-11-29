@@ -2,7 +2,7 @@
   import { tick } from "svelte";
   import { renderSVG } from "uqr";
   import { shareableJoinUrl } from "./join-link.js";
-  import Vault from "@lucide/svelte/icons/vault";
+  import KeyRound from "@lucide/svelte/icons/key-round";
   import Copy from "@lucide/svelte/icons/copy";
   import Check from "@lucide/svelte/icons/check";
 
@@ -33,7 +33,7 @@
 <section class="invitation" aria-labelledby="scan-title">
   <header>
     {@render backToCloud()}
-    <span class="identity"><Vault size={18} aria-hidden="true" />{vault}</span>
+    <span class="identity"><KeyRound size={18} aria-hidden="true" />{vault}</span>
   </header>
   <div class="scan">
     <img id="join-qr" tabindex="-1" src={qrImage} alt="Join link for the other device" width="168" height="168" />
