@@ -1,5 +1,4 @@
 <script>
-  import Check from "@lucide/svelte/icons/check";
   import Laptop from "@lucide/svelte/icons/laptop";
   import Phone from "@lucide/svelte/icons/smartphone";
   import CloudSync from "@lucide/svelte/icons/cloud-sync";
@@ -10,8 +9,8 @@
 
 <figure>
   <figcaption><h2>Open the same vault offline on either device</h2></figcaption>
-  <ol aria-label="Device setup">
-    {#snippet copy(index, action, name, Icon, ready, caption, connection = null)}
+  <ul aria-label="Vault locations">
+    {#snippet copy(index, name, Icon, ready, caption, connection = null)}
       <li class:ready aria-current={activeStep === index ? "step" : undefined}>
         <span class="symbol" aria-hidden="true">
           <Icon size={42} strokeWidth={1.35} />
@@ -22,41 +21,29 @@
         {/if}
         <strong>{name}</strong>
         <small>{caption}</small>
-        {#if !device}
-          <span class="step-action">
-            <span class="marker" aria-hidden="true">{#if ready && index !== activeStep}<Check size={12} />{:else}{index + 1}{/if}</span>
-            {action}
-          </span>
-        {/if}
       </li>
     {/snippet}
-    {@render copy(0, "Set up device", "This device", Laptop, vault, vault ? "Available offline" : "After setup", {
+    {@render copy(0, "This device", Laptop, vault, vault ? "Available offline" : "After setup", {
       active: !!account,
       label: account ? `This device syncs both ways with ${account}.` : "Connect your cloud to sync this device’s vault."
     })}
-    {@render copy(1, "Add your cloud", account || "Your cloud", CloudSync, account, "Encrypted sync", {
+    {@render copy(1, account || "Your cloud", CloudSync, account, "Encrypted sync", {
       active: !!device,
       label: device ? `${device} syncs both ways with ${account}.` : "The other device will sync through your cloud after joining."
     })}
-    {@render copy(2, invite ? "Open join link" : "Generate join link", device || "Another device", Phone, device, device ? "Available offline" : invite ? "Waiting to join" : "After joining")}
-  </ol>
+    {@render copy(2, device || "Another device", Phone, device, device ? "Available offline" : invite ? "Waiting to join" : "After joining")}
+  </ul>
 </figure>
 
 <style>
   figure { margin:0; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--surface); }
   figcaption { padding:14px 16px 4px; font-size:1rem; font-weight:600; letter-spacing:-.02em; }
-  ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:10px; }
-  li[aria-current] { background:color-mix(in srgb,var(--signal) 9%,transparent); box-shadow:inset 0 -3px var(--signal); }
+  ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:12px 0 16px; }
   li[aria-current] .symbol { color:var(--signal); }
-  .step-action { display:flex; flex-direction:column; gap:4px; align-items:center; width:100%; margin-top:auto; padding-top:12px; font-size:.77rem; color:var(--quiet); }
-  .marker { display:grid; place-items:center; border:1px solid currentColor; border-radius:50%; width:21px; height:21px; font-family:var(--mono); }
-  li[aria-current] .step-action { color:var(--ink); }
-  li[aria-current] .marker { background:var(--signal); color:var(--canvas); border-color:var(--signal); }
-
-  li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; padding:12px 5px; text-align:center; }
+  li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; padding:0 5px; text-align:center; }
   .connection {
     position:absolute;
-    top:33px;
+    top:21px;
     z-index:1;
     left:calc(50% + 31px);
     width:calc(100% - 62px);
