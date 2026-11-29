@@ -63,15 +63,15 @@
 </section>
 
 <style>
-  .receiver { max-width:500px; margin:auto; }
+  .receiver { max-width:680px; margin:0 var(--gutter); padding-block:clamp(22px,6vh,64px); }
   .back { display:inline-block; color:var(--signal); padding:8px 0; font-size:.85rem; margin-bottom:10px; }
-  .screen { background:var(--surface); color:var(--ink); padding:clamp(20px,4vw,32px); border:1px solid var(--rule); border-radius:12px; }
+  .screen { color:var(--ink); padding-block:22px; border-block:1px solid var(--rule); font-family:var(--mono); }
   h1 { font-size:1.65rem; font-weight:580; letter-spacing:-.045em; overflow-wrap:anywhere; }
   p { color:var(--quiet); font-size:.9rem; line-height:1.45; margin:6px 0 20px; overflow-wrap:anywhere; }
   .screen :global(.vault-file) { margin-top:12px; padding:13px 0; border-block:1px solid var(--rule); }
   .source { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:.82rem; overflow-wrap:anywhere; }
   .source :global(svg) { flex:none; }
-  form { display:grid; gap:8px; margin-top:17px; }
+  form { max-width:390px; display:grid; gap:8px; margin-top:17px; }
   form p { margin:0; }
   label { font-size:.82rem; font-weight:560; }
 </style>

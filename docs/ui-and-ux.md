@@ -6,7 +6,7 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
-- Put **Set up this device** beside the laptop icon under **Devices with offline access**. On success, show **This device** in that same spot with a checkmark and **Offline copy**.
+- Show the current action at the command prompt. After setup, mark **This device** with a check and **Offline copy** above the prompt.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 
@@ -16,7 +16,7 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
    - On first open · **0 devices** — show the local vault and one action, **Set up this device**. It creates the keyring and names the first vault **Personal vault** automatically.
    - After creating the keyring · **1 device** — show this device as the first keyring member with its named offline copy.
 2. **Link another device through the user’s cloud.**
-   - Offer **Add a device via my cloud** below the local copy. Expand the account picker there and offer **Connect my cloud storage**.
+   - Offer **Add a device via my cloud** below the local copy. The prompt becomes **Connect my cloud storage**. Choosing a demo account connects it and reveals the handoff.
    - After connecting storage · **1 device** — stay in the local keyring. Name the connected account and explain how to join from another device. A separate demo link opens the join flow.
    - On the second device, offer **Connect my cloud storage**. Show the discovered vault and **Join this keyring** only after the owner chooses the same account. A different account can be changed before joining.
    - After linking the second device · **2 devices** — confirm membership and offline access alongside the connected account.
