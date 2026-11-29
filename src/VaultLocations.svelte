@@ -11,7 +11,7 @@
 <figure>
   <figcaption>
     <div class="caption-header">
-      <h2>Keys, not accounts.</h2>
+      <h2>Keys, not accounts</h2>
       <button
         class="help"
         type="button"

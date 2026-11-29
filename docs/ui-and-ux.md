@@ -1,6 +1,6 @@
 # Nook UI and UX
 
-Lead with **Keys, not accounts.** and the device–cloud illustration. Place a small question-mark icon immediately to the right of the headline. Give it a 44px tap target and the accessible name **How Nook works**. Expand its description below, aligned with the headline’s left edge. Keep the introduction, divider and three icon-led lines together on the page background. Start the device–cloud illustration below in its own darker band with a subtle top rule. Place the progress stepper below the illustration, then the current setup action in an action area spanning the two vaults. Show the linked-device count once the first device is set up.
+Lead with **Keys, not accounts** and the device–cloud illustration. Place a small question-mark icon immediately to the right of the headline. Give it a 44px tap target and the accessible name **How Nook works**. Expand its description below, aligned with the headline’s left edge. Keep the introduction, divider and three icon-led lines together on the page background. Start the device–cloud illustration below in its own darker band with a subtle top rule. Place the progress stepper below the illustration, then the current setup action in an action area spanning the two vaults. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
