@@ -21,7 +21,7 @@ Each linked device keeps an encrypted copy for offline use. Your own cloud stora
 
 ## What the prototype implements
 
-The Svelte 5 and shadcn-svelte app places each setup action beside the access it provides. Creating the vault fills the first device slot. Connecting storage prepares sync. The same keyring stays visible throughout setup. Its device and storage records update in place on each saved action. Linking the second device adds its offline copy. Returning users see their linked devices and storage account. The cloud account can be changed until the second device joins.
+The Svelte 5 and shadcn-svelte app places each setup action beside the access it provides. Creating the vault fills the first device slot. Connecting storage prepares sync. The same keyring stays visible throughout setup. Its two devices share one keyring. Matching named tiles show the offline copies, with the shared cloud account beneath them. Linking the second device adds its offline copy. Returning users see their linked devices and storage account. The cloud account can be changed until the second device joins.
 
 Encryption, cloud sign-in, and cross-device sync are simulated. `src/workspace.js` saves the vault name, account label, and device name in browser local storage, scoped to each deployment path. Reloading restores setup progress. Tabs on the same deployment share updates. If a save cannot persist, the app shows **This session only**.
 
