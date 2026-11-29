@@ -5,6 +5,10 @@
 <figure>
   <figcaption>
     <h2>Keys, not accounts.</h2>
+    <details>
+      <summary>How Nook works</summary>
+      <p>Nook is a passwordless, local first, decentralized secrets manager. Your vault is encrypted before it leaves the browser, replicated only through storage you choose, and opened only by identities you authorize.</p>
+    </details>
   </figcaption>
 
   <div class="locations">
@@ -37,6 +41,30 @@
     padding:clamp(16px,3vw,24px) 0;
   }
   figcaption h2 { padding-inline:14px; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
+  details { margin-top:4px; color:var(--quiet); }
+  summary {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    width:fit-content;
+    min-height:44px;
+    margin-inline:auto;
+    padding-inline:6px;
+    cursor:pointer;
+    font-size:.875rem;
+  }
+  summary::-webkit-details-marker { display:none; }
+  summary::after {
+    content:"";
+    width:7px;
+    height:7px;
+    border:solid currentColor;
+    border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  details[open] summary::after { transform:translateY(2px) rotate(225deg); }
+  summary:hover, summary:focus-visible { color:var(--ink); }
+  details p { max-width:54ch; margin:0 auto 16px; padding-inline:12px; font-size:.94rem; line-height:1.55; }
 
   .locations {
     --cloud-size:calc(17 * var(--dot-pitch));
@@ -44,7 +72,7 @@
     grid-template-columns:var(--setup-columns);
     grid-template-rows:auto auto;
     row-gap:10px;
-    margin-top:24px;
+    margin-top:8px;
     text-align:center;
   }
   .location {
