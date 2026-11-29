@@ -2,6 +2,7 @@
   import { tick } from "svelte";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
   import Check from "@lucide/svelte/icons/check";
+  import JoinLinkActions from "./JoinLinkActions.svelte";
   import VaultCopy from "./VaultCopy.svelte";
   import VaultLocations from "./VaultLocations.svelte";
   import StoragePicker from "./StoragePicker.svelte";
@@ -9,8 +10,6 @@
   let { vault, account, device, invite, onSetup, onConnect, onGenerate } = $props();
   let editing = $state(false);
   let field = $state(null);
-  let urlField = $state(null);
-  let copyStatus = $state("");
   const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
   const steps = $derived([
     { label: "Local access", complete: !!vault },
@@ -18,17 +17,6 @@
     { label: device ? device + " joined" : invite ? "Waiting to join" : "Second device", complete: !!device }
   ]);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(url);
-      copyStatus = "Copied";
-    } catch {
-      urlField?.focus();
-      urlField?.select();
-      copyStatus = "Link selected. Copy to share.";
-    }
-  }
-
   const count = $derived(device ? 2 : vault ? 1 : 0);
 
   $effect(() => {
@@ -36,7 +24,6 @@
   });
 
   async function edit() {
-    copyStatus = "";
     editing = true;
     await tick();
     field?.querySelector('button[aria-current="true"]')?.focus();
@@ -75,7 +62,7 @@
           Back to cloud sync
         </button>
       {/if}
-      <VaultCopy {vault} caption={["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
+      <VaultCopy {vault} caption={activeStep === 2 && invite ? "Open the join link on your other device" : ["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
       <div class="controls">
         {#if !vault}
           <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>
@@ -85,10 +72,7 @@
           </div>
         {:else}
           {#if invite}
-            <label for="join-url">Open on your other device</label>
-            <div class="share"><input id="join-url" bind:this={urlField} value={url} readonly onclick={(event) => event.currentTarget.select()} /><button onclick={copyLink}>Copy link</button></div>
-            <span role="status">{copyStatus}</span>
-            <a class="demo-link" href={url}>Preview join link</a>
+            {#key url}<JoinLinkActions {url} />{/key}
           {:else}
             <button class="primary" id="generate-link" onclick={onGenerate}>Generate join link</button>
           {/if}
@@ -168,8 +152,7 @@
     .controls { text-align:left; }
     .primary { width:100%; }
   }
-  .primary { min-height:44px; padding:10px 20px; background:var(--signal); color:var(--canvas); font-weight:600; }
-  .dock .demo-link { display:inline-block; margin:8px 0 0; }
+  .dock :global(.primary) { min-height:44px; padding:10px 20px; background:var(--signal); color:var(--canvas); font-weight:600; }
   .back-step {
     display:flex;
     align-items:center;
@@ -185,9 +168,4 @@
   }
   .back-step:is(:hover,:focus-visible) { border-color:var(--ink); color:var(--ink); }
   .step-number { padding-right:8px; border-right:1px solid var(--rule); font:.75rem var(--mono); }
-  .share button { border:1px solid var(--quiet); padding:8px 16px; min-height:44px; font-size:.87rem; }
-  .dock label { font-weight:600; font-size:.9rem; }
-  .share { display:flex; gap:8px; margin:7px 0; }
-  .share input { min-width:0; flex:1; padding:8px; border:1px solid var(--rule); font: .78rem var(--mono); }
-  .dock [role=status]:not(:empty) { display:block; color:var(--quiet); font-size:.82rem; }
 </style>

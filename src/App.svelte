@@ -90,13 +90,13 @@
   function connectStorage(value) {
     if (stage !== "local" && stage !== "cloud") return;
     save({ ...workspace, account: value, invite: value === account ? invite : "" });
-    focusSection(value === account && invite ? "join-url" : "generate-link");
+    focusSection(value === account && invite ? "copy-join-link" : "generate-link");
   }
 
   function generateLink() {
     if (!account || device || invite) return;
     save({ ...workspace, invite: createInvite(account) });
-    focusSection("join-url");
+    focusSection("copy-join-link");
   }
 
   function openReset() {
