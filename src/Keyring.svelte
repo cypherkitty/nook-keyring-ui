@@ -62,7 +62,7 @@
           Back to cloud sync
         </button>
       {/if}
-      <VaultCopy {vault} caption={activeStep === 2 && invite ? "Open the join link on your other device" : ["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
+      <VaultCopy {vault} caption={activeStep === 2 && invite ? "Scan with your phone camera" : ["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
       <div class="controls">
         {#if !vault}
           <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>

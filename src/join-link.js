@@ -10,3 +10,13 @@ export function inviteProvider(invite) {
   if (!match) return "";
   return match[1] === "drive" ? "Google Drive" : "Dropbox";
 }
+
+export function shareableJoinUrl(previewUrl) {
+  const url = new URL(previewUrl);
+  // A phone opening a loopback address would connect to itself.
+  if (url.hostname === "localhost" || url.hostname.endsWith(".localhost") ||
+      /^127\./.test(url.hostname) || url.hostname === "[::1]" || url.hostname === "0.0.0.0") {
+    return new URL(url.hash, "https://cypherkitty.github.io/nook-keyring-ui/").href;
+  }
+  return url.href;
+}

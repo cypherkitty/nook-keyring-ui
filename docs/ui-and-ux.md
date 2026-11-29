@@ -17,7 +17,7 @@ Use the device name and a familiar device icon. Reserve the keyring metaphor for
 
 1. **Set up this device.** Create the default vault and show the device’s offline copy.
 2. **Add your cloud.** Offer Google Drive and Dropbox. Show the selected provider in setup.
-3. **Generate join link.** Once the link is ready, focus **Copy join link** and offer **Preview on this device** as a secondary action. Show the URL for manual copying if clipboard access fails. Generating the link leaves the device count at one.
+3. **Generate join link.** Once the link is ready, show its QR code with a phone-camera prompt. Offer **Copy join link** and **Preview on this device** underneath. Show the URL for manual copying if clipboard access fails. Generating the link leaves the device count at one.
 
 On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Show the joined device’s name in the setup result.
 
