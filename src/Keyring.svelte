@@ -25,7 +25,7 @@
   <div class="tab"><Key size={15} aria-hidden="true" /> My keyring</div>
   <div class="case">
     <header class="identity">
-      <h1 id="vault-identity" tabindex="-1">{vault || "New password vault"}</h1>
+      <h1 id="vault-identity" tabindex="-1">{vault || "New keyring"}</h1>
       <div class="membership" role="status">
         <span class="meter" aria-hidden="true"><Laptop class={vault ? "joined" : ""} size={18} /><Phone class={device ? "joined" : ""} size={15} /></span>
         {count} {count === 1 ? "device" : "devices"} linked
@@ -38,7 +38,7 @@
         {#if vault}
           {@render copy(true, "Encrypted · Available offline")}
         {:else}
-          <p class="purpose">Create your first offline copy here.</p>
+          <p class="purpose" id="device-setup-purpose">This device generates its keys. Nook creates the keyring and an offline vault together.</p>
           {@render children()}
         {/if}
       </section>

@@ -5,7 +5,7 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 ## Two-step setup
 
 1. **Generate the first device’s key pair.** Nook automatically creates the keyring and local vault in the same setup action.
-   - On first open · **0 devices** — show both device slots and the vault name field. Offer one action to set up this device.
+   - On first open · **0 devices** — show both device slots and the vault name field. Use one primary action, **Set up this device**, to create the keyring and vault together.
    - After creating the keyring · **1 device** — show this device as the first keyring member with its named offline copy. Keep the second slot outlined.
 2. **Link another device through the user’s cloud.**
    - After connecting storage · **1 device** — connecting storage identifies the encrypted sync copy. Prompt the user to open Nook on the second device with the same account.

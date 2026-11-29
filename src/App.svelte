@@ -68,7 +68,7 @@
     }
   }
 
-  function createVault(event) {
+  function setUpDevice(event) {
     event.preventDefault();
     const name = vaultName.trim();
     if (stage !== "ready" || !name) return;
@@ -115,7 +115,7 @@
 </script>
 
 <svelte:window onhashchange={followLink} onstorage={syncWorkspace} />
-<svelte:head><title>Keyring · {vault || "New vault"} · Nook</title></svelte:head>
+<svelte:head><title>{vault ? "Keyring · " + vault : "Set up this device"} · Nook</title></svelte:head>
 
 <header class="masthead">
   <div class="header-inner">
@@ -139,13 +139,13 @@
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
   <Keyring {stage} {vault} {account} {device} onEdit={(trigger) => openDialog("cloud", trigger)}>
     {#if stage === "ready"}
-      <form class="action-form" aria-label="Create a vault on this device" onsubmit={createVault}>
+      <form class="action-form" aria-label="Set up this device" aria-describedby="device-setup-purpose" onsubmit={setUpDevice}>
         <div class="field">
           <label for="vault-name">Vault name</label>
           <Input id="vault-name" class="setup-input rounded-none" bind:value={vaultName}
             pattern={".*\\S.*"} title="Enter a vault name" required autocomplete="off" />
         </div>
-        <Button type="submit" class="action rounded-none">Create vault</Button>
+        <Button type="submit" class="action rounded-none">Set up this device</Button>
       </form>
     {:else if stage === "local"}
       <form class="action-form" aria-label="Connect your own cloud account" onsubmit={connectAccount}>
