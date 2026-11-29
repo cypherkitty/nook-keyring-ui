@@ -40,14 +40,16 @@
     {#snippet connector()}
       <span class="connector" aria-hidden="true"><ArrowRightLeft size={24} strokeWidth={2} aria-hidden="true" /></span>
     {/snippet}
-    {#snippet device(label, kind)}
+    {#snippet device(label, kinds)}
       <div class="location">
         <div class="location-label">{label}</div>
-        <div class="symbol"><VaultPictogram {kind} /></div>
+        <div class="symbol device-symbols" role="img" aria-label={kinds.length > 1 ? "Other devices, each holding a copy of the encrypted vault" : "Encrypted vault copy"}>
+          {#each kinds as kind}<VaultPictogram {kind} />{/each}
+        </div>
       </div>
     {/snippet}
 
-    {@render device("My device", receiving ? "phone" : "laptop")}
+    {@render device("My device", [receiving ? "phone" : "laptop"])}
     {#if receiving}
       <div class="receiver-sync" aria-hidden="true"><ArrowRightLeft size={24} /></div>
     {/if}
@@ -59,7 +61,7 @@
         {#if !receiving}{@render connector()}{/if}
       </div>
     </div>
-    {#if !receiving}{@render device("My other devices", "phone")}{/if}
+    {#if !receiving}{@render device("My other devices", ["phone", "monitor"])}{/if}
   </div>
 </figure>
 
@@ -135,6 +137,12 @@
     display:grid;
     place-items:center;
     color:var(--signal);
+  }
+  .device-symbols {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:var(--device-gap);
   }
   .connector {
     position:absolute;
