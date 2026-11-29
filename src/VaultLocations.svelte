@@ -2,9 +2,10 @@
   import ArrowLeftRight from "@lucide/svelte/icons/arrow-left-right";
   import Laptop from "@lucide/svelte/icons/laptop";
   import Smartphone from "@lucide/svelte/icons/smartphone";
+  import CloudMark from "./CloudMark.svelte";
   import VaultCopy from "./VaultCopy.svelte";
 
-  let { vault } = $props();
+  let { vault, account } = $props();
 </script>
 
 <figure>
@@ -22,10 +23,15 @@
 
     {@render device("This device", Laptop)}
     <div class="sync">
+      {#snippet connector()}
+        <span class="connector" aria-hidden="true"><ArrowLeftRight size={14} /></span>
+      {/snippet}
+      {@render connector()}
       <span class="sync-label">
-        <ArrowLeftRight size={16} aria-hidden="true" />
-        Your cloud
+        <span class="cloud-mark"><CloudMark provider={account} size={26} /></span>
+        <span>{account || "Your cloud"}</span>
       </span>
+      {@render connector()}
       <span class="sr-only">keeps both offline copies in sync.</span>
     </div>
     {@render device("Another device", Smartphone)}
@@ -57,7 +63,7 @@
     padding-inline:var(--device-inset);
   }
   .device:last-child { grid-column:3; grid-row:1 / 3; }
-  .device-label, .sync-label {
+  .device-label {
     display:flex;
     align-items:center;
     justify-content:center;
@@ -80,12 +86,22 @@
     gap:8px;
     margin-inline:calc(-1 * var(--device-inset));
   }
-  .sync::before, .sync::after {
-    content:"";
-    flex:1;
-    height:1px;
-    background:var(--dim);
+  .sync-label {
+    position:relative;
+    display:grid;
+    place-items:center;
+    color:var(--ink);
+    font-size:.82rem;
+    font-weight:520;
   }
+  .cloud-mark { display:grid; place-items:center; }
+  .sync-label > span:last-child {
+    position:absolute;
+    top:calc(100% + 3px);
+    white-space:nowrap;
+  }
+  .connector { flex:1; display:flex; align-items:center; gap:3px; color:var(--dim); }
+  .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
   @media (max-width:600px) {
     .locations {
       grid-template-columns:minmax(0,1fr);
@@ -110,11 +126,14 @@
       flex-direction:column;
       justify-self:end;
       width:65%;
-      height:55px;
+      height:80px;
       gap:3px;
       margin:0;
     }
-    .sync::before, .sync::after { width:1px; height:auto; }
-    .sync-label :global(svg) { transform:rotate(90deg); }
+    .sync-label { display:flex; align-items:center; gap:6px; }
+    .sync-label > span:last-child { position:static; }
+    .connector { flex-direction:column; gap:0; }
+    .connector::before, .connector::after { width:1px; height:auto; }
+    .connector :global(svg) { transform:rotate(90deg); }
   }
 </style>
