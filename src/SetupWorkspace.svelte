@@ -6,8 +6,8 @@
 
   let { current, completed, receiving = false, heading = "", action, footer } = $props();
   const groups = [
-    { label: "First device", icon: Laptop, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
-    { label: "Second device", icon: Smartphone, start: 4, labels: ["Set up", "Join vault"] }
+    { label: "Inviting device", icon: Laptop, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
+    { label: "Joining device", icon: Smartphone, start: 4, labels: ["Set up", "Join vault"] }
   ];
 </script>
 

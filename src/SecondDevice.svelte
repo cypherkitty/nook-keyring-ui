@@ -6,7 +6,7 @@
   import VaultCopy from "./VaultCopy.svelte";
   import StoragePicker from "./StoragePicker.svelte";
 
-  let { vault, account, device, invitation, available, showBack, onJoin } = $props();
+  let { vault, account, device, count, invitation, available, showBack, onJoin } = $props();
   let connected = $state("");
   const draftKey = storageKey + ":receiver";
   function readPreparedName(invite) {
@@ -20,12 +20,15 @@
 
   // The parent remounts this screen when the invitation changes.
   let preparedName = $state("");
-  let deviceName = $state("My phone");
+  let deviceName = $state("");
   let picker = $state(null);
   let saveButton = $state(null);
   const found = $derived(!!account && connected === account);
   const current = $derived(!available || device ? null : preparedName ? 5 : 4);
-  onMount(() => { preparedName = readPreparedName(invitation); });
+  onMount(() => {
+    deviceName = count > 1 ? "Device " + (count + 1) : "My phone";
+    preparedName = readPreparedName(invitation);
+  });
 
   async function prepare(event) {
     event.preventDefault();
@@ -83,8 +86,8 @@
 {/snippet}
 
 {#snippet footer()}
-  {#if available && device}<p role="status">2 devices linked</p>{/if}
-  {#if showBack || !available}<a class="demo-link" href="#vault">Back to vault</a>{/if}
+  {#if available && device}<p role="status">{count} devices linked</p>{/if}
+  {#if showBack || !available}<a class="demo-link" href="#vault">{device ? "View linked devices" : "Back to vault"}</a>{/if}
 {/snippet}
 
 <SetupWorkspace receiving {current} completed={!available ? 0 : device ? 5 : current - 1} heading={available && device ? "Setup complete" : ""}

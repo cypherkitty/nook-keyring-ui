@@ -5,7 +5,7 @@ import { savedProvider } from "./storage-accounts.js";
 export const storageKey = "nook.keyring.v1:" + new URL("./", document.baseURI).pathname;
 
 export function emptyWorkspace() {
-  return { vault: "", account: "", device: "", invite: "" };
+  return { vault: "", account: "", members: [], invite: "" };
 }
 
 export function readWorkspace() {
@@ -14,11 +14,19 @@ export function readWorkspace() {
     if (typeof saved?.vault !== "string" || !saved.vault.trim()) return emptyWorkspace();
     const account = typeof saved.account === "string" ? saved.account.trim() : "";
     const provider = savedProvider(account);
+    const invite = provider && inviteProvider(saved.invite) === provider ? saved.invite : "";
+    let members = [];
+    if (provider && Array.isArray(saved.members)) {
+      members = saved.members.filter(member => typeof member?.id === "string" && typeof member.name === "string" && member.name.trim());
+    } else if (provider && typeof saved.device === "string" && saved.device.trim()) {
+      // Older workspaces stored one joined device alongside its used invitation.
+      members = [{ id: invite || "legacy", name: saved.device.trim() }];
+    }
     return {
       vault: saved.vault.trim(),
       account: provider,
-      invite: provider && inviteProvider(saved.invite) === provider ? saved.invite : "",
-      device: account && typeof saved.device === "string" ? saved.device.trim() : "",
+      members,
+      invite: members.some(member => member.id === invite) ? "" : invite,
     };
   } catch {
     return emptyWorkspace();

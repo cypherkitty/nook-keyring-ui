@@ -40,3 +40,5 @@ Nook’s setup teaches how to build a personal cluster, from the first device’
 
 4. **Set up the second device.** Opening the invitation brings the owner here. Like the first device, this device generates its own key pair. It will join the existing vault.
 5. **Sign in to the same cloud account and join.** The invitation identifies the provider from step 2. Once authorized, it joins the keyring and saves an encrypted vault copy from that account. Both devices can now open their local copies.
+
+For each additional device, repeat steps 3–5. Each join adds one public key to the same keyring and gives that device its own offline vault copy.

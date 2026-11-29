@@ -6,7 +6,7 @@
   import Copy from "@lucide/svelte/icons/copy";
   import Check from "@lucide/svelte/icons/check";
 
-  let { url, vault, account, backToCloud } = $props();
+  let { url, vault, account, inviteNavigation } = $props();
   const shareUrl = $derived(shareableJoinUrl(url));
   const qrImage = $derived("data:image/svg+xml;charset=utf-8," + encodeURIComponent(
     renderSVG(shareUrl, { border: 4, ecc: "M", pixelSize: 1 })
@@ -32,7 +32,7 @@
 
 <section class="invitation" aria-labelledby="scan-title">
   <header>
-    {@render backToCloud()}
+    {@render inviteNavigation()}
     <span class="identity"><KeyRound size={18} aria-hidden="true" />{vault}</span>
   </header>
   <div class="scan">
@@ -45,7 +45,7 @@
           {#if copied}<Check size={16} aria-hidden="true" />{:else}<Copy size={16} aria-hidden="true" />{/if}
           <span aria-live="polite">{copied ? "Link copied" : "Copy join link"}</span>
         </button>
-        <a href={url} target="_blank" rel="noopener">Preview second device<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={url} target="_blank" rel="noopener">Preview joining device<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
       {#if manualCopy}
         <label for="join-url">Copy this link manually</label>

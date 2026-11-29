@@ -6,17 +6,16 @@
   import SetupWorkspace from "./SetupWorkspace.svelte";
   import StoragePicker from "./StoragePicker.svelte";
 
-  let { vault, account, device, invite, onSetup, onConnect, onGenerate } = $props();
+  let { vault, account, count, invite, onCancelInvite, onSetup, onConnect, onGenerate } = $props();
   let editing = $state(false);
   let field = $state(null);
-  const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
+  const activeStep = $derived(editing ? 1 : account ? 2 : vault ? 1 : 0);
   const waiting = $derived(activeStep === 2 && !!invite);
-  const current = $derived(device ? null : activeStep + 1);
+  const current = $derived(activeStep + 1);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
-  const count = $derived(device ? 2 : vault ? 1 : 0);
 
   $effect(() => {
-    if (!vault || device) editing = false;
+    if (!vault) editing = false;
   });
 
   async function edit() {
@@ -32,17 +31,21 @@
 </script>
 
 {#snippet action()}
-  {#snippet backToCloud()}
-    <button class="back-step" id="change-account" onclick={edit} aria-label="Back to cloud sync, step 2, to change cloud storage">
-      <ArrowLeft size={16} aria-hidden="true" />
-      <span class="step-number" aria-hidden="true">02</span>
-      Back to cloud sync
-    </button>
+  {#snippet inviteNavigation()}
+    {#if count > 1}
+      <button class="back-step" onclick={onCancelInvite}><ArrowLeft size={16} aria-hidden="true" />Cancel invitation</button>
+    {:else}
+      <button class="back-step" id="change-account" onclick={edit} aria-label="Back to cloud sync, step 2, to change cloud storage">
+        <ArrowLeft size={16} aria-hidden="true" />
+        <span class="step-number" aria-hidden="true">02</span>
+        Back to cloud sync
+      </button>
+    {/if}
   {/snippet}
   {#if waiting}
-    {#key url}<JoinLinkActions {url} {vault} {account} {backToCloud} />{/key}
+    {#key url}<JoinLinkActions {url} {vault} {account} {inviteNavigation} />{/key}
   {:else}
-    {#if activeStep === 2}{@render backToCloud()}{/if}
+    {#if activeStep === 2}{@render inviteNavigation()}{/if}
     <VaultCopy {vault} caption={["Create an offline copy here", "Choose where to sync", "Open the link on my other device to get an offline copy"][activeStep]} />
     <div class="controls">
       {#if !vault}
@@ -59,8 +62,8 @@
 {/snippet}
 
 {#snippet footer()}<p role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/snippet}
-<SetupWorkspace {current} completed={device ? 5 : waiting ? 3 : current - 1}
-  heading={device ? device + " joined the vault" : ""} action={device ? undefined : action} footer={vault ? footer : undefined} />
+<SetupWorkspace {current} completed={waiting ? 3 : current - 1}
+  {action} footer={vault ? footer : undefined} />
 
 <style>
   .controls { min-width:0; text-align:right; }

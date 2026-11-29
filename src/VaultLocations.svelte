@@ -52,14 +52,14 @@
       <div class="receiver-sync" aria-hidden="true"><ArrowRightLeft size={24} /></div>
     {/if}
     <div class="location" class:receiver-cloud={receiving}>
-      <div class="location-label">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
+      <div class="location-label">My cloud<span class="sr-only"> keeps the device copies in sync.</span></div>
       <div class="symbol">
         {#if !receiving}{@render connector()}{/if}
         <VaultPictogram kind="cloud" />
         {#if !receiving}{@render connector()}{/if}
       </div>
     </div>
-    {#if !receiving}{@render device("My other device", "phone")}{/if}
+    {#if !receiving}{@render device("New device", "phone")}{/if}
   </div>
 </figure>
 

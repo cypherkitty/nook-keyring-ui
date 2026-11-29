@@ -3,6 +3,7 @@
   import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import { createInvite, inviteProvider } from "./join-link.js";
   import SecondDevice from "./SecondDevice.svelte";
+  import LinkedDevices from "./LinkedDevices.svelte";
   import Keyring from "./Keyring.svelte";
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
@@ -12,10 +13,12 @@
   const token = $derived(inviteRoute ? route.slice(6) : "");
   const phoneView = $derived(inviteRoute || route === "#second-device" || route === "#keyring/phone-preview");
   let sessionOnly = $state(false);
-  const { vault, account, device, invite } = $derived(workspace);
+  const { vault, account, members, invite } = $derived(workspace);
   const demoProvider = $derived(inviteProvider(token));
-  const canReceive = $derived(inviteRoute ? !!demoProvider && (!vault || invite === token) : !!(invite || device));
-  const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
+  const invitation = $derived(inviteRoute ? token : invite || members.at(-1)?.id || "");
+  const joinedMember = $derived(members.find(member => member.id === invitation));
+  const canReceive = $derived(inviteRoute ? !!demoProvider && (!vault || invite === token || !!joinedMember) : !!invitation);
+  const stage = $derived(!vault ? "ready" : !account ? "local" : members.length ? "linked" : "cloud");
   async function focusSection(id) {
     await tick();
     const heading = document.getElementById(id);
@@ -64,16 +67,17 @@
 
   function linkDevice(name, connectedAccount) {
     const current = sessionOnly ? workspace : readWorkspace();
-    if (inviteRoute && demoProvider && !current.vault && connectedAccount === demoProvider) {
-      save({ vault: "Personal vault", account: demoProvider, device: name, invite: token });
-      focusSection("join-result");
-      return;
-    }
-    if ((inviteRoute && current.invite !== token) || !phoneView || !current.vault || current.account !== connectedAccount || current.device) {
+    const standalone = inviteRoute && !current.vault && demoProvider === connectedAccount;
+    if (!phoneView || !invitation || (!standalone && (current.invite !== invitation || current.account !== connectedAccount))) {
       workspace = current;
       return;
     }
-    save({ ...current, device: name });
+    save({
+      vault: current.vault || "Personal vault",
+      account: connectedAccount,
+      members: [...current.members, { id: invitation, name }],
+      invite: ""
+    });
     focusSection("join-result");
   }
 
@@ -84,9 +88,18 @@
   }
 
   function generateLink() {
-    if (!account || device || invite) return;
-    save({ ...workspace, invite: createInvite(account) });
+    const current = sessionOnly ? workspace : readWorkspace();
+    if (!current.account) return;
+    if (current.invite) workspace = current;
+    else save({ ...current, invite: createInvite(current.account) });
     focusSection("join-qr");
+  }
+
+  function cancelInvite() {
+    const current = sessionOnly ? workspace : readWorkspace();
+    if (current.invite === invite) save({ ...current, invite: "" });
+    else workspace = current;
+    focusSection("add-device");
   }
 
   function resetWorkspace() {
@@ -120,11 +133,13 @@
 
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
   {#if phoneView}
-    {#key [route, account, invite].join(":")}
-      <SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} {device}
-        invitation={inviteRoute ? token : invite} available={canReceive} showBack={!!vault} onJoin={linkDevice} />
+    {#key [route, account, invitation].join(":")}
+      <SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} device={joinedMember?.name} count={members.length + 1}
+        {invitation} available={canReceive} showBack={!!vault} onJoin={linkDevice} />
     {/key}
+  {:else if members.length && !invite}
+    <LinkedDevices {members} {account} onAdd={generateLink} />
   {:else}
-    <Keyring {vault} {account} {device} {invite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
+    <Keyring {vault} {account} {invite} count={members.length + (vault ? 1 : 0)} onCancelInvite={cancelInvite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
   {/if}
 </main>
