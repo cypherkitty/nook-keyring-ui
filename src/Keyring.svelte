@@ -1,5 +1,6 @@
 <script>
   import { tick } from "svelte";
+  import ArrowLeft from "@lucide/svelte/icons/arrow-left";
   import Check from "@lucide/svelte/icons/check";
   import VaultCopy from "./VaultCopy.svelte";
   import VaultLocations from "./VaultLocations.svelte";
@@ -91,7 +92,11 @@
           {:else}
             <button class="primary" id="generate-link" onclick={onGenerate}>Generate join link</button>
           {/if}
-          <button class="demo-link" id="change-account" onclick={edit}>Change cloud account</button>
+          <button class="back-step" id="change-account" onclick={edit} aria-label="Back to cloud sync, step 2, to change cloud storage">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span class="step-number" aria-hidden="true">02</span>
+            Back to cloud sync
+          </button>
         {/if}
       </div>
     </section>
@@ -170,17 +175,23 @@
   }
   .primary { min-height:44px; padding:10px 20px; background:var(--signal); color:var(--canvas); font-weight:600; }
   .dock .demo-link { display:inline-block; margin:8px 0 0; }
-  .primary + .demo-link {
-    display:block;
+  .back-step {
+    display:flex;
+    align-items:center;
+    gap:8px;
     width:fit-content;
+    min-height:44px;
     margin:12px 0 0 auto;
+    padding:6px 12px;
+    border:1px solid var(--rule);
     color:var(--quiet);
     font-size:.82rem;
   }
+  .back-step:is(:hover,:focus-visible) { border-color:var(--ink); color:var(--ink); }
+  .step-number { padding-right:8px; border-right:1px solid var(--rule); font:.75rem var(--mono); }
   @media (max-width:540px) {
-    .primary + .demo-link { margin-inline:auto; }
+    .back-step { margin-inline:auto; }
   }
-  .demo-link + .demo-link { margin-inline-start:14px; }
   .share button { border:1px solid var(--quiet); padding:8px 16px; min-height:44px; font-size:.87rem; }
   .dock label { font-weight:600; font-size:.9rem; }
   .share { display:flex; gap:8px; margin:7px 0; }
