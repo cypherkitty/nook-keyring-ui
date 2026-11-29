@@ -2,8 +2,8 @@
   import ArrowLeftRight from "@lucide/svelte/icons/arrow-left-right";
   import Laptop from "@lucide/svelte/icons/laptop";
   import Phone from "@lucide/svelte/icons/smartphone";
-  import CloudSync from "@lucide/svelte/icons/cloud-sync";
-  import FileLock from "@lucide/svelte/icons/file-lock";
+  import Cloud from "@lucide/svelte/icons/cloud";
+  import Vault from "@lucide/svelte/icons/vault";
 
 </script>
 
@@ -16,7 +16,7 @@
       <li>
         <span class="symbol" aria-hidden="true">
           <Icon size={42} strokeWidth={1.35} />
-          <span class="file"><FileLock size={16} /></span>
+          <span class="vault-mark"><Vault size={23} strokeWidth={1.8} /></span>
         </span>
         {#if connectionLabel}
           <span class="connection" role="img" aria-label={connectionLabel}>
@@ -28,7 +28,7 @@
       </li>
     {/snippet}
     {@render copy("This device", Laptop, "Offline copy", "This device syncs both ways through your cloud.")}
-    {@render copy("Your cloud", CloudSync, "Encrypted sync", "The other device syncs through the same cloud account.")}
+    {@render copy("Your cloud", Cloud, "Encrypted sync", "The other device syncs through the same cloud account.")}
     {@render copy("Another device", Phone, "Offline copy")}
   </ul>
 </figure>
@@ -62,7 +62,7 @@
     background:var(--rule);
   }
   .symbol { display:grid; place-items:center; position:relative; width:60px; height:60px; border:1px solid var(--rule); margin-bottom:10px; color:var(--quiet); }
-  .file { position:absolute; right:-1px; bottom:0; padding:3px; border:1px solid var(--dim); background:var(--surface); }
+  .vault-mark { position:absolute; right:-1px; bottom:-1px; display:grid; place-items:center; width:25px; height:25px; color:var(--canvas); background:var(--signal); }
   strong { font-weight:520; font-size:.95rem; overflow-wrap:anywhere; max-width:100%; }
   small { color:var(--quiet); font-size:.78rem; }
 </style>
