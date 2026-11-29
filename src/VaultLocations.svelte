@@ -8,7 +8,7 @@
 </script>
 
 <figure>
-  <figcaption>Open the same vault offline on either device</figcaption>
+  <figcaption><h2>Open the same vault offline on either device</h2></figcaption>
   <ul>
     {#snippet copy(name, Icon, ready, caption, connection = null)}
       <li class:ready>
@@ -36,7 +36,7 @@
 </figure>
 
 <style>
-  figure { margin:18px 0 22px; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--surface); }
+  figure { margin:0 0 22px; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--surface); }
   figcaption { padding:14px 16px 4px; font-size:1rem; font-weight:600; letter-spacing:-.02em; }
   ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:12px 0 16px; }
   li { position:relative; min-width:0; display:grid; justify-items:center; align-content:start; padding-inline:6px; text-align:center; }

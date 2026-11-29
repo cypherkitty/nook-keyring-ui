@@ -147,7 +147,7 @@
     {#if canReceive}
       {#key [route, account].join(":")}<SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} {device} onJoin={linkDevice} />{/key}
     {:else}
-      <section class="workbench"><h1 id="second-device-title" tabindex="-1">Join link unavailable</h1><a class="demo-link" href="#vault">Back to devices</a></section>
+      <section class="workbench"><h1 id="second-device-title" tabindex="-1">Join link unavailable</h1><a class="demo-link" href="#vault">Back to vault</a></section>
     {/if}
   {:else}
     <Keyring {vault} {account} {device} {invite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />

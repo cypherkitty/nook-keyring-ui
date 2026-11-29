@@ -49,8 +49,6 @@
 </script>
 
 <article class="workpiece" aria-labelledby="vault-identity">
-  <header><h2>My devices</h2><span role="status">{count} {count === 1 ? "device" : "devices"} linked</span></header>
-
   <VaultLocations {vault} {account} {device} />
 
   {#if !device}
@@ -88,14 +86,12 @@
       <button class="demo-link change" id="change-account" onclick={edit}>Change cloud account</button>
     {/if}
   </section>
+  {#if vault}<p class="membership" role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/if}
 </article>
 
 <style>
   .workpiece { width:min(calc(100% - 32px),490px); margin:clamp(20px,5vh,50px) auto; }
-  header { display:flex; align-items:center; gap:9px; }
-  header { justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--rule); }
-  h2 { font-size:1.2rem; font-weight:600; letter-spacing:-.035em; }
-  header span { color:var(--quiet); font-size:.78rem; }
+  .membership { color:var(--quiet); font-size:.78rem; }
   .dock { padding-block:16px; }
   .dock:empty { display:none; }
   .change { margin-top:12px; }

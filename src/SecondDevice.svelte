@@ -28,7 +28,7 @@
 </script>
 
 <section class="receiver" aria-labelledby="second-device-title">
-  <a class="back" href="#vault">← My devices</a>
+  <a class="back" href="#vault">← Back to vault</a>
   <div class="screen">
     <h1 id="second-device-title" tabindex="-1">{device || (found ? "Vault found" : "Add this device")}</h1>
     {#if device}

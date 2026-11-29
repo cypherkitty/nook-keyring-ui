@@ -1,6 +1,6 @@
 # Nook UI and UX
 
-Open directly on **My devices**. Show which devices hold an offline copy of the vault.
+Lead with **Open the same vault offline on either device** and the device–cloud illustration. Put the setup actions directly below. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
@@ -19,7 +19,7 @@ Use the device name and a familiar device icon. Reserve the keyring metaphor for
 2. **Add your cloud.** Offer Google Drive and Dropbox. Show the selected provider beside the encrypted sync copy.
 3. **Generate join link.** Show a link to copy and open on the other device. Generating the link leaves the device count at one.
 
-On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Show the second device under **My devices** after it joins.
+On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Show the joined device’s name and offline copy in the vault overview.
 
 ## Main-screen design
 
