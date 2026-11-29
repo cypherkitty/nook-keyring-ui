@@ -31,7 +31,7 @@
       <div class="location-label">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
       <div class="symbol">
         {@render connector()}
-        <Cloud size={30} strokeWidth={1.6} aria-hidden="true" />
+        <Cloud size="var(--cloud-size)" strokeWidth={1.85} aria-hidden="true" />
         {@render connector()}
       </div>
     </div>
@@ -47,6 +47,7 @@
   figcaption h2 { padding-inline:14px; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
 
   .locations {
+    --cloud-size:38px;
     display:grid;
     grid-template-columns:var(--setup-columns);
     grid-template-rows:auto auto;
@@ -68,7 +69,8 @@
     gap:5px;
     padding-inline:2px;
     color:var(--quiet);
-    font-size:.82rem;
+    font-size:.875rem;
+    font-weight:500;
     line-height:1.25;
   }
   .location-label :global(svg) { flex:none; }
@@ -115,14 +117,14 @@
     position:absolute;
     --vault-edge:calc((var(--vault-width) - var(--end-track)) / 2 + 3px);
     left:var(--vault-edge);
-    right:calc(50% + 19px);
+    right:calc(50% + var(--cloud-size) / 2 + 4px);
     display:flex;
     align-items:center;
     gap:3px;
     color:var(--dim);
   }
   .connector:last-child {
-    left:calc(50% + 19px);
+    left:calc(50% + var(--cloud-size) / 2 + 4px);
     right:var(--vault-edge);
   }
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }

@@ -86,7 +86,7 @@
 
 <style>
   .workpiece {
-    --vault-width:clamp(58px,10vw,76px);
+    --vault-width:clamp(58px,10vw,66px);
     --end-track:clamp(92px,20vw,132px);
     --setup-columns:var(--end-track) minmax(0,1fr) var(--end-track);
     container-type:inline-size;
