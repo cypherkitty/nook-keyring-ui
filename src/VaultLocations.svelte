@@ -21,7 +21,9 @@
       <div class="location">
         <div class="device-label"><Icon size={15} aria-hidden="true" /><span>{label}</span></div>
         <div class="symbol">
-          <KeyRound size={34} strokeWidth={1.7} aria-hidden="true" />
+          <span class="vault" aria-hidden="true">
+            <KeyRound size={27} strokeWidth={1.8} />
+          </span>
           {#if connectsToCloud}{@render connector()}{/if}
         </div>
         <div class="caption">
@@ -32,7 +34,7 @@
     {/snippet}
 
     {@render device("This device", Laptop, true)}
-    <div class="location">
+    <div class="location relay">
       <div class="symbol">
         <Cloud size={30} strokeWidth={1.6} aria-hidden="true" />
         {@render connector()}
@@ -54,7 +56,8 @@
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
     grid-template-rows:auto auto auto;
-    row-gap:8px;
+    --vault-width:clamp(58px, 10vw, 76px);
+    row-gap:10px;
     margin-top:24px;
     text-align:center;
   }
@@ -83,23 +86,59 @@
     place-items:center;
     color:var(--signal);
   }
+  .vault {
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:var(--vault-width);
+    aspect-ratio:1.26;
+    padding-left:5px;
+    color:#303633;
+    background:linear-gradient(135deg, #dadcd6, #a5ada8 68%, #959c98);
+    outline:1px solid #69716d;
+    outline-offset:-1px;
+    box-shadow:inset 0 1px #eceee7, inset 0 -4px #6e7671;
+  }
+  .vault::after {
+    content:"";
+    position:absolute;
+    inset:4px 4px 7px 5px;
+    border:1px solid #7b837d;
+    box-shadow:inset 1px 1px #dce0d9;
+  }
+  .vault::before {
+    content:"";
+    position:absolute;
+    z-index:1;
+    top:20%;
+    bottom:24%;
+    left:3px;
+    width:6px;
+    mask:linear-gradient(to bottom, black 30%, transparent 30% 70%, black 70%);
+    background:linear-gradient(to right, #616a64, #87918a 70%, #646d67);
+    border-right:1px solid #d5d9d2;
+  }
   .connector {
     position:absolute;
-    left:calc(50% + 22px);
-    width:calc(100% - 44px);
+    left:calc(50% + var(--vault-width) / 2 + 3px);
+    right:calc(-50% + 19px);
     display:flex;
     align-items:center;
     gap:3px;
     color:var(--dim);
   }
+  .relay .connector {
+    left:calc(50% + 19px);
+    right:calc(-50% + var(--vault-width) / 2 + 3px);
+  }
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
   .caption {
     grid-row:3;
     padding-inline:3px;
-    font-size:.91rem;
+    font-size:.86rem;
     line-height:1.35;
     overflow-wrap:anywhere;
   }
-  .caption strong { font-weight:560; }
+  .caption strong { font-weight:520; }
   .caption small { display:block; margin-top:2px; color:var(--quiet); font-size:.79rem; }
 </style>
