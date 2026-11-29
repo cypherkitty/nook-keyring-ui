@@ -12,7 +12,15 @@ Each device generates its own key pair. A **keyring** is a Nook account. It list
 - [UI and UX](docs/ui-and-ux.md)
 - [GitHub Pages deployments and PR previews](docs/github-pages.md)
 
-The prototype demonstrates setup in one browser and saves its progress locally. [Open the live prototype](https://cypherkitty.github.io/nook-keyring-ui/)
+## Prototype implementation
+
+- **Runtime** — the app runs in the browser on the device.
+- **Simulation** — one browser demonstrates one vault and its first two devices. Device key generation, encryption, cloud sign-in and cross-device transfer are outside the scope of the prototype. The email field identifies the storage account.
+- **Setup** — derives the stage from saved fields and handles user actions. [App.svelte](src/App.svelte)
+- **Persistence** — saves only the vault name, account label and second device name in browser local storage. Each deployment path has its own workspace. [workspace.js](src/workspace.js)
+- **Resume** — reload restores the saved stage. Storage events update other tabs on the same deployment.
+
+[Open the live prototype](https://cypherkitty.github.io/nook-keyring-ui/)
 
 ## Development
 
