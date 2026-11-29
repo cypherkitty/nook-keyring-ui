@@ -1,22 +1,22 @@
 :root {
-  --canvas: #17191a;
-  --surface: #212426;
-  --ink: #e8f0e5;
-  --quiet: #b0bfb1;
-  --dim: #9b9b99;
-  --rule: #3c4b42;
-  --signal: #ffb982;
-  --warm: #ffb982;
-  --success: #7cd39a;
+  --canvas: #292a2b;
+  --surface: #303132;
+  --ink: #f2f2ee;
+  --quiet: #c1c3bf;
+  --dim: #979a96;
+  --rule: #5d605e;
+  --signal: #e5e7e1;
+  --warm: #e5e7e1;
+  --success: #ced0ca;
   --background: var(--canvas);
   --foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
   --primary: var(--signal);
-  --primary-foreground: #17191a;
-  --muted: #38332f;
+  --primary-foreground: #292a2b;
+  --muted: #373939;
   --muted-foreground: var(--quiet);
-  --input: #75877a;
+  --input: #878a87;
   --border: var(--rule);
   --ring: var(--warm);
   --radius: 4px;
@@ -45,7 +45,7 @@ input:focus-visible {
   outline-offset: 3px;
 }
 .masthead {
-  background: var(--canvas); color:var(--ink); border-bottom: 1px solid #3c4b42;
+  background: var(--canvas); color:var(--ink); border-bottom: 1px solid #5d605e;
 }
 .header-inner {
   min-height: 61px;
@@ -71,12 +71,12 @@ input:focus-visible {
   letter-spacing: -0.085em;
 }
 .wordmark img {
+  filter:grayscale(1) brightness(1.7);
   width: 23px;
   height: 23px;
 }
 .vault-name {
   min-width: 0; overflow-wrap: anywhere;
-  --quiet:#b0bfb1; --rule:#3c4b42;
   padding-left: 17px;
   border-left: 1px solid var(--rule);
   font-size: 0.88rem;
@@ -118,7 +118,7 @@ input:focus-visible {
   height: auto;
   padding: 10px 16px;
   border: 1px solid var(--signal);
-  border-radius: 4px;
+  border-radius: 24px;
   background: var(--signal);
   color: var(--canvas);
   font: 640 0.94rem/1.35 var(--sans);
@@ -126,8 +126,8 @@ input:focus-visible {
 }
 .action:hover {
   color: var(--canvas);
-  background: #ffd0a6;
-  border-color: #ffd0a6;
+  background: #ffffff;
+  border-color: #ffffff;
 }
 .setup-dialog {
   display: grid;
@@ -140,7 +140,7 @@ input:focus-visible {
   border: 1px solid var(--rule);
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 22px 100px #30253540;
+  box-shadow: 0 22px 100px #12131340;
 }
 .dialog-heading {
   display: grid;
@@ -177,7 +177,7 @@ input:focus-visible {
   background: none;
 }
 .cancel-action {
-  border-color: #8996a7;
+  border-color: #949793;
   background: transparent;
   color: var(--ink);
 }
@@ -187,10 +187,9 @@ input:focus-visible {
 
 
 .header-actions { display: flex; align-items: center; gap: 14px; }
-.header-actions { --quiet:#b0bfb1; }
 .utility-button { color: var(--quiet); font-size: .875rem; }
 .utility-button { width: 36px; height: 36px; }
-.utility-button:hover, .workspace-options button:hover { background: #26332a; color: var(--ink); }
+.utility-button:hover, .workspace-options button:hover { background: #383a39; color: var(--ink); }
 .workspace-options {
   position: fixed; inset: 52px var(--gutter) auto auto;
   margin: 0; padding: 4px; border: 1px solid var(--rule);

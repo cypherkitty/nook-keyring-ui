@@ -36,35 +36,35 @@
 </figure>
 
 <style>
-  figure { margin:0; border:1px solid var(--rule); border-radius:10px; overflow:hidden; background:var(--surface); }
-  figcaption { padding:14px 16px 4px; font-size:1rem; font-weight:600; letter-spacing:-.02em; }
-  ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:12px 0 16px; }
-  li[aria-current] .symbol { color:var(--signal); }
+  figure { margin:0; border-bottom:1px solid var(--rule); padding-bottom:4px; }
+  figcaption { max-width:24ch; margin:0 auto; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
+  ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:clamp(24px,5vh,46px) 0 18px; }
+  li[aria-current] .symbol { color:var(--signal); border-color:var(--signal); }
   li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; padding:0 5px; text-align:center; }
   .connection {
     position:absolute;
-    top:21px;
+    top:30px;
     z-index:1;
-    left:calc(50% + 31px);
-    width:calc(100% - 62px);
-    border-top:2px dashed currentColor;
+    left:calc(50% + 34px);
+    width:calc(100% - 68px);
+    border-top:1px dashed currentColor;
     color:var(--dim);
   }
   .connection.connected { border-top-style:solid; color:var(--signal); }
   .connection::before, .connection::after {
     content:"";
     position:absolute;
-    top:-4px;
+    top:-3px;
     width:6px;
     height:6px;
     border:solid currentColor;
-    border-width:0 2px 2px 0;
+    border-width:0 1px 1px 0;
   }
   .connection::before { left:0; transform:rotate(135deg); }
   .connection::after { right:0; transform:rotate(-45deg); }
-  .symbol { display:grid; place-items:center; position:relative; width:56px; height:44px; margin-bottom:6px; color:var(--quiet); }
-  .file { position:absolute; right:0; bottom:1px; padding:3px; border:1px dashed var(--quiet); border-radius:4px; background:var(--surface); }
+  .symbol { display:grid; place-items:center; position:relative; width:60px; height:60px; border-radius:50%; border:1px solid var(--rule); margin-bottom:10px; color:var(--quiet); }
+  .file { position:absolute; right:-1px; bottom:0; padding:3px; border:1px dashed var(--quiet); border-radius:4px; background:var(--surface); }
   .ready .file { color:var(--canvas); background:var(--signal); border:1px solid var(--signal); }
-  strong { font-size:.92rem; overflow-wrap:anywhere; max-width:100%; }
+  strong { font-weight:520; font-size:.95rem; overflow-wrap:anywhere; max-width:100%; }
   small { color:var(--quiet); font-size:.78rem; }
 </style>

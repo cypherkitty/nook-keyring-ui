@@ -54,10 +54,10 @@
 </section>
 
 <style>
-  .receiver { max-width:680px; margin:0 var(--gutter); padding-block:clamp(22px,6vh,64px); }
+  .receiver { width:min(calc(100% - 40px),480px); margin:0 auto; padding-block:clamp(22px,6vh,64px); }
   .back { display:inline-block; color:var(--signal); padding:8px 0; font-size:.85rem; margin-bottom:10px; }
-  .screen { color:var(--ink); padding-block:22px; border-block:1px solid var(--rule); font-family:var(--mono); }
-  h1 { font-size:1.65rem; font-weight:580; letter-spacing:-.045em; overflow-wrap:anywhere; }
+  .screen { color:var(--ink); padding-block:22px; border-block:1px solid var(--rule); font-family:var(--sans); }
+  h1 { font-size:clamp(1.85rem,4vw,2.6rem); font-weight:440; letter-spacing:-.045em; overflow-wrap:anywhere; }
   p { color:var(--quiet); font-size:.9rem; line-height:1.45; margin:6px 0 20px; overflow-wrap:anywhere; }
   .screen :global(.vault-file) { margin-top:12px; padding:13px 0; border-block:1px solid var(--rule); }
   .source { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:.82rem; overflow-wrap:anywhere; }

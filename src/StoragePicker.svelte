@@ -9,6 +9,7 @@
   <div class="providers">
     {#each storageProviders as provider}
       <button type="button" onclick={() => onChoose(provider)}>
+        <span class="seal">
         {#if provider === "Google Drive"}
           <svg viewBox="0 0 32 28" aria-hidden="true">
             <path fill="#34a853" d="M11 1h10L6 27 1 18z"/>
@@ -20,6 +21,7 @@
             <path d="m8 1 8 5-8 5-8-5zm16 0 8 5-8 5-8-5zM8 11l8 5-8 5-8-5zm16 0 8 5-8 5-8-5zm-8 7 8 5-8 5-8-5z"/>
           </svg>
         {/if}
+        </span>
         {provider}
       </button>
     {/each}
@@ -27,10 +29,11 @@
 </fieldset>
 
 <style>
-  fieldset { max-width:490px; min-width:0; }
-  legend { font-size:.85rem; margin-bottom:8px; color:var(--quiet); }
-  .providers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-  button { display:flex; align-items:center; justify-content:center; gap:9px; min-height:52px; padding:6px; border:1px solid var(--rule); border-radius:6px; color:var(--ink); font:inherit; }
-  button:hover,button:focus-visible { border-color:var(--signal); }
-  svg { width:21px; height:21px; flex:none; }
+  fieldset { min-width:0; margin:auto; text-align:center; }
+  legend { width:100%; font-size:1.05rem; margin-bottom:12px; }
+  .providers { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
+  button { display:grid; justify-items:center; gap:6px; min-width:85px; font:.8rem var(--sans); color:var(--ink); }
+  .seal { display:grid; place-items:center; width:50px; height:50px; border:1px solid var(--dim); border-radius:50%; }
+  button:hover .seal,button:focus-visible .seal { border-color:var(--ink); background:var(--surface); }
+  svg { width:21px; height:21px; }
 </style>
