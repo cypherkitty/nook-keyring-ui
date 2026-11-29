@@ -7,6 +7,7 @@ Lead with **Open the same vault offline on either device** and the device–clou
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
 - Show the purpose before the steps. Group the two offline copies under one vault and place an equally prominent cloud icon between the devices. Label it **Encrypted sync** and fill its file mark when storage is connected. Use a dashed file mark for a future copy and a filled mark with **Available offline** once the device joins. Keep setup actions in the stepper area.
+- Place each setup step directly beneath its device or cloud icon. Highlight the whole current column. Return the highlight to the cloud when changing providers and keep the invited device pending until it saves its copy.
 - Connect each device icon to the cloud with a two-way arrow. Use a dashed line for a future connection. Fill in the first line when cloud storage is connected and the second when the invited device joins.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
