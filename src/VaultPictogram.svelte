@@ -1,15 +1,6 @@
 <script module>
   // Each character is one dot pitch. The screen interiors leave room for the lock.
   const shapes = {
-    sync: [
-      ".#.....",
-      "#####..",
-      ".#.....",
-      ".......",
-      ".....#.",
-      "..#####",
-      ".....#."
-    ],
     laptop: [
       "..#################..",
       "..#...............#..",

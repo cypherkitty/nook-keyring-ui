@@ -1,4 +1,5 @@
 <script>
+  import ArrowRightLeft from "@lucide/svelte/icons/arrow-right-left";
   import CircleQuestionMark from "@lucide/svelte/icons/circle-question-mark";
   import Cloud from "@lucide/svelte/icons/cloud";
   import KeyRound from "@lucide/svelte/icons/key-round";
@@ -36,7 +37,7 @@
 
   <div class="locations">
     {#snippet connector()}
-      <span class="connector" aria-hidden="true"><VaultPictogram kind="sync" /></span>
+      <span class="connector" aria-hidden="true"><ArrowRightLeft size={24} strokeWidth={2} aria-hidden="true" /></span>
     {/snippet}
     {#snippet device(label, kind)}
       <div class="location">
@@ -136,8 +137,8 @@
     right:calc(50% + var(--cloud-size) / 2 + 4px);
     display:flex;
     align-items:center;
-    gap:3px;
-    color:var(--dim);
+    gap:2px;
+    color:var(--quiet);
   }
   .connector:last-child {
     left:calc(50% + var(--cloud-size) / 2 + 4px);
