@@ -1,3 +1,5 @@
+import { savedProvider } from "./storage-accounts.js";
+
 // GitHub Pages hosts the main app and its PRs on the same origin.
 export const storageKey = "nook.keyring.v1:" + new URL("./", document.baseURI).pathname;
 
@@ -12,7 +14,7 @@ export function readWorkspace() {
     const account = typeof saved.account === "string" ? saved.account.trim() : "";
     return {
       vault: saved.vault.trim(),
-      account,
+      account: savedProvider(account),
       device: account && typeof saved.device === "string" ? saved.device.trim() : "",
     };
   } catch {

@@ -5,7 +5,7 @@
   import Pencil from "@lucide/svelte/icons/pencil";
   import Plus from "@lucide/svelte/icons/plus";
   import DeviceKey from "./DeviceKey.svelte";
-  import { storageAccounts } from "./storage-accounts.js";
+  import StoragePicker from "./StoragePicker.svelte";
 
   let { vault, account, device, onSetup, onConnect } = $props();
   let editing = $state(false);
@@ -53,13 +53,10 @@
 
   <section class="dock" id="location-cloud" tabindex="-1" aria-label="Personal cloud storage">
     {#if editing && !device}
-      <fieldset bind:this={field}>
-        <legend>Choose demo storage</legend>
-        {#each storageAccounts(account) as choice}
-          <button class="provider" onclick={() => connect(choice)}><Cloud size={18} aria-hidden="true"/>{choice}</button>
-        {/each}
+      <div class="picker" bind:this={field}>
+        <StoragePicker onChoose={connect} />
         <button class="demo-link" onclick={cancel}>Cancel</button>
-      </fieldset>
+      </div>
     {:else}
       <div class="storage">
         <span class="pocket" class:loaded={!!account} aria-hidden="true">
@@ -87,7 +84,7 @@
 
 <style>
   .workpiece { width:min(calc(100% - 32px),490px); margin:clamp(20px,5vh,50px) auto; }
-  header,.storage,.add,.provider { display:flex; align-items:center; gap:9px; }
+  header,.storage,.add { display:flex; align-items:center; gap:9px; }
   header { justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--rule); }
   h2 { font-size:1.2rem; font-weight:600; letter-spacing:-.035em; }
   header span { color:var(--quiet); font-size:.78rem; }
@@ -111,11 +108,9 @@
   .destination { min-width:0; overflow-wrap:anywhere; font-size:.92rem; }
   .destination small { display:block; color:var(--quiet); font-size:.78rem; }
   .change { margin-left:auto; padding:12px; }
-  .add,.provider { min-height:44px; text-align:left; color:var(--signal); font-weight:550; }
+  .add { min-height:44px; text-align:left; color:var(--signal); font-weight:550; }
   .dock > a { display:inline-block; margin:6px 0 2px 63px; }
-  legend { font-size:.85rem; margin-bottom:4px; }
-  .provider { width:100%; border-bottom:1px solid var(--rule); }
-  fieldset .demo-link { margin-top:9px; }
+  .picker .demo-link { margin-top:9px; }
   @media(prefers-reduced-motion:no-preference) {
     .pocket :global(.file) { animation:receive .3s ease-out; }
     @keyframes receive { from { opacity:0; transform:translateY(-10px); } }

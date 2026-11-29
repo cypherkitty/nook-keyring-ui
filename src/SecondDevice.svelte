@@ -4,18 +4,16 @@
   import { Button } from "$lib/components/ui/button";
   import { Input } from "$lib/components/ui/input";
   import VaultCopy from "./VaultCopy.svelte";
-  import { storageAccounts } from "./storage-accounts.js";
+  import StoragePicker from "./StoragePicker.svelte";
 
   let { vault, account, device, onJoin } = $props();
-  let selection = $state("");
   let connected = $state("");
   let deviceName = $state("My phone");
   let nameInput = $state(null);
   const found = $derived(!!account && connected === account);
 
-  async function connect(event) {
-    event.preventDefault();
-    connected = selection;
+  async function connect(provider) {
+    connected = provider;
     await tick();
     if (found) nameInput?.focus();
   }
@@ -46,16 +44,9 @@
         <Button class="action" type="submit">Join this keyring</Button>
       </form>
     {:else if account}
-      <p>Use <strong>{account}</strong> to find your vault.</p>
-      <form onsubmit={connect}>
-        <label for="phone-account">Demo storage account</label>
-        <select class="setup-input" id="phone-account" bind:value={selection} required>
-          <option value="" disabled>Select account</option>
-          {#each storageAccounts(account) as choice}<option value={choice}>{choice}</option>{/each}
-        </select>
-        {#if connected}<p role="status">No keyring in {connected}. Choose {account}.</p>{/if}
-        <Button class="action" type="submit" disabled={!selection}>Connect my cloud storage</Button>
-      </form>
+      <p>Use the same {account} account as your first device.</p>
+      <StoragePicker onChoose={connect} />
+      {#if connected}<p role="status">No keyring in {connected}. Choose {account}.</p>{/if}
     {:else}
       <p>Set up your first device and connect cloud storage before joining this keyring.</p>
     {/if}
@@ -72,6 +63,5 @@
   .source { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:.82rem; overflow-wrap:anywhere; }
   .source :global(svg) { flex:none; }
   form { max-width:390px; display:grid; gap:8px; margin-top:17px; }
-  form p { margin:0; }
   label { font-size:.82rem; font-weight:560; }
 </style>
