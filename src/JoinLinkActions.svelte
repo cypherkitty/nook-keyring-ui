@@ -39,13 +39,13 @@
     <img id="join-qr" tabindex="-1" src={qrImage} alt="Join link for my other device" width="168" height="168" />
     <div class="instructions">
       <h3 id="scan-title">Waiting for my other device to join</h3>
-      <p>Scan on that device to set it up with the same {account} account.</p>
+      <p>Scan this code with my other device, then connect the same {account} account.</p>
       <div class="alternatives">
         <button onclick={copyLink}>
           {#if copied}<Check size={16} aria-hidden="true" />{:else}<Copy size={16} aria-hidden="true" />{/if}
           <span aria-live="polite">{copied ? "Link copied" : "Copy join link"}</span>
         </button>
-        <a href={url}>Preview on my device</a>
+        <a href={url} target="_blank" rel="noopener">Preview second device<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
       {#if manualCopy}
         <label for="join-url">Copy this link manually</label>

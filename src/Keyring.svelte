@@ -11,7 +11,7 @@
   let field = $state(null);
   const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
   const waiting = $derived(activeStep === 2 && !!invite);
-  const current = $derived(device || waiting ? null : activeStep + 1);
+  const current = $derived(device ? null : activeStep + 1);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
   const count = $derived(device ? 2 : vault ? 1 : 0);
 
@@ -39,7 +39,7 @@
       Back to cloud sync
     </button>
   {/snippet}
-  {#if activeStep === 2 && invite}
+  {#if waiting}
     {#key url}<JoinLinkActions {url} {vault} {account} {backToCloud} />{/key}
   {:else}
     {#if activeStep === 2}{@render backToCloud()}{/if}

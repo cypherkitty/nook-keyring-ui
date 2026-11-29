@@ -132,7 +132,7 @@
       #0002 calc(var(--tick-focus) + 85%));
   }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
-  .marker :global(.badge) { position:absolute; right:-2px; bottom:-2px; background:var(--canvas); border-radius:50%; stroke-width:3; }
+  .marker :global(.badge) { position:absolute; right:-2px; bottom:-2px; background:var(--canvas); color:var(--ink); border-radius:50%; stroke-width:3; }
   .marker { box-shadow:0 0 0 6px var(--canvas); position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
   .steps [aria-current] { color:var(--ink); font-weight:560; }
   .steps [aria-current="step"] .marker { border:2px solid #fc6701; background:var(--signal); color:var(--canvas); }
