@@ -30,4 +30,5 @@ To open its local vault, a device uses its private key to decrypt its copy of th
 
 - **Generate the first device’s key pair.** The private key stays on the device. Nook creates a local keyring with the public key as its first entry and initializes the first encrypted vault with a copy of the DEK encrypted for that public key.
 - **Connect personal cloud storage.** The account holds the keyring and encrypted vault. The member count stays at one.
-- **Link another device.** Its public key joins the keyring. The device gets its own offline copy of the same vault through the owner’s cloud account.
+- **Invite another device.** After connecting personal cloud storage, the owner generates a join link and opens it on the other device. Membership changes when the device joins.
+- **Link another device.** The joining device uses the same personal cloud account. Its public key joins the keyring. The device gets its own offline copy of the same vault through the owner’s cloud account.

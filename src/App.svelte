@@ -2,6 +2,7 @@
   import { onMount, tick } from "svelte";
   import More from "@lucide/svelte/icons/ellipsis";
   import { Button } from "$lib/components/ui/button";
+  import { createInvite, inviteProvider } from "./join-link.js";
   import SecondDevice from "./SecondDevice.svelte";
   import Keyring from "./Keyring.svelte";
   import SetupDialog from "./SetupDialog.svelte";
@@ -9,13 +10,17 @@
 
   let workspace = $state(readWorkspace());
   let route = $state(location.hash);
-  const phoneView = $derived(route === "#second-device" || route === "#keyring/phone-preview");
+  const inviteRoute = $derived(route.startsWith("#join/"));
+  const token = $derived(inviteRoute ? route.slice(6) : "");
+  const phoneView = $derived(inviteRoute || route === "#second-device" || route === "#keyring/phone-preview");
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
   let opener;
   let options = $state(null);
   let optionsButton = $state(null);
-  const { vault, account, device } = $derived(workspace);
+  const { vault, account, device, invite } = $derived(workspace);
+  const demoProvider = $derived(inviteProvider(token));
+  const canReceive = $derived(!inviteRoute || (demoProvider && (!vault || invite === token)));
   const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
   async function focusSection(id) {
     await tick();
@@ -52,7 +57,7 @@
     const previous = workspace;
     workspace = readWorkspace();
     sessionOnly = false;
-    if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device) return;
+    if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device && previous.invite === workspace.invite) return;
     dialogOpen = false;
     opener = null;
     if (!workspace.vault && !phoneView) {
@@ -69,7 +74,12 @@
 
   function linkDevice(name, connectedAccount) {
     const current = sessionOnly ? workspace : readWorkspace();
-    if (!phoneView || !current.vault || current.account !== connectedAccount || current.device) {
+    if (inviteRoute && demoProvider && !current.vault && connectedAccount === demoProvider) {
+      save({ vault: "Personal vault", account: demoProvider, device: name, invite: token });
+      focusSection("second-device-title");
+      return;
+    }
+    if ((inviteRoute && current.invite !== token) || !phoneView || !current.vault || current.account !== connectedAccount || current.device) {
       workspace = current;
       return;
     }
@@ -79,8 +89,14 @@
 
   function connectStorage(value) {
     if (stage !== "local" && stage !== "cloud") return;
-    save({ ...workspace, account: value });
-    focusSection("handoff");
+    save({ ...workspace, account: value, invite: value === account ? invite : "" });
+    focusSection(value === account && invite ? "join-url" : "generate-link");
+  }
+
+  function generateLink() {
+    if (!account || device || invite) return;
+    save({ ...workspace, invite: createInvite(account) });
+    focusSection("join-url");
   }
 
   function openReset() {
@@ -103,7 +119,7 @@
 </script>
 
 <svelte:window onhashchange={followLink} onstorage={syncWorkspace} />
-<svelte:head><title>{phoneView ? "Second device" : vault ? "Keyring · " + vault : "Set up this device"} · Nook</title></svelte:head>
+<svelte:head><title>{phoneView ? "Second device" : vault ? vault : "Set up this device"} · Nook</title></svelte:head>
 
 <header class="masthead">
   <div class="header-inner">
@@ -128,9 +144,13 @@
 
 <main class="workbench" data-stage={stage} aria-labelledby={phoneView ? "second-device-title" : "vault-identity"}>
   {#if phoneView}
-    {#key account}<SecondDevice {vault} {account} {device} onJoin={linkDevice} />{/key}
+    {#if canReceive}
+      {#key [route, account].join(":")}<SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} {device} onJoin={linkDevice} />{/key}
+    {:else}
+      <section class="workbench"><h1 id="second-device-title" tabindex="-1">Join link unavailable</h1><a class="demo-link" href="#vault">Back to devices</a></section>
+    {/if}
   {:else}
-    <Keyring {vault} {account} {device} onSetup={setUpDevice} onConnect={connectStorage} />
+    <Keyring {vault} {account} {device} {invite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
   {/if}
 </main>
 

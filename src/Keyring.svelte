@@ -1,5 +1,7 @@
 <script>
   import { tick } from "svelte";
+  import Check from "@lucide/svelte/icons/check";
+  import Link from "@lucide/svelte/icons/link";
   import Cloud from "@lucide/svelte/icons/cloud";
   import FileLock from "@lucide/svelte/icons/file-lock";
   import Pencil from "@lucide/svelte/icons/pencil";
@@ -7,9 +9,24 @@
   import DeviceKey from "./DeviceKey.svelte";
   import StoragePicker from "./StoragePicker.svelte";
 
-  let { vault, account, device, onSetup, onConnect } = $props();
+  let { vault, account, device, invite, onSetup, onConnect, onGenerate } = $props();
   let editing = $state(false);
   let field = $state(null);
+  let urlField = $state(null);
+  let copyStatus = $state("");
+  const step = $derived(device || invite ? 3 : account ? 2 : vault ? 1 : 0);
+  const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(url);
+      copyStatus = "Copied";
+    } catch {
+      urlField?.focus();
+      urlField?.select();
+      copyStatus = "Link selected. Copy to share.";
+    }
+  }
+
   const count = $derived(device ? 2 : vault ? 1 : 0);
 
   $effect(() => {
@@ -17,6 +34,7 @@
   });
 
   async function edit() {
+    copyStatus = "";
     editing = true;
     await tick();
     field?.querySelector("button")?.focus();
@@ -35,7 +53,18 @@
 </script>
 
 <article class="workpiece" aria-labelledby="vault-identity">
-  <header><h2>My keyring</h2><span role="status">{count} {count === 1 ? "device" : "devices"} linked</span></header>
+  <header><h2>My devices</h2><span role="status">{count} {count === 1 ? "device" : "devices"} linked</span></header>
+
+  {#if !device}
+    <ol class="steps" aria-label="Device setup">
+      {#each ["Set up device", "Add your cloud", "Generate join link"] as label, i}
+        <li class:done={i < step} aria-current={i === step ? "step" : undefined}>
+          <span class="marker">{#if i < step}<Check size={13} aria-label="Complete" />{:else}{i + 1}{/if}</span>
+          {label}
+        </li>
+      {/each}
+    </ol>
+  {/if}
 
   <div class="workmat">
     <div class="assembly" class:empty={!vault} class:pair={!!device}>
@@ -66,7 +95,7 @@
           {#if account}
             <strong>{account}</strong><small>Encrypted sync copy</small>
           {:else if vault}
-            <button class="add" id="connect-storage" onclick={edit}><Plus size={15} aria-hidden="true"/>Add a device via my cloud</button>
+            <button class="add" id="connect-storage" onclick={edit}><Plus size={15} aria-hidden="true"/>Add your cloud</button>
           {:else}
             <span>Your cloud</span>
           {/if}
@@ -76,7 +105,16 @@
         {/if}
       </div>
       {#if account && !device}
-        <a id="handoff" class="demo-link" href="#second-device" title="Open the second-device demo">Join on another device</a>
+        <div class="invite">
+          {#if invite}
+            <label for="join-url">Open on your other device</label>
+            <div class="share"><input id="join-url" bind:this={urlField} value={url} readonly onclick={(event) => event.currentTarget.select()} /><button onclick={copyLink}>Copy link</button></div>
+            <span role="status">{copyStatus}</span>
+            <a class="demo-link" href={url}>Preview join link</a>
+          {:else}
+            <button class="generate" id="generate-link" onclick={onGenerate}><Link size={16} aria-hidden="true"/>Generate join link</button>
+          {/if}
+        </div>
       {/if}
     {/if}
   </section>
@@ -109,7 +147,19 @@
   .destination small { display:block; color:var(--quiet); font-size:.78rem; }
   .change { margin-left:auto; padding:12px; }
   .add { min-height:44px; text-align:left; color:var(--signal); font-weight:550; }
-  .dock > a { display:inline-block; margin:6px 0 2px 63px; }
+  .steps { display:flex; margin-top:16px; gap:8px; }
+  .steps li { flex:1; position:relative; color:var(--quiet); font-size:.77rem; line-height:1.25; }
+  .marker { display:grid; place-items:center; width:21px; height:21px; border:1px solid currentColor; border-radius:50%; margin-bottom:5px; font-family:var(--mono); }
+  .steps li:not(:last-child)::after { content:""; position:absolute; left:29px; right:0; top:10px; height:1px; background:var(--rule); }
+  .steps [aria-current], .steps .done { color:var(--ink); }
+  .steps [aria-current] .marker { background:var(--signal); border-color:var(--signal); color:var(--canvas); }
+  .steps .done .marker { color:var(--signal); }
+  .invite { border-top:1px solid var(--rule); margin-top:9px; padding-top:12px; }
+  .generate,.share button { display:inline-flex; align-items:center; gap:7px; background:var(--signal); color:var(--canvas); min-height:42px; padding:8px 12px; border-radius:5px; font-weight:600; }
+  .invite label { font-weight:600; font-size:.9rem; }
+  .share { display:flex; gap:8px; margin:7px 0; }
+  .share input { min-width:0; flex:1; padding:8px; border:1px solid var(--rule); border-radius:5px; font: .78rem var(--mono); }
+  .invite [role=status]:not(:empty) { display:block; color:var(--quiet); font-size:.82rem; }
   .picker .demo-link { margin-top:9px; }
   @media(prefers-reduced-motion:no-preference) {
     .pocket :global(.file) { animation:receive .3s ease-out; }

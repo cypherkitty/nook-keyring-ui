@@ -28,27 +28,27 @@
 </script>
 
 <section class="receiver" aria-labelledby="second-device-title">
-  <a class="back" href="#keyring">← My keyring</a>
+  <a class="back" href="#vault">← My devices</a>
   <div class="screen">
-    <h1 id="second-device-title" tabindex="-1">{device || (found ? "Keyring found" : "Join from another device")}</h1>
+    <h1 id="second-device-title" tabindex="-1">{device || (found ? "Vault found" : "Add this device")}</h1>
     {#if device}
-      <VaultCopy {vault} caption="Available offline on this phone" />
+      <VaultCopy {vault} caption="Available offline on this device" />
       <div class="source"><Cloud size={15} aria-hidden="true"/>{account}</div>
     {:else if found}
       <div class="source"><Cloud size={15} aria-hidden="true"/>Found in {connected}</div>
       <VaultCopy {vault} caption="Ready to save offline" />
       <form onsubmit={join}>
-        <label for="device-name">Phone name</label>
+        <label for="device-name">Device name</label>
         <Input id="device-name" bind:ref={nameInput} bind:value={deviceName} class="setup-input"
           pattern={".*\\S.*"} title="Enter a device name" required autocomplete="off"/>
-        <Button class="action" type="submit">Join this keyring</Button>
+        <Button class="action" type="submit">Save offline copy</Button>
       </form>
     {:else if account}
       <p>Use the same {account} account as your first device.</p>
       <StoragePicker onChoose={connect} />
-      {#if connected}<p role="status">No keyring in {connected}. Choose {account}.</p>{/if}
+      {#if connected}<p role="status">No vault in {connected}. Choose {account}.</p>{/if}
     {:else}
-      <p>Set up your first device and connect cloud storage before joining this keyring.</p>
+      <p>Set up your first device and connect cloud storage to get a join link.</p>
     {/if}
   </div>
 </section>
