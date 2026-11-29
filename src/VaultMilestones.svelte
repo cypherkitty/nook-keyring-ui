@@ -1,5 +1,4 @@
 <script>
-  import { Tabs } from "bits-ui";
   import Check from "@lucide/svelte/icons/check";
   import Cloud from "@lucide/svelte/icons/cloud";
   import Laptop from "@lucide/svelte/icons/laptop";
@@ -7,121 +6,89 @@
   import Sync from "@lucide/svelte/icons/arrow-left-right";
   import Forward from "@lucide/svelte/icons/arrow-right";
   import Lock from "@lucide/svelte/icons/lock-keyhole";
-  import Pencil from "@lucide/svelte/icons/pencil";
   import { Button } from "$lib/components/ui/button";
   import { Progress } from "$lib/components/ui/progress";
   import KeyringScene from "./KeyringScene.svelte";
 
-  let { stage, vault, account, device, lastAttachment, selected = $bindable(), onEdit, onResume, children } = $props();
-
+  let { stage, vault, account, device, lastAttachment, preview = $bindable(false), selected, onChoose, onEdit, children } = $props();
   const locations = $derived([
-    {
-      id: "vault", name: "This device", icon: Laptop, identity: vault,
-      status: vault ? "Available offline" : "Encrypt passwords here",
-      current: stage === "ready",
-      title: vault ? "Your vault is ready on this device" : "Name your vault",
-    },
-    {
-      id: "cloud", name: "Your cloud account", icon: Cloud, identity: account,
-      status: account ? "Encrypted copy saved" : "Sync an encrypted copy",
-      current: stage === "local",
-      title: account ? "Your connected storage" : "Sync through your own cloud",
-    },
-    {
-      id: "device", name: device || "Second device", icon: Phone, identity: device,
-      status: device ? "Available offline" : "Open your vault offline",
-      current: stage === "cloud",
-      title: device ? "Your vault is on both devices" : "Link your second device",
-    },
+    { id: "vault", name: "This device", icon: Laptop, saved: !!vault, role: "Offline vault" },
+    { id: "cloud", name: "Your cloud account", icon: Cloud, saved: !!account, role: "Encrypted sync copy" },
+    { id: "device", name: device || "Second device", icon: Phone, saved: !!device, role: "Offline vault" },
   ]);
+  const linking = $derived(!!vault && !device && (selected === "cloud" || selected === "device"));
 </script>
 
-<Tabs.Root class="setup-workspace" bind:value={selected}>
-  <div class="setup-goals">
-    <div class="setup-goal" class:reached={!!vault}>
-      <span class="goal-index" aria-hidden="true">{#if vault}<Check aria-hidden="true" />{:else}1{/if}</span>
-      <div>
-        <h3><span class="sr-only">Step 1. </span>{vault ? "Local vault created" : "Create a local vault"}</h3>
-        <p>Open your passwords offline.</p>
-      </div>
+<div class="keyring-desk">
+  <section class="studio" class:preview aria-label="Keyring and sync path">
+    <div class="scene-head">
+      <h2 aria-live="polite">{preview ? "Preview · This device is lost" : "Your devices"}</h2>
+      {#if !device}
+        <button type="button" class="preview-toggle" aria-pressed={preview}
+          onclick={() => preview = !preview}>
+          {preview ? "Back to my keyring" : "Why link a device?"} <Forward aria-hidden="true" />
+        </button>
+      {/if}
     </div>
-    <div class="setup-goal" class:reached={!!device}>
-      <span class="goal-index" aria-hidden="true">{#if device}<Check aria-hidden="true" />{:else}2{/if}</span>
-      <div>
-        <h3><span class="sr-only">Step 2. </span>{device ? "Second device linked" : "Link a second device"}{#if !account}<small>Optional</small>{/if}</h3>
-        <p>Keep access to your passwords if you lose this device.</p>
-      </div>
+    <div class="ring-view"><KeyringScene stage={preview ? "linked" : stage} attach={!preview && lastAttachment === "vault"} /></div>
+    <div class="sync-path" aria-label="Vault locations">
+      {#each locations as place, i (place.id)}
+        <button type="button" class="route-stop" class:saved={place.saved} class:active={!preview && selected === place.id}
+          aria-label={'Inspect ' + place.name + ', ' + place.role} onclick={() => onChoose(place.id)}>
+          <span class="route-icon" class:unavailable={preview && place.id === "vault"}>
+            <place.icon aria-hidden="true" strokeWidth={1.5} />
+            <Lock class="small-lock" aria-hidden="true" />
+          </span>
+          <strong title={place.name}>{place.name}</strong>
+          <small>{preview && place.id === "vault" ? "Unavailable" : preview && place.id === "device" ? "Still opens offline" : place.role}</small>
+          <Progress class="route-meter" value={place.saved ? 1 : 0} max={1} aria-hidden="true" />
+          {#if i > 0}<Sync class="route-arrow" aria-hidden="true" />{/if}
+        </button>
+      {/each}
     </div>
-  </div>
-  <Tabs.List class="progress-menu" aria-label="Keyring setup progress">
-    {#each locations as location, index (location.id)}
-      {@const state = location.identity ? "done" : location.current ? "current" : "waiting"}
-      {@const detail = location.id === "device" ? vault : location.identity}
-      <div class="checkpoint" role="presentation" data-location={location.id}
-        data-status={state} data-selected={selected === location.id}>
-        <Tabs.Trigger value={location.id} class="checkpoint-button"
-          aria-current={location.current ? "step" : undefined}>
-          <span class="copy-symbol" aria-hidden="true">
-            <location.icon class="location-icon" strokeWidth={1.25} />
-            <Lock class="copy-mark" strokeWidth={2} />
-          </span>
-          <span class="checkpoint-label">
-            <span class:named-device={location.id === "device" && !!device} title={location.name}>{location.name}</span>
-            {#if location.identity}<Check class="saved-check" strokeWidth={2.7} aria-hidden="true" />{/if}
-          </span>
-          <span class="checkpoint-detail">
-            <span class="sr-only">{state === "done" ? "Complete" : location.current ? "Current" : "Waiting"}. </span>
-            <span>{location.status}</span>
-            {#if location.identity}
-              <span class="checkpoint-identity" title={detail}> · {detail}</span>
-            {/if}
-          </span>
-        </Tabs.Trigger>
-        <Progress class="checkpoint-meter rounded-none" value={location.identity ? 1 : 0} max={1}
-          aria-hidden="true" />
-        {#if index > 0}
-          <span class="sync-bridge" class:connected={!!location.identity} aria-hidden="true"><Sync /></span>
-        {/if}
-      </div>
-    {/each}
-  </Tabs.List>
+  </section>
 
-  <div class="checkpoint-body">
-    {#each locations as location (location.id)}
-      <Tabs.Content value={location.id} class="checkpoint-panel" tabindex={-1}>
-        <div class="panel-intro">
-          <h2 id={"location-" + location.id} tabindex="-1">
-            {#if location.current && location.id === "vault"}<label for="vault-name">{location.title}</label>
-            {:else}{location.title}{/if}
-          </h2>
-          {#if location.current && location.id === "vault"}
-            <p>Your vault stays on this device until you choose to sync.</p>
-          {:else if location.id === "vault" && vault}
-            <p>Your encrypted passwords are available on this device offline.</p>
-          {:else if location.id === "device" && device}
-            <p>If one device is unavailable, you can open your passwords on the other.</p>
-          {:else if location.current && location.id === "cloud"}
-            <p>Your local vault is ready. Connect your storage to share encrypted updates between devices.</p>
-          {:else if location.current && location.id === "device"}
-            <p id="join-account">Open Nook on the other device with <strong>{account}</strong> to get its own offline copy.</p>
-          {:else if location.id === "cloud" && account}
-            <p class="connected-account"><Lock aria-hidden="true" />{account}</p>
-          {:else if !location.current && !location.identity}
-            <p>{location.id === "cloud" ? "Your storage will hold an encrypted copy of your vault." : "Keep a second offline copy so you can still open your passwords if the first device is unavailable."}</p>
-          {/if}
+  <section class="setup-steps" aria-label="Vault setup">
+    <div class="setup-heading">
+      <h2>Vault setup</h2>
+      <span role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="2"
+        aria-valuenow={device ? 2 : vault ? 1 : 0}>{device ? 2 : vault ? 1 : 0} of 2 complete</span>
+    </div>
+    <ol class="journey">
+      <li class:complete={!!vault} class:working={!vault}>
+        <span class="step-index" aria-hidden="true">{#if vault}<Check />{:else}1{/if}</span>
+        <div class="step-content">
+          <h3 id="location-vault" tabindex="-1">{vault ? "Your local vault is ready" : "Keep passwords on this device"}</h3>
+          <p>{vault ? "You can open your passwords here, even offline." : "Create an encrypted vault you can open offline. No cloud account needed."}</p>
+          {#if stage === "ready"}{@render children()}{/if}
         </div>
-        {#if location.current}
-          {@render children()}
-        {:else if location.id === "cloud" && account && !device}
-          <Button variant="outline" class="secondary-action rounded-none" aria-haspopup="dialog"
-            onclick={(event) => onEdit(event.currentTarget)}><Pencil aria-hidden="true" />Change cloud account</Button>
-        {:else if !location.identity}
-          <Button variant="outline" class="secondary-action rounded-none" onclick={onResume}>
-            {vault ? "Connect your cloud first" : "Create your vault first"}<Forward aria-hidden="true" />
-          </Button>
-        {/if}
-      </Tabs.Content>
-    {/each}
-    <div class="ring-view"><KeyringScene {stage} attach={lastAttachment === "vault"} /></div>
-  </div>
-</Tabs.Root>
+      </li>
+      <li class:complete={!!device} class:working={linking}>
+        <span class="step-index" aria-hidden="true">{#if device}<Check />{:else}2{/if}</span>
+        <div class="step-content">
+          {#if !account}<small class="optional">Optional</small>{/if}
+          <h3 id="location-device" tabindex="-1">{device ? "Your vault is on both devices" : "Keep a second copy"}</h3>
+          {#if device}
+            <p>If one device is unavailable, your passwords still open on the other.</p>
+          {:else if stage === "cloud" && selected !== "cloud"}
+            <p id="join-account">Open Nook on your other device with <strong>{account}</strong> to get its own offline vault.</p>
+            {@render children()}
+          {:else if selected === "cloud" || (selected === "device" && stage === "local")}
+            <h4 id="location-cloud" tabindex="-1">Your cloud account</h4>
+            <p>{account ? account : "Your storage holds only an encrypted copy and keeps changes in sync between devices."}</p>
+            {#if stage === "local"}{@render children()}
+            {:else if account}<Button class="secondary-action" onclick={(event) => onEdit(event.currentTarget)}>Change cloud account</Button>
+              <Button class="secondary-action" onclick={() => onChoose("device")}>Continue linking <Forward /></Button>
+            {/if}
+          {:else}
+            <p>If you lose this device, you can still open your passwords on the other. Your own cloud keeps them in sync.</p>
+            {#if stage === "local"}
+              <Button class="secondary-action" onclick={() => onChoose("cloud")}>Link another device <Forward /></Button>
+            {/if}
+          {/if}
+          {#if device && selected === "cloud"}<p id="location-cloud" tabindex="-1"><Lock class="inline-icon" /> {account}</p>{/if}
+        </div>
+      </li>
+    </ol>
+  </section>
+</div>

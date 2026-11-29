@@ -4,7 +4,6 @@
   import More from "@lucide/svelte/icons/ellipsis";
   import { Button } from "$lib/components/ui/button";
   import { Input } from "$lib/components/ui/input";
-  import Check from "@lucide/svelte/icons/check";
   import VaultMilestones from "./VaultMilestones.svelte";
   import SetupDialog from "./SetupDialog.svelte";
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
@@ -15,6 +14,7 @@
   let deviceName = $state("My phone");
   let lastAttachment = $state("");
   let sessionOnly = $state(false);
+  let preview = $state(false);
   let dialogOpen = $state(false);
   let dialogKind = $state("cloud");
   let dialogValue = $state("");
@@ -23,8 +23,7 @@
   let optionsButton = $state(null);
   const { vault, account, device } = $derived(workspace);
   const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
-  const completedSteps = $derived(device ? 2 : vault ? 1 : 0);
-  const locationByStage = { ready: "vault", local: "cloud", cloud: "device", linked: "device" };
+  const locationByStage = { ready: "vault", local: "vault", cloud: "device", linked: "device" };
   // Inspecting a location changes the view. Only a saved action advances setup.
   let selectedLocation = $derived(locationByStage[stage]);
   const membershipByStage = {
@@ -44,6 +43,7 @@
   }
 
   function showLocation(id) {
+    preview = false;
     selectedLocation = id;
     return focusSection("location-" + id);
   }
@@ -56,13 +56,14 @@
       case "#vault":
       case "#vault/keyring":
       case "#keyring":
-        return focusSection("keyring");
+        return focusSection("vault-identity");
     }
   }
 
   onMount(() => { followLink(); });
 
   function save(next) {
+    preview = false;
     workspace = next;
     sessionOnly = !writeWorkspace(next);
   }
@@ -81,6 +82,7 @@
     sessionOnly = false;
     if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device) return;
     lastAttachment = "";
+    preview = false;
     dialogOpen = false;
     opener = null;
     if (previous.vault !== workspace.vault) clearDrafts();
@@ -95,7 +97,7 @@
     if (stage !== "ready" || !name) return;
     lastAttachment = "vault";
     save({ ...workspace, vault: name });
-    showLocation("cloud");
+    showLocation("vault");
   }
 
   function connectAccount(event) {
@@ -163,27 +165,16 @@
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
   <div class="vault-heading">
     <span class="vault-emblem"><Safe aria-hidden="true" /></span>
-    <h1 id="vault-identity" title={vault || "New vault"}>{vault || "New vault"}</h1>
+    <h1 id="vault-identity" tabindex="-1" title={vault || "My keyring"}>{vault || "My keyring"}</h1>
+    <p class="membership" aria-live="polite" aria-atomic="true">{membershipByStage[stage]}</p>
   </div>
-  <section class="keyring-workspace" aria-labelledby="keyring">
-    <header class="keyring-heading">
-      <div class="keyring-identity">
-        <h2 id="keyring" tabindex="-1">Your keyring</h2>
-        <p class="membership" aria-live="polite" aria-atomic="true">{membershipByStage[stage]}</p>
-      </div>
-      <p class="phase-summary" class:complete={!!device} role="progressbar" aria-label="Keyring setup"
-        aria-valuemin="0" aria-valuemax="2" aria-valuenow={completedSteps} aria-valuetext={completedSteps + " of 2 steps complete"}>
-        {#if device}<Check aria-hidden="true" />Setup complete
-        {:else}Step {vault ? "2" : "1"} of 2{/if}
-      </p>
-    </header>
-
-    <VaultMilestones {stage} {vault} {account} {device} {lastAttachment}
-      bind:selected={selectedLocation} onResume={() => showLocation(locationByStage[stage])}
-      onEdit={(trigger) => openDialog("cloud", trigger)}>
+  <VaultMilestones {stage} {vault} {account} {device} {lastAttachment}
+    bind:preview selected={selectedLocation} onChoose={showLocation}
+    onEdit={(trigger) => openDialog("cloud", trigger)}>
       {#if stage === "ready"}
         <form class="action-form" aria-label="Create a vault on this device" onsubmit={createVault}>
           <div class="field">
+            <label for="vault-name">Vault name</label>
             <Input id="vault-name" class="setup-input rounded-none" bind:value={vaultName}
               pattern={".*\\S.*"} title="Enter a vault name" required autocomplete="off" />
           </div>
@@ -208,8 +199,7 @@
           <Button type="submit" class="action rounded-none">Link device</Button>
         </form>
       {/if}
-    </VaultMilestones>
-  </section>
+  </VaultMilestones>
 </main>
 
 <SetupDialog bind:open={dialogOpen} kind={dialogKind} bind:value={dialogValue} {vault} onReturn={closeDialog} />
