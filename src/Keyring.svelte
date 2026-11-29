@@ -114,23 +114,23 @@
   }
   .marker { flex:none; display:grid; place-items:center; width:22px; height:22px; font:.75rem var(--mono); }
   .steps [aria-current] { background:var(--surface); border-color:var(--signal); color:var(--ink); font-weight:600; }
-  .steps [aria-current] .marker { border-radius:50%; background:var(--signal); color:var(--canvas); }
+  .steps [aria-current] .marker { background:var(--signal); color:var(--canvas); }
   .done { color:var(--success); }
-  .dock { padding:20px; background:var(--surface); border-radius:0 0 8px 8px; }
+  .dock { padding:20px; background:var(--surface); }
   .operation { display:flex; justify-content:space-between; align-items:center; gap:12px; }
   .outcome { display:inline-flex; align-items:center; gap:10px; font-weight:550; }
   .outcome :global(svg) { flex:none; color:var(--quiet); }
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
-  .primary { min-height:44px; padding:10px 18px; border-radius:8px; background:var(--signal); color:var(--canvas); font-weight:600; }
+  .primary { min-height:44px; padding:10px 18px; background:var(--signal); color:var(--canvas); font-weight:600; }
   @media (max-width:480px) {
     .steps li { flex-direction:column; align-items:flex-start; padding:10px 6px; font-size:.8rem; gap:4px; }
     .dock { padding:16px; }
     .operation { flex-direction:column; align-items:stretch; }
   }
   .dock .demo-link { display:block; width:fit-content; margin:12px auto 0; }
-  .share button { border:1px solid var(--quiet); border-radius:30px; padding:8px 16px; min-height:44px; font-size:.87rem; }
+  .share button { border:1px solid var(--quiet); padding:8px 16px; min-height:44px; font-size:.87rem; }
   .dock label { font-weight:600; font-size:.9rem; }
   .share { display:flex; gap:8px; margin:7px 0; }
-  .share input { min-width:0; flex:1; padding:8px; border:1px solid var(--rule); border-radius:5px; font: .78rem var(--mono); }
+  .share input { min-width:0; flex:1; padding:8px; border:1px solid var(--rule); font: .78rem var(--mono); }
   .dock [role=status]:not(:empty) { display:block; color:var(--quiet); font-size:.82rem; }
 </style>

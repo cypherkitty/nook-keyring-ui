@@ -34,7 +34,6 @@
   figure {
     margin:0;
     padding:clamp(20px,4vw,32px) 0;
-    border-radius:16px;
     background:color-mix(in srgb,var(--canvas) 72%,black);
     box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rule) 45%,transparent);
   }
@@ -61,8 +60,8 @@
   }
   .connection::before { left:0; transform:rotate(135deg); }
   .connection::after { right:0; transform:rotate(-45deg); }
-  .symbol { display:grid; place-items:center; position:relative; width:60px; height:60px; border-radius:50%; border:1px solid var(--rule); margin-bottom:10px; color:var(--quiet); }
-  .file { position:absolute; right:-1px; bottom:0; padding:3px; border:1px solid var(--dim); border-radius:4px; background:var(--surface); }
+  .symbol { display:grid; place-items:center; position:relative; width:60px; height:60px; border:1px solid var(--rule); margin-bottom:10px; color:var(--quiet); }
+  .file { position:absolute; right:-1px; bottom:0; padding:3px; border:1px solid var(--dim); background:var(--surface); }
   strong { font-weight:520; font-size:.95rem; overflow-wrap:anywhere; max-width:100%; }
   small { color:var(--quiet); font-size:.78rem; }
 </style>

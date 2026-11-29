@@ -24,6 +24,7 @@ On the receiving device, prompt for the same cloud account. Offer **Save offline
 
 ## Main-screen design
 
+- Use square corners for panels, controls and icon frames throughout setup.
 - **Group by keyring.** Keep one vault record visible throughout setup. Keep the main screen focused on this device’s vault and personal cloud storage. Put account discovery and joining on a separate screen.
 - **Show the gain before the click.** Pair each action with its outcome. The first makes passwords available offline here. The second gives another device an independent copy. [GOV.UK — Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/)
 - **Show progress in place.** List the devices that can open the vault offline. Setting up this device adds the first entry. Generating a join link reveals the handoff. The next entry appears when that device joins. [NN/g — Visibility of System Status](https://www.nngroup.com/articles/visibility-system-status/)
