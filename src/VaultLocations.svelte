@@ -8,7 +8,7 @@
 
 <figure>
   <figcaption>
-    <h2><span>One vault on your devices.</span> <span>In sync through your cloud.</span></h2>
+    <h2>Local vault. Personal cloud.</h2>
   </figcaption>
   <ul aria-label="Vault locations">
     {#snippet copy(name, Icon, caption, connectionLabel = "")}
@@ -33,7 +33,6 @@
 <style>
   figure { margin:0; }
   figcaption h2 { max-width:100%; margin-inline:auto; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
-  h2 span { display:block; }
   ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:clamp(24px,5vh,46px) 0 0; }
   li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; padding:12px 5px 0; text-align:center; }
   .connection {
