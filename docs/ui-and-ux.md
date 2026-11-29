@@ -8,7 +8,7 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
    - On first open · **0 devices** — show the local vault and one action, **Set up this device**. It creates the keyring and names the first vault **Personal vault** automatically.
    - After creating the keyring · **1 device** — show this device as the first keyring member with its named offline copy.
 2. **Link another device through the user’s cloud.**
-   - Offer **Connect my cloud storage** on the first device. The prototype presents a demo account picker.
+   - Offer **Connect my cloud storage** on the first device. Choose a demo account within the vault document, with the local copy still visible.
    - After connecting storage · **1 device** — stay in the local keyring. Name the connected account and explain how to join from another device. A separate demo link opens the join flow.
    - On the second device, offer **Connect my cloud storage**. Show the discovered vault and **Join this keyring** only after the owner chooses the same account. A different account can be changed before joining.
    - After linking the second device · **2 devices** — confirm membership and offline access alongside the connected account.

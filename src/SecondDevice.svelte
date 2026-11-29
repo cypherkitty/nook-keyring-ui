@@ -65,11 +65,11 @@
 
 <style>
   .receiver { max-width:500px; margin:auto; }
-  .back { display:inline-block; color:#e8d9e4; padding:8px 0; font-size:.85rem; margin-bottom:10px; }
-  .screen { background:var(--surface); color:var(--ink); padding:clamp(20px,4vw,32px); border-radius:12px; }
+  .back { display:inline-block; color:var(--signal); padding:8px 0; font-size:.85rem; margin-bottom:10px; }
+  .screen { background:var(--surface); color:var(--ink); padding:clamp(20px,4vw,32px); border:1px solid var(--rule); border-top:3px solid var(--signal); }
   h1 { font-size:1.65rem; font-weight:580; letter-spacing:-.045em; overflow-wrap:anywhere; }
   p { color:var(--quiet); font-size:.9rem; line-height:1.45; margin:6px 0 20px; overflow-wrap:anywhere; }
-  .screen :global(.vault-file) { margin-top:12px; padding:13px 0; border-block:1px solid #cfc4d1; }
+  .screen :global(.vault-file) { margin-top:12px; padding:13px 0; border-block:1px solid var(--rule); }
   .source { display:flex; align-items:center; gap:6px; margin-top:12px; font-size:.82rem; overflow-wrap:anywhere; }
   .source :global(svg) { flex:none; }
   form { display:grid; gap:8px; margin-top:17px; }

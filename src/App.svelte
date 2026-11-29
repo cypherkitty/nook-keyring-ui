@@ -12,7 +12,6 @@
   const phoneView = $derived(route === "#second-device" || route === "#keyring/phone-preview");
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
-  let dialogKind = $state("cloud");
   let opener;
   let options = $state(null);
   let optionsButton = $state(null);
@@ -78,9 +77,15 @@
     focusSection("second-device-title");
   }
 
-  function openDialog(kind, trigger) {
-    dialogKind = kind;
-    opener = trigger;
+  function connectStorage(value) {
+    if (stage !== "local" && stage !== "cloud") return;
+    save({ ...workspace, account: value });
+    focusSection("handoff");
+  }
+
+  function openReset() {
+    options.hidePopover();
+    opener = optionsButton;
     dialogOpen = true;
   }
 
@@ -88,14 +93,11 @@
     if (!opener) return;
     if (value === null) {
       opener.focus();
-    } else if (dialogKind === "reset") {
+    } else {
       save(emptyWorkspace());
       route = "";
       history.replaceState(null, "", location.pathname + location.search);
       focusSection("set-up-device");
-    } else if (stage === "local" || stage === "cloud") {
-      save({ ...workspace, account: value });
-      focusSection("handoff");
     }
   }
 </script>
@@ -115,7 +117,7 @@
         <Button variant="ghost" size="icon" class="utility-button" aria-label="Workspace actions"
           popovertarget="workspace-options" bind:ref={optionsButton}><More aria-hidden="true" /></Button>
         <div id="workspace-options" class="workspace-options" popover="auto" bind:this={options}>
-          <button type="button" onclick={() => { options.hidePopover(); openDialog("reset", optionsButton); }}>Reset workspace…</button>
+          <button type="button" onclick={openReset}>Reset workspace…</button>
         </div>
       {/if}
     </div>
@@ -126,18 +128,10 @@
   {#if phoneView}
     {#key account}<SecondDevice {vault} {account} {device} onJoin={linkDevice} />{/key}
   {:else}
-  <Keyring {stage} {vault} {account} {device} onEdit={(trigger) => openDialog("cloud", trigger)}>
-    {#snippet children()}
-      {#if stage === "ready"}
-        <Button id="set-up-device" type="button" class="action"
-          aria-describedby="device-setup-purpose" onclick={setUpDevice}>Set up this device</Button>
-      {:else if stage === "local"}
-        <Button id="connect-storage" type="button" class="action"
-          onclick={(event) => openDialog("cloud", event.currentTarget)}>Connect my cloud storage</Button>
-      {/if}
-    {/snippet}
-  </Keyring>
+    {#key Boolean(vault)}
+      <Keyring {stage} {vault} {account} {device} onSetup={setUpDevice} onConnect={connectStorage} />
+    {/key}
   {/if}
 </main>
 
-<SetupDialog bind:open={dialogOpen} kind={dialogKind} {account} {vault} onReturn={closeDialog} />
+<SetupDialog bind:open={dialogOpen} onReturn={closeDialog} />
