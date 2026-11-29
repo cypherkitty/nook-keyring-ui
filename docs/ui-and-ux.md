@@ -1,13 +1,14 @@
 # Nook UI and UX
 
-Lead with **One vault across your devices** and the device–cloud illustration. Place the progress stepper below the illustration, then the current setup action in its own panel. Show the linked-device count once the first device is set up.
+Lead with **One vault across your devices** and the device–cloud illustration. Place the progress stepper below the illustration, with the active step opening onto the controls below. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
 - Group the vault title and architecture illustration on one inset surface throughout setup. Label each device’s offline copy and use two-way arrows to show encrypted sync through the owner’s cloud.
-- Start setup below the illustration with a short heading and three action labels. Leave clear space between the diagram and the borderless stepper. Keep sync arrows inside the diagram. Keep the short tick marks between the markers. Anchor the action panel beneath the current marker. When a link or a narrow screen needs a wider panel, keep its top notch aligned with that marker. Show the provider choices as soon as local setup finishes.
+- Keep the architecture separate from setup. Use a numbered progress strip above a full-width action area. Give the current step and its controls one continuous surface.
+- Use a check for completed steps. Replace the controls in place as setup advances. Show the storage providers immediately after device setup.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 
