@@ -257,7 +257,6 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--warm); outline
 }
 .vault-copy { color: var(--ink); border: 1px solid #49574b; background: #222824; }
 .future-copy svg, .vault-copy svg { width: 18px; flex: none; }
-.vault-copy svg:last-child { margin-left: auto; color: #99bea3; }
 .status { margin-left: auto; white-space: nowrap; color: var(--quiet); font: .7rem var(--mono); }
 .account-line { color: inherit; overflow-wrap: anywhere; }
 .account-line span { min-width: 0; }

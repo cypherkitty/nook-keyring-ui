@@ -17,11 +17,11 @@ Each linked device keeps an encrypted copy for offline use. Your own cloud stora
 | First visit | 1 of 2 | 0 | Name the local vault in the first device slot. The second slot shows the next gain. |
 | Vault created | 2 of 2 | 1 | The local vault is ready offline. Setup advances to connecting the user’s cloud storage. |
 | Cloud connected | 2 of 2 | 1 | Personal storage now holds an encrypted sync copy. Open Nook on the second device with the same account to join. |
-| Second device linked | Complete | 2 | Both device slots show the same named offline vault. |
+| Second device linked | Complete | 2 | The named vault opens with its keyring, both offline devices and the cloud account holding the encrypted sync copy. |
 
 ## What the prototype implements
 
-The Svelte 5 and shadcn-svelte app places each setup action beside the access it provides. Creating the vault fills the first device slot. Connecting storage prepares sync. Linking the next device fills the second slot with the same vault. The cloud account can be changed until the second device joins.
+The Svelte 5 and shadcn-svelte app places each setup action beside the access it provides. Creating the vault fills the first device slot. Connecting storage prepares sync. Linking the next device opens the completed keyring. Returning users see their linked devices and storage account. The cloud account can be changed until the second device joins.
 
 Encryption, cloud sign-in, and cross-device sync are simulated. `src/workspace.js` saves the vault name, account label, and device name in browser local storage, scoped to each deployment path. Reloading restores setup progress. Tabs on the same deployment share updates. If a save cannot persist, the app shows **This session only**.
 
