@@ -191,10 +191,11 @@
     min-height:44px;
     grid-column:1 / -1;
     justify-self:start;
-    padding:6px 4px 6px 0;
+    padding:6px 12px;
+    border:1px solid var(--rule);
     color:var(--quiet);
     font-size:.82rem;
   }
-  .back-step:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:3px; color:var(--ink); }
+  .back-step:is(:hover,:focus-visible) { border-color:var(--ink); color:var(--ink); }
   .step-number { padding-right:8px; border-right:1px solid var(--rule); font:.75rem var(--mono); }
 </style>

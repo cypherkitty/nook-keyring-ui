@@ -32,7 +32,7 @@ On the receiving device, prompt for the same cloud account. Offer **Save offline
 
 ## Workspace actions and feedback
 
-- Before the second device joins, place a back button in the upper-left corner of the action panel with a left arrow, step 02 and “Back to cloud sync.” When revisiting storage, focus the current provider and label the choices “Keep” and “Switch to” followed by the provider name. Keeping the provider returns to step 03 with its existing join link.
+- Before the second device joins, place a square, thinly outlined back button in the upper-left corner of the action panel with a left arrow, step 02 and “Back to cloud sync.” When revisiting storage, focus the current provider and label the choices “Keep” and “Switch to” followed by the provider name. Keeping the provider returns to step 03 with its existing join link.
 - Ask for confirmation before resetting the workspace.
 - Show **This session only** if setup progress cannot be saved.
 
