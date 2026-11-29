@@ -53,9 +53,8 @@
   .workpiece {
     --dot-pitch:clamp(3px,.55vw,3.5px);
     --first-width:calc(21 * var(--dot-pitch));
-    --member-pitch:clamp(2.5px,.45vw,3px);
-    --last-width:calc(21 * var(--member-pitch));
-    --fork-reach:clamp(10px,2vw,20px);
+    /* Two 11-column phones, five columns of dots and two two-column gaps. */
+    --last-width:calc(31 * var(--dot-pitch));
     --end-track:clamp(92px,20vw,132px);
     --first-inset:calc((var(--end-track) - var(--first-width)) / 2);
     --last-inset:calc((var(--end-track) - var(--last-width)) / 2);

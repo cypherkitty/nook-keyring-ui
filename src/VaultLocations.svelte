@@ -59,9 +59,14 @@
       <div class="location">
         <div class="location-label">My other devices</div>
         <div class="symbol">
-          <div class="fork" role="img" aria-label="Multiple devices can sync their own encrypted vault copies through my cloud">
-            <span class="branch"><VaultPictogram kind="laptop" /></span>
-            <span class="branch additional"><VaultPictogram kind="laptop" /></span>
+          <div class="device-series" role="img" aria-label="Multiple devices can sync their own encrypted vault copies through my cloud">
+            <VaultPictogram kind="phone" />
+            <svg class="continuation" viewBox="0 0 15 3" fill="currentColor" aria-hidden="true">
+              <circle cx="1.5" cy="1.5" r="1.3" />
+              <circle cx="7.5" cy="1.5" r="1.3" />
+              <circle cx="13.5" cy="1.5" r="1.3" />
+            </svg>
+            <span class="additional"><VaultPictogram kind="phone" /></span>
           </div>
         </div>
       </div>
@@ -142,24 +147,14 @@
     place-items:center;
     color:var(--signal);
   }
-  .fork {
-    --branch-gap:8px;
-    display:grid;
-    gap:var(--branch-gap);
+  .device-series {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
     width:var(--last-width);
   }
-  .branch { --dot-pitch:var(--member-pitch); position:relative; display:flex; }
-  .branch::before {
-    content:"";
-    position:absolute;
-    right:100%;
-    width:var(--fork-reach);
-    height:calc(50% + var(--branch-gap) / 2);
-    border-left:1px solid var(--rule);
-  }
-  .branch:first-child::before { top:50%; border-top:1px solid var(--rule); }
-  .branch.additional { color:var(--dim); }
-  .branch.additional::before { bottom:50%; border-bottom:1px solid var(--rule); }
+  .continuation { width:calc(5 * var(--dot-pitch)); color:var(--quiet); }
+  .additional { display:flex; color:var(--dim); }
   .connector {
     position:absolute;
     left:calc(3px - var(--first-inset));
@@ -171,7 +166,7 @@
   }
   .connector:last-child {
     left:calc(50% + var(--cloud-size) / 2 + 4px);
-    right:calc(var(--fork-reach) - var(--last-inset));
+    right:calc(3px - var(--last-inset));
   }
   .receiver-cloud { grid-area:1 / 3 / span 2; }
   .receiver-sync {
