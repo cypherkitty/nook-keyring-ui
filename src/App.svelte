@@ -32,7 +32,7 @@
     switch (location.hash) {
       case "#keyring/cloud":
       case "#keyring/device":
-        return focusSection(location.hash.endsWith("/cloud") && account ? "location-cloud" : "location-device");
+        return focusSection(location.hash.endsWith("/cloud") && account ? "location-cloud" : stage === "cloud" ? "handoff" : "vault-identity");
       case "#vault":
       case "#vault/keyring":
       case "#keyring":
@@ -92,7 +92,7 @@
       focusSection("set-up-device");
     } else if (stage === "local" || stage === "cloud") {
       save({ ...workspace, account: value });
-      focusSection("location-device");
+      focusSection("handoff");
     }
   }
 </script>

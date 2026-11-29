@@ -2,118 +2,124 @@
   import Laptop from "@lucide/svelte/icons/laptop";
   import Phone from "@lucide/svelte/icons/smartphone";
   import Cloud from "@lucide/svelte/icons/cloud";
-  import Lock from "@lucide/svelte/icons/lock-keyhole";
-  import Key from "@lucide/svelte/icons/key-round";
+  import Vault from "@lucide/svelte/icons/vault";
   import Check from "@lucide/svelte/icons/check";
 
   let { stage, vault, account, device, onEdit, children } = $props();
   const count = $derived(device ? 2 : vault ? 1 : 0);
 </script>
 
-{#snippet copy(saved, description)}
-  <div class="copy" class:stored={saved}>
-    <span class="file" aria-hidden="true"><Lock size={18} /></span>
-    <div>
-      <strong>{vault || "Offline vault copy"}</strong>
-      <small>{description}</small>
-    </div>
-    {#if saved}<Check class="check" size={17} aria-label="Saved" />{/if}
-  </div>
-{/snippet}
-
 <section class="keyring" aria-labelledby="vault-identity">
-  <div class="tab"><Key size={15} aria-hidden="true" /> My keyring</div>
-  <div class="case">
+  <div class="record">
     <header class="identity">
-      <h1 id="vault-identity" tabindex="-1">{vault || "New keyring"}</h1>
-      <div class="membership" role="status">
-        <span class="meter" aria-hidden="true"><Laptop class={vault ? "joined" : ""} size={18} /><Phone class={device ? "joined" : ""} size={15} /></span>
-        {count} {count === 1 ? "device" : "devices"} linked
+      <div class="vault-mark"><Vault aria-hidden="true" strokeWidth={1.4} /></div>
+      <div class="name">
+        <p>My keyring</p>
+        <h1 id="vault-identity" tabindex="-1">{vault || "Personal vault"}</h1>
       </div>
+      <span class="count" role="status">{count} {count === 1 ? "device" : "devices"} linked</span>
     </header>
 
-    <div class="devices">
-      <section class="member" class:current={!vault}>
-        <h2><Laptop aria-hidden="true" /> This device{#if !vault}<span class="step">1 of 2</span>{/if}</h2>
-        {#if vault}
-          {@render copy(true, "Encrypted · Available offline")}
-        {:else}
-          <p class="purpose" id="device-setup-purpose">This device generates its keys. Nook creates the keyring and an offline vault together.</p>
-          {@render children()}
-        {/if}
-      </section>
-      <section class="member" class:current={stage === "cloud"}>
-        <h2 id="location-device" tabindex="-1"><Phone aria-hidden="true" /> {device || "Second device"}{#if stage === "cloud"}<span class="step">2 of 2</span>{/if}</h2>
-        {#if device}
-          {@render copy(true, "Offline copy from your cloud")}
-        {:else if stage === "cloud"}
-          {@render copy(false, "Waiting for the second device")}
-          <p class="purpose" id="join-account">On your second device, open Nook, connect <strong>{account}</strong> and choose <strong>Join this keyring</strong> to get an offline copy.</p>
-          {@render children()}
-        {:else}
-          {@render copy(false, "Link through your cloud to keep a copy here")}
-        {/if}
-      </section>
-    </div>
-
-    <section class="sync" class:current={stage === "local"} aria-labelledby="location-cloud">
-      <div class="sync-summary">
-        <Cloud size={23} aria-hidden="true" />
-        <div>
-          <h2 id="location-cloud" tabindex="-1">Sync through your cloud account{#if stage === "local"}<span class="step">2 of 2</span>{/if}</h2>
-          <p>{account ? account + " · Encrypted sync copy (demo)" : "Connect your account to share an encrypted copy between devices."}</p>
+    <section class="access" aria-label="Offline access" aria-live="polite">
+      <span class="caption">Offline access</span>
+      {#each [{ icon: Laptop, name: "This device", saved: vault }, { icon: Phone, name: device || "Second device", saved: device }] as member}
+        <div class="member" class:saved={member.saved}>
+          <span class="mark"><member.icon size={20} aria-hidden="true" /></span>
+          <div>
+            <h2>{member.name}</h2>
+            <small>{member.saved ? "Available offline" : "No copy yet"}</small>
+          </div>
+          {#if member.saved}<Check class="tick" size={16} aria-hidden="true" />{/if}
         </div>
-      </div>
-      {#if stage === "local"}
-        {@render children()}
-      {:else if stage === "cloud"}
-        <button class="edit" aria-label="Change cloud account" onclick={(e) => onEdit(e.currentTarget)}>Change account</button>
-      {/if}
+      {/each}
     </section>
+  </div>
+
+  <div class="operation">
+    <ol class="steps" aria-label="Keyring setup progress">
+      {#each [{ label: "This device", done: Boolean(vault) }, { label: "Second device", done: Boolean(device) }] as step, i}
+        <li class:done={step.done} aria-current={!step.done && i === (vault ? 1 : 0) ? "step" : undefined}>
+          <span>{#if step.done}<Check size={13} aria-label="Complete" />{:else}{i + 1}{/if}</span>{step.label}
+        </li>
+      {/each}
+    </ol>
+    <div class="task">
+      <div class="instruction">
+        {#if stage === "ready"}
+          <h2>Keep passwords on this device</h2>
+          <p id="device-setup-purpose">Start with an offline vault here. Add your other device through your own cloud.</p>
+        {:else if stage === "local"}
+          <h2>Bring your vault to another device</h2>
+          <p>Use your cloud account to give the second device its own encrypted copy.</p>
+        {:else if stage === "cloud"}
+          <h2 id="handoff" tabindex="-1">Continue on your second device</h2>
+          <p>Open Nook there. Connect <strong>{account}</strong>, then choose <strong>Join this keyring</strong>.</p>
+        {:else}
+          <h2>Your vault opens offline on either device</h2>
+          <p>Changes sync through your cloud when you’re back online.</p>
+        {/if}
+      </div>
+      {@render children()}
+    </div>
+    {#if account}
+      <div class="connection" id="location-cloud" tabindex="-1">
+        <Cloud size={17} aria-hidden="true" /> <span>Encrypted sync · {account}</span>
+        {#if !device}<button aria-label="Change cloud account" onclick={(e) => onEdit(e.currentTarget)}>Change account</button>{/if}
+      </div>
+    {/if}
   </div>
 </section>
 
 <style>
-  .keyring { max-width: 1020px; margin-inline: auto; }
-  .tab { display: inline-flex; align-items: center; gap: 9px; padding: 9px 17px; background: #292723; color: var(--warm); border: 1px solid #54514a; border-bottom: 0; font: .8rem var(--mono); }
-  .case { border: 1px solid #54514a; background: #1d1e1e; }
-  .identity { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 21px clamp(16px,3vw,32px); border-bottom: 1px solid #434440; }
-  h1 { margin: 0; font: 580 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--sans); letter-spacing: -.045em; overflow-wrap: anywhere; min-width: 0; }
-  .membership, .meter { display: inline-flex; align-items: center; }
-  .membership { gap: 8px; color: var(--quiet); font: .75rem/1.4 var(--mono); }
-  .meter { gap: 2px; color: #8a8985; }
-  .meter :global(.joined) { color: var(--warm); }
-  .devices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .member { padding: clamp(18px,3vw,32px); min-width: 0; }
-  .member + .member { border-left: 1px solid #42433e; }
-  .current { background: #252421; box-shadow: inset 0 2px var(--signal); }
-  h2 { display: flex; align-items: center; gap: 8px; margin: 0; overflow-wrap: anywhere; font: 580 1.02rem/1.3 var(--sans); }
-  h2 :global(svg), .sync-summary > :global(svg) { flex: none; color: #d0ccc4; }
-  h2 :global(svg) { width: 21px; height: 21px; }
-  .step { margin-left: auto; white-space: nowrap; color: var(--warm); font: .72rem var(--mono); }
-  .purpose { margin: 9px 0 16px; font-size: .9rem; color: var(--quiet); overflow-wrap: anywhere; }
-  .copy { display: flex; align-items: center; gap: 13px; margin-top: 17px; padding: 17px 14px; border: 1px dashed #696962; color: #cac8c2; min-height: 82px; }
-  .copy > div { min-width: 0; }
-  .copy.stored { background: #eae6dc; color: #262622; border: 1px solid #d0ccbf; }
-  .file { display: grid; place-items: center; flex: none; width: 29px; height: 35px; border: 1px solid currentColor; color: #aaa89f; }
-  .stored .file { color: #7a3c1d; background: #f8dbc4; border-color: #ab7959; }
-  .copy strong, .copy small { display: block; overflow-wrap: anywhere; }
-  .copy strong { font: 600 1.06rem/1.25 var(--sans); }
-  .copy small { margin-top: 3px; font: .8rem/1.4 var(--sans); }
-  .copy :global(.check) { flex: none; margin-left: auto; color: #305136; }
-  .sync { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 17px 22px; padding: 18px clamp(16px,3vw,32px); border-top: 1px solid #42433e; background-color: #181919; }
-  .sync.current { background-color: #252421; }
-  .sync-summary { display: flex; align-items: center; gap: 12px; min-width: 0; }
-  .sync-summary h2 { font-size: .93rem; }
-  .sync-summary p { margin: 3px 0 0; color: var(--quiet); font-size: .84rem; overflow-wrap: anywhere; }
-  .edit { color: var(--warm); font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 760px) {
-    .devices { grid-template-columns: minmax(0,1fr); }
-    .member + .member { border-left: 0; border-top: 1px solid #42433e; }
-    .sync :global(form) { width: 100%; }
+  .keyring { max-width: 860px; margin: 12px auto; }
+  .record { padding: 0 clamp(18px, 4vw, 38px); color: #202522; background: #ebece4; border-left: 5px solid #f48948; }
+  .identity { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 26px 0; border-bottom: 1px solid #bdc1b7; }
+  .vault-mark { display: grid; place-items: center; width: 50px; height: 56px; background: #242a26; color: #ffd2ac; }
+  .vault-mark :global(svg) { width: 32px; height: 32px; }
+  .name { flex: 1; min-width: 0; }
+  .name p, .caption, .count { font: .76rem/1.4 var(--mono); }
+  .name p, .caption { color: #50584f; }
+  h1 { margin: 2px 0 0; font: 600 clamp(1.75rem, 4vw, 2.65rem)/1.08 var(--sans); letter-spacing: -.055em; overflow-wrap: anywhere; }
+  .count { color: #384137; }
+  .access { display: grid; grid-template-columns: .8fr 1fr 1fr; align-items: center; gap: 16px; padding: 20px 0 24px; }
+  .member { display: flex; gap: 10px; align-items: center; min-width: 0; }
+  .mark { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 1px dashed #8d9488; color: #606859; }
+  .saved .mark { color: #f2f3e9; background: #314d3e; border: 1px solid #314d3e; }
+  .member h2 { font: 620 .98rem/1.3 var(--sans); overflow-wrap: anywhere; }
+  .member small { display: block; color: #576052; font-size: .8rem; }
+  .member :global(.tick) { flex: none; color: #314d3e; }
+  .operation { border: 1px solid #454741; border-top: 0; padding: 24px clamp(18px,4vw,40px); background: #1a1c1a; }
+  .steps { display: flex; align-items: center; gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .steps li { display: flex; align-items: center; gap: 7px; color: #a8aca2; font: .76rem/1.3 var(--mono); }
+  .steps li + li::before { content: ""; width: clamp(12px, 3vw, 36px); height: 1px; background: #64675e; margin-right: 4px; }
+  .steps li span { display: grid; place-items: center; width: 19px; height: 19px; flex: none; border: 1px solid #74796f; }
+  .steps li[aria-current] { color: #ffc299; }
+  .steps li[aria-current] span { color: #21180f; border-color: var(--signal); background: var(--signal); }
+  .steps li.done span { color: #b1d2b9; border-color: #749982; }
+  .task { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 24px 0 4px; }
+  .instruction { min-width: 0; }
+  .instruction h2 { font: 570 clamp(1.4rem,3vw,1.85rem)/1.12 var(--sans); letter-spacing: -.045em; }
+  .instruction p { margin-top: 8px; max-width: 49ch; color: var(--quiet); font-size: .95rem; line-height: 1.48; overflow-wrap: anywhere; }
+  .instruction strong { color: var(--ink); font-weight: 520; }
+  .connection { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #393c36; color: var(--quiet); font-size: .84rem; overflow-wrap: anywhere; }
+  .connection button { margin-left: auto; text-decoration: underline; text-underline-offset: 3px; color: var(--warm); }
+  .task :global(.demo-link) { flex: 0 0 auto; max-width: 18ch; }
+  @media(max-width: 680px) {
+    .task { flex-direction: column; align-items: start; gap: 16px; }
+    .access { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .caption { grid-column: 1/-1; }
+    .steps { gap: 5px; }
+    .task :global(.demo-link) { max-width: none; }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .stored { animation: stored .22s ease-out; }
-    @keyframes stored { from { opacity: .65; transform: translateY(3px); } }
+  @media(max-width: 440px) {
+    .identity { gap: 10px; padding: 18px 0; }
+    .count { width: 100%; }
+    .access { gap: 12px 6px; }
+    .member { display: grid; grid-template-columns: 1fr auto; align-content: start; justify-items: start; gap: 5px; }
+    .member > div { grid-row: 2; grid-column: 1/-1; }
+    .member :global(.tick) { grid-row: 1; grid-column: 2; align-self: center; }
+    .member .mark { width: 26px; height: 26px; }
+    .steps li { font-size: .68rem; gap: 4px; }
+    .steps li + li::before { margin: 0; width: 8px; }
   }
 </style>

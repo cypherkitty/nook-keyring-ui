@@ -6,7 +6,7 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 
 1. **Generate the first device’s key pair.** Nook automatically creates the keyring and local vault in the same setup action.
    - On first open · **0 devices** — show both device slots and one action, **Set up this device**. It creates the keyring and names the first vault **Personal vault** automatically.
-   - After creating the keyring · **1 device** — show this device as the first keyring member with its named offline copy. Keep the second slot outlined.
+   - After creating the keyring · **1 device** — show this device as the first keyring member with its named offline copy. Keep the second device pending.
 2. **Link another device through the user’s cloud.**
    - Offer **Connect my cloud storage** on the first device. The prototype presents a demo account picker.
    - After connecting storage · **1 device** — the first device waits. Show the account name and tell the owner to open Nook on the second device.
@@ -15,9 +15,9 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 
 ## Main-screen design
 
-- **Group by keyring.** Keep the vault name and device count on one frame, both devices inside and the owner’s cloud account beneath them. Preserve that grouping on mobile.
-- **Show the gain before the click.** The first slot offers offline access here. The second shows where access survives if this device is lost. [GOV.UK — Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/)
-- **Show progress in place.** Outline a future copy. Fill a saved copy with its lock, name and offline status. [NN/g — Visibility of System Status](https://www.nngroup.com/articles/visibility-system-status/)
+- **Group by keyring.** Keep one vault record visible throughout setup. Put the vault name, member count and offline availability together. Place the current action directly below the record.
+- **Show the gain before the click.** Pair each action with its outcome. The first makes passwords available offline here. The second gives another device an independent copy. [GOV.UK — Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/)
+- **Show progress in place.** Use an outlined device marker for a future copy. Fill it and show “Available offline” when that device joins. [NN/g — Visibility of System Status](https://www.nngroup.com/articles/visibility-system-status/)
 - **Use familiar labels.** Say “This device” and “Your cloud account.” Keep provider names out of the UI. [NN/g — Match Between the System and the Real World](https://www.nngroup.com/articles/match-system-real-world/)
 - **Keep the app compact.** Use dark surfaces, square controls and orange action accents. Omit hero images, slogans, scenario pickers, topology diagrams and separate settings lists.
 
