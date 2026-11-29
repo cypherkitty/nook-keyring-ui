@@ -1,4 +1,5 @@
 <script>
+  import ArrowLeftRight from "@lucide/svelte/icons/arrow-left-right";
   import Laptop from "@lucide/svelte/icons/laptop";
   import Phone from "@lucide/svelte/icons/smartphone";
   import CloudSync from "@lucide/svelte/icons/cloud-sync";
@@ -18,7 +19,9 @@
           <span class="file"><FileLock size={16} /></span>
         </span>
         {#if connectionLabel}
-          <span class="connection" role="img" aria-label={connectionLabel}></span>
+          <span class="connection" role="img" aria-label={connectionLabel}>
+            <ArrowLeftRight size={16} strokeWidth={1.5} aria-hidden="true" />
+          </span>
         {/if}
         <strong>{name}</strong>
         <small>{caption}</small>
@@ -46,20 +49,18 @@
     z-index:1;
     left:calc(50% + 34px);
     width:calc(100% - 68px);
-    border-top:1px solid currentColor;
-    color:var(--dim);
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:clamp(2px,0.5vw,6px);
+    transform:translateY(-50%);
+    color:var(--quiet);
   }
   .connection::before, .connection::after {
     content:"";
-    position:absolute;
-    top:-3px;
-    width:6px;
-    height:6px;
-    border:solid currentColor;
-    border-width:0 1px 1px 0;
+    height:1px;
+    background:var(--rule);
   }
-  .connection::before { left:0; transform:rotate(135deg); }
-  .connection::after { right:0; transform:rotate(-45deg); }
   .symbol { display:grid; place-items:center; position:relative; width:60px; height:60px; border:1px solid var(--rule); margin-bottom:10px; color:var(--quiet); }
   .file { position:absolute; right:-1px; bottom:0; padding:3px; border:1px solid var(--dim); background:var(--surface); }
   strong { font-weight:520; font-size:.95rem; overflow-wrap:anywhere; max-width:100%; }
