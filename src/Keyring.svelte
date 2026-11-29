@@ -1,146 +1,147 @@
 <script>
-  import { tick } from "svelte";
-  import Key from "@lucide/svelte/icons/key-round";
-  import Check from "@lucide/svelte/icons/check";
   import Cloud from "@lucide/svelte/icons/cloud";
+  import Laptop from "@lucide/svelte/icons/laptop";
+  import Phone from "@lucide/svelte/icons/smartphone";
+  import Key from "@lucide/svelte/icons/key-round";
+  import Plus from "@lucide/svelte/icons/plus";
+  import Check from "@lucide/svelte/icons/check";
   import { Button } from "$lib/components/ui/button";
+  import * as Dialog from "$lib/components/ui/dialog";
   import { storageAccounts } from "./storage-accounts.js";
 
   let { vault, account, device, onSetup, onConnect } = $props();
-  let picking = $state(false);
+  let open = $state(false);
   let selection = $state("");
-  let selectField = $state(null);
-  let trigger = $state(null);
+  let saved = false;
+  let opener;
   const count = $derived(device ? 2 : vault ? 1 : 0);
 
   $effect(() => {
-    if (!vault || device) picking = false;
+    if (!vault || device) open = false;
   });
 
-  async function editStorage() {
+  function addDevice(event) {
+    opener = event.currentTarget;
+    saved = false;
     selection = account || storageAccounts(account)[0];
-    picking = true;
-    await tick();
-    selectField?.focus();
-  }
-
-  async function cancel() {
-    picking = false;
-    await tick();
-    trigger?.focus();
+    open = true;
   }
 
   function connect(event) {
     event.preventDefault();
-    picking = false;
+    saved = true;
     onConnect(selection);
+    open = false;
+  }
+
+  function returnFocus(event) {
+    event.preventDefault();
+    const target = saved ? document.getElementById("handoff") : opener;
+    (target?.isConnected ? target : document.getElementById("vault-identity"))?.focus();
   }
 </script>
 
-<article class="vault-card" aria-labelledby="vault-identity">
+<article class="access" aria-labelledby="vault-identity">
+  <div class="path"><Key size={15} aria-hidden="true"/> My keyring</div>
   <header>
-    <div class="context"><Key size={16} aria-hidden="true" /> My keyring</div>
-    <div class="identity">
-      <h1 id="vault-identity" tabindex="-1">{vault || "Personal vault"}</h1>
-      <span class="count" role="status">{count} {count === 1 ? "device" : "devices"} linked</span>
-    </div>
+    <h1 id="vault-identity" tabindex="-1">{vault || "Personal vault"}</h1>
+    {#if vault && !account}
+      <Button class="action" id="connect-storage" onclick={addDevice}><Plus size={16} aria-hidden="true"/>Add a device</Button>
+    {/if}
   </header>
 
-  {#if device}
-    <section class="finished" id="location-cloud" tabindex="-1">
-      <Check size={22} aria-hidden="true"/>
-      <div>
-        <h2>Available offline on 2 devices</h2>
-        <p>This device and <strong>{device}</strong> sync through <strong>{account}</strong>.</p>
+  <div class="list-title">
+    <h2>Devices with offline access</h2>
+    <span role="status">{count} {count === 1 ? "device" : "devices"} linked</span>
+  </div>
+  {#if !vault}
+    <div class="setup">
+      <div class="device-symbol empty"><Laptop size={29} strokeWidth={1.5} aria-hidden="true"/></div>
+      <div class="setup-copy">
+        <h3>Start on this device</h3>
+        <p id="device-setup-purpose">Keep your passwords here, even offline. Your own cloud can bring the vault to another device.</p>
+        <Button class="action" id="set-up-device" aria-describedby="device-setup-purpose" onclick={onSetup}>Set up this device</Button>
       </div>
-    </section>
+    </div>
   {:else}
-    <ol aria-label="Keyring setup">
-      <li class:complete={!!vault} aria-current={!vault ? "step" : undefined}>
-        <span class="marker" aria-hidden="true">{#if vault}<Check size={16}/>{:else}1{/if}</span>
-        {#if vault}
-          <h2>Available offline on this device</h2>
-        {:else}
-          <h2>Keep passwords on this device</h2>
-          <div class="step-body">
-            <p id="device-setup-purpose">Create your keyring and encrypted vault together. Open your passwords here, even offline.</p>
-            <Button id="set-up-device" class="action" aria-describedby="device-setup-purpose" onclick={onSetup}>Set up this device</Button>
-          </div>
-        {/if}
+    <ul aria-label="Devices with offline copies">
+      <li>
+        <span class="device-symbol"><Laptop size={23} aria-hidden="true"/></span>
+        <strong>This device</strong><span class="offline"><Check size={14} aria-hidden="true"/>Offline copy</span>
       </li>
-      <li class:pending={!vault} aria-current={vault ? "step" : undefined}>
-        <span class="marker" aria-hidden="true">2</span>
-        <h2>{account ? "Continue on your other device" : "Sync through your own cloud"}</h2>
-        {#if !vault}
-          <p class="upcoming">Give another device its own offline copy.</p>
-        {:else}
-          <div class="step-body" id="location-cloud" tabindex="-1">
-            {#if picking}
-              <form onsubmit={connect}>
-                <label for="account">Demo storage account</label>
-                <select id="account" class="setup-input" bind:this={selectField} bind:value={selection}>
-                  {#each storageAccounts(account) as choice}<option>{choice}</option>{/each}
-                </select>
-                <div class="commands">
-                  <Button type="submit" class="action">Use this account</Button>
-                  <button class="demo-link" type="button" onclick={cancel}>Cancel</button>
-                </div>
-              </form>
-            {:else if !account}
-              <p id="sync-purpose">Connect your storage so another device can find this vault and save a copy offline.</p>
-              <Button bind:ref={trigger} id="connect-storage" class="action" aria-describedby="sync-purpose" onclick={editStorage}>Connect my cloud storage</Button>
-            {:else}
-              <div class="account"><Cloud size={16} aria-hidden="true"/><strong>{account}</strong>
-                <button bind:this={trigger} class="demo-link" aria-label="Change cloud account" onclick={editStorage}>Change</button>
-              </div>
-              <p id="handoff" tabindex="-1">Open Nook there and connect <strong>{account}</strong> to join this keyring.</p>
-              <a class="demo-link" href="#second-device">Try the join flow</a>
-            {/if}
-          </div>
+      {#if device}
+        <li>
+          <span class="device-symbol"><Phone size={21} aria-hidden="true"/></span>
+          <strong>{device}</strong><span class="offline"><Check size={14} aria-hidden="true"/>Offline copy</span>
+        </li>
+      {/if}
+    </ul>
+    {#if account}
+      <footer id="location-cloud" tabindex="-1">
+        <div class="cloud"><Cloud size={18} aria-hidden="true"/><span>Encrypted sync · <strong>{account}</strong></span>
+          {#if !device}<button class="demo-link" aria-label="Change cloud account" onclick={addDevice}>Change</button>{/if}
+        </div>
+        {#if !device}
+          <p id="handoff" tabindex="-1">On your other device, open Nook and connect <strong>{account}</strong> to get its offline copy.</p>
+          <a class="demo-link" href="#second-device">Try the join flow</a>
         {/if}
-      </li>
-    </ol>
+      </footer>
+    {/if}
   {/if}
 </article>
 
+<Dialog.Root bind:open>
+  <Dialog.Content class="setup-dialog" showCloseButton={false} onCloseAutoFocus={returnFocus}>
+    <Dialog.Header class="dialog-heading">
+      <Dialog.Title class="dialog-title">{account ? "Change cloud account" : "Add a device"}</Dialog.Title>
+      <Dialog.Description class="dialog-description">Connect the cloud account your other device will use to find <strong>{vault}</strong>.</Dialog.Description>
+    </Dialog.Header>
+    <form class="dialog-form" onsubmit={connect}>
+      <div class="field">
+        <label for="account">Demo storage account</label>
+        <select class="setup-input" id="account" bind:value={selection}>
+          {#each storageAccounts(account) as choice}<option>{choice}</option>{/each}
+        </select>
+      </div>
+      <div class="dialog-actions">
+        <Button class="cancel-action" type="button" onclick={() => open = false}>Cancel</Button>
+        <Button class="action" type="submit">Connect my cloud storage</Button>
+      </div>
+    </form>
+  </Dialog.Content>
+</Dialog.Root>
+
 <style>
-  .vault-card { max-width: 740px; margin-inline: auto; overflow: hidden; background: var(--surface); border: 1px solid #b2c0bc; border-radius: 14px; box-shadow: 0 10px 30px #1e302f0c; }
-  header { padding: 20px clamp(18px, 4vw, 34px) 24px; background: #153c46; color: white; }
-  .context, .identity, .commands, .account, .finished { display: flex; align-items: center; gap: 9px; }
-  .context { color: #c6dedc; font: .78rem var(--mono); }
-  .identity { justify-content: space-between; flex-wrap: wrap; margin-top: 10px; }
-  h1 { font: 580 clamp(1.8rem, 4vw, 2.6rem)/1.12 var(--sans); letter-spacing: -.055em; overflow-wrap: anywhere; }
-  .count { color: #e0eeeb; font-size: .85rem; }
-  ol { --marker: 30px; margin: 0; list-style: none; padding: clamp(20px, 4vw, 32px); }
-  li { position: relative; padding-left: calc(var(--marker) + 17px); min-height: var(--marker); }
-  li + li { margin-top: 23px; }
-  li:first-child::before { content: ""; position: absolute; left: 14px; top: var(--marker); bottom: -23px; width: 2px; background: #cad3ce; }
-  li.complete::before { background: #42716f; }
-  .marker { position: absolute; inset: 0 auto auto 0; width: var(--marker); height: var(--marker); display: grid; place-items: center; border-radius: 50%; background: var(--signal); color: white; font: .9rem var(--mono); }
-  .complete .marker { color: #275e51; background: #d9ebe2; }
-  .pending .marker { background: transparent; border: 1px solid #a5b2aa; color: var(--quiet); }
-  h2 { font-size: clamp(1.15rem, 2.7vw, 1.5rem); line-height: 1.3; letter-spacing: -.035em; font-weight: 610; padding-block: 2px; }
-  .complete h2, .pending h2 { font-size: 1rem; line-height: 26px; }
-  .complete h2 { color: #275e51; }
-  .pending h2, p { color: var(--quiet); }
-  p { line-height: 1.45; overflow-wrap: anywhere; }
-  .upcoming { font-size: .88rem; }
-  .step-body { margin-top: 10px; padding: clamp(13px, 2.5vw, 21px); background: #eff3ef; border-left: 3px solid var(--signal); border-radius: 0 6px 6px 0; }
-  .step-body p { max-width: 45ch; margin-bottom: 14px; }
-  form { display: grid; gap: 7px; max-width: 370px; }
-  label { font-size: .85rem; font-weight: 560; }
-  .commands { margin-top: 5px; flex-wrap: wrap; gap: 14px; }
-  .account { flex-wrap: wrap; margin-bottom: 10px; overflow-wrap: anywhere; }
-  .account button { margin-left: auto; }
-  .finished { align-items: flex-start; padding: clamp(20px, 4vw, 32px); }
-  .finished :global(svg) { color: var(--signal); flex: none; margin-top: 5px; }
-  .finished p { margin-top: 6px; }
-  @media(max-width: 450px) {
-    li { padding-left: calc(var(--marker) + 10px); }
-    .step-body :global(.action) { max-width: 100%; white-space: normal; }
+  .access { max-width: 790px; margin-inline: auto; }
+  .path, header, .list-title, .setup, .device-symbol, li, .offline, .cloud { display: flex; align-items: center; }
+  .path { gap: 8px; font-size: .84rem; color: var(--quiet); }
+  .path :global(svg) { color: var(--signal); }
+  header { justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 13px 0 clamp(26px,5vw,45px); }
+  h1 { font-size: clamp(2rem,4vw,3rem); font-weight: 610; letter-spacing: -.055em; line-height: 1.14; overflow-wrap:anywhere; min-width:0; }
+  .list-title { gap: 8px; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
+  h2 { font-size: 1rem; font-weight: 600; }
+  .list-title span { font: .73rem var(--mono); color: var(--quiet); }
+  .setup { align-items: flex-start; gap: clamp(14px,3vw,23px); padding: 28px 0; }
+  .device-symbol { flex:none; justify-content:center; width: 42px; height: 42px; border-radius: 9px; background: var(--muted); color: var(--signal); }
+  .device-symbol.empty { width: 54px; height: 54px; border: 1px dashed var(--input); background: transparent; color: var(--quiet); }
+  h3 { font-size: 1.28rem; font-weight: 570; letter-spacing: -.03em; }
+  p { line-height: 1.5; color: var(--quiet); overflow-wrap:anywhere; }
+  .setup p { max-width: 42ch; margin: 5px 0 18px; }
+  li { gap: 13px; padding: 15px 0; border-bottom:1px solid var(--rule); }
+  li strong { min-width:0; overflow-wrap:anywhere; }
+  .offline { margin-left:auto; gap:5px; font-size:.82rem; color:#a0dabb; flex:none; }
+  footer { padding: 17px 0; }
+  .cloud { gap:8px; flex-wrap:wrap; color: var(--quiet); font-size:.87rem; overflow-wrap:anywhere; }
+  .cloud strong { color: var(--ink); }
+  .cloud button { margin-left:auto; }
+  footer p { max-width:53ch; margin:12px 0 7px; }
+  @media(max-width:480px) {
+    .device-symbol.empty { width:40px; height:40px; }
+    .setup { gap:12px; }
+    header :global(.action) { font-size:.84rem; }
   }
-  @media(prefers-reduced-motion: no-preference) {
-    .step-body { animation: reveal .2s ease-out; }
-    @keyframes reveal { from { opacity: .4; transform: translateY(-4px); } }
+  @media(prefers-reduced-motion:no-preference) {
+    li { animation: join .22s ease-out; }
+    @keyframes join { from { opacity:.4; transform:translateY(4px); } }
   }
 </style>

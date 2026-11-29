@@ -8,7 +8,7 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
    - On first open · **0 devices** — show the local vault and one action, **Set up this device**. It creates the keyring and names the first vault **Personal vault** automatically.
    - After creating the keyring · **1 device** — show this device as the first keyring member with its named offline copy.
 2. **Link another device through the user’s cloud.**
-   - Offer **Connect my cloud storage** on the first device. Choose a demo account within the vault document, with the local copy still visible.
+   - Offer **Add a device** on the local vault. Its dialog explains how the other device finds the vault and offers **Connect my cloud storage**.
    - After connecting storage · **1 device** — stay in the local keyring. Name the connected account and explain how to join from another device. A separate demo link opens the join flow.
    - On the second device, offer **Connect my cloud storage**. Show the discovered vault and **Join this keyring** only after the owner chooses the same account. A different account can be changed before joining.
    - After linking the second device · **2 devices** — confirm membership and offline access alongside the connected account.
@@ -17,7 +17,7 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 
 - **Group by keyring.** Keep one vault record visible throughout setup. Keep the main screen focused on this device’s vault and personal cloud storage. Put account discovery and joining on a separate screen.
 - **Show the gain before the click.** Pair each action with its outcome. The first makes passwords available offline here. The second gives another device an independent copy. [GOV.UK — Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/)
-- **Show progress in place.** Show both milestones inside the same vault card. Expand the current action and keep the upcoming outcome visible. After local setup, collapse the first milestone into an offline confirmation and open cloud setup. After joining, replace the steps with offline availability on both devices. [NN/g — Visibility of System Status](https://www.nngroup.com/articles/visibility-system-status/)
+- **Show progress in place.** List the devices that can open the vault offline. Setting up this device adds the first entry. Connecting storage reveals the handoff. The next entry appears when that device joins. [NN/g — Visibility of System Status](https://www.nngroup.com/articles/visibility-system-status/)
 - **Use familiar labels.** Say “This device” and “Your cloud account.” Keep provider names out of the UI. [NN/g — Match Between the System and the Real World](https://www.nngroup.com/articles/match-system-real-world/)
 - **Keep the app compact.** Show a brief handoff after connecting storage. Keep phone mockups and side-by-side previews out of the workspace. Omit hero images, slogans, scenario pickers, topology diagrams and separate settings lists.
 
