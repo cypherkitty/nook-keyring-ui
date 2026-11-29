@@ -1,4 +1,7 @@
 <script>
+  import Cloud from "@lucide/svelte/icons/cloud";
+  import KeyRound from "@lucide/svelte/icons/key-round";
+  import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import VaultPictogram from "./VaultPictogram.svelte";
 </script>
 
@@ -7,7 +10,14 @@
     <h2>Keys, not accounts.</h2>
     <details>
       <summary>How Nook works</summary>
-      <p>Nook is a passwordless, local first, decentralized secrets manager. Your vault is encrypted before it leaves the browser, replicated only through storage you choose, and opened only by identities you authorize.</p>
+      <div class="explanation">
+        <p class="intro">Nook is a passwordless, local first, decentralized secrets manager.</p>
+        <p class="principles">
+          <span><LockKeyhole size={17} aria-hidden="true" /><span>Your vault is <strong>encrypted</strong> before it leaves the browser,</span></span>
+          <span><Cloud size={17} aria-hidden="true" /><span><strong>replicated</strong> only through storage you choose,</span></span>
+          <span><KeyRound size={17} aria-hidden="true" /><span>and <strong>opened</strong> only by identities you authorize.</span></span>
+        </p>
+      </div>
     </details>
   </figcaption>
 
@@ -41,7 +51,7 @@
     padding:clamp(16px,3vw,24px) 0;
   }
   figcaption h2 { padding-inline:14px; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
-  details { margin-top:4px; color:var(--quiet); }
+  details { margin-top:8px; color:var(--quiet); }
   summary {
     display:flex;
     align-items:center;
@@ -51,7 +61,8 @@
     margin-inline:auto;
     padding-inline:6px;
     cursor:pointer;
-    font-size:.875rem;
+    font-size:.84rem;
+    font-weight:500;
   }
   summary::-webkit-details-marker { display:none; }
   summary::after {
@@ -64,7 +75,29 @@
   }
   details[open] summary::after { transform:translateY(2px) rotate(225deg); }
   summary:hover, summary:focus-visible { color:var(--ink); }
-  details p { max-width:54ch; margin:0 auto 16px; padding-inline:12px; font-size:.94rem; line-height:1.55; }
+  .explanation {
+    max-width:46ch;
+    margin:0 auto 24px;
+    padding:12px 12px 4px;
+  }
+  .intro {
+    color:var(--ink);
+    font-size:1.06rem;
+    line-height:1.45;
+    text-wrap:pretty;
+  }
+  .principles {
+    display:grid;
+    gap:9px;
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--rule);
+    font-size:.875rem;
+    line-height:1.5;
+  }
+  .principles > span { display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:baseline; }
+  .principles :global(svg) { align-self:start; margin-top:2px; color:var(--dim); }
+  .principles strong { color:var(--ink); font-weight:560; }
 
   .locations {
     --cloud-size:calc(17 * var(--dot-pitch));
