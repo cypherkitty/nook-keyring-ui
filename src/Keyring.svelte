@@ -96,7 +96,7 @@
 </article>
 
 <style>
-  .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .workpiece { container-type:inline-size; width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .workpiece > :global(*) { grid-column:1 / -1; }
   .setup-panel {
     --marker:44px;
@@ -108,7 +108,7 @@
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
     background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--dim) 55%,transparent) 0 1px,transparent 1px 7px)
-      left calc(var(--marker)/2 - 3px) / 100% 6px no-repeat;
+      center calc(var(--marker)/2 - 3px) / calc(200% / 3) 6px no-repeat;
   }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
   .step-pointer {
