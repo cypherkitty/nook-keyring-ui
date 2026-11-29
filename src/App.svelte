@@ -20,7 +20,7 @@
   let optionsButton = $state(null);
   const { vault, account, device, invite } = $derived(workspace);
   const demoProvider = $derived(inviteProvider(token));
-  const canReceive = $derived(!inviteRoute || (demoProvider && (!vault || invite === token)));
+  const canReceive = $derived(inviteRoute ? !!demoProvider && (!vault || invite === token) : !!(invite || device));
   const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
   async function focusSection(id) {
     await tick();
@@ -33,7 +33,7 @@
 
   function followLink() {
     route = location.hash;
-    if (phoneView) return focusSection("second-device-title");
+    if (phoneView) return focusSection(canReceive ? "vault-identity" : "second-device-title");
     switch (location.hash) {
       case "#keyring/cloud":
       case "#keyring/device":
@@ -76,7 +76,7 @@
     const current = sessionOnly ? workspace : readWorkspace();
     if (inviteRoute && demoProvider && !current.vault && connectedAccount === demoProvider) {
       save({ vault: "Personal vault", account: demoProvider, device: name, invite: token });
-      focusSection("second-device-title");
+      focusSection("join-result");
       return;
     }
     if ((inviteRoute && current.invite !== token) || !phoneView || !current.vault || current.account !== connectedAccount || current.device) {
@@ -84,7 +84,7 @@
       return;
     }
     save({ ...current, device: name });
-    focusSection("second-device-title");
+    focusSection("join-result");
   }
 
   function connectStorage(value) {
@@ -125,9 +125,7 @@
   <div class="header-inner">
     <div class="brand">
       <span class="wordmark"><img src={import.meta.env.BASE_URL + "nook.svg"} alt="" width="23" height="23" />nook</span>
-      {#if !phoneView}
-        <h1 class="vault-name" id="vault-identity" tabindex="-1">{vault || "Personal vault"}</h1>
-      {/if}
+      <h1 class="vault-name" id="vault-identity" tabindex="-1">{vault || (phoneView && !canReceive ? "Device setup" : "Personal vault")}</h1>
     </div>
     <div class="header-actions">
       {#if sessionOnly}<span class="session-status" role="status">This session only</span>{/if}
@@ -142,13 +140,12 @@
   </div>
 </header>
 
-<main class="workbench" data-stage={stage} aria-labelledby={phoneView ? "second-device-title" : "vault-identity"}>
+<main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
   {#if phoneView}
-    {#if canReceive}
-      {#key [route, account].join(":")}<SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} {device} onJoin={linkDevice} />{/key}
-    {:else}
-      <section class="workbench"><h1 id="second-device-title" tabindex="-1">Join link unavailable</h1><a class="demo-link" href="#vault">Back to vault</a></section>
-    {/if}
+    {#key [route, account].join(":")}
+      <SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} {device}
+        available={canReceive} showBack={!!vault} onJoin={linkDevice} />
+    {/key}
   {:else}
     <Keyring {vault} {account} {device} {invite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
   {/if}

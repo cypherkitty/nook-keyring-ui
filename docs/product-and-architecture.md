@@ -26,9 +26,17 @@ To open its local vault, a device uses its private key to decrypt its copy of th
 - **Changes flow both ways.** Either device encrypts a change locally and uploads it when online. The other device retrieves it through the same cloud account and updates its own copy.
 - **Open production decisions** include how to authorize a new device, revoke a device and resolve conflicting vault edits.
 
-## Device membership
+## Building a personal cluster
 
-- **Generate the first device’s key pair.** The private key stays on the device. Nook creates a local keyring with the public key as its first entry and initializes the first encrypted vault with a copy of the DEK encrypted for that public key.
-- **Connect personal cloud storage.** The account holds the keyring and encrypted vault. The member count stays at one.
-- **Invite another device.** After connecting personal cloud storage, the owner generates a join link and opens it on the other device. Membership changes when the device joins.
-- **Link another device.** The joining device uses the same personal cloud account. Its public key joins the keyring. The device gets its own offline copy of the same vault through the owner’s cloud account.
+Nook’s setup teaches how to build a personal cluster, from the first device’s vault to a second device with its own encrypted copy. One invitation links the two parts of setup.
+
+**On the first device**
+
+1. **Set up the device.** It generates its key pair. Nook creates the keyring, adds the device’s public key and creates the first encrypted vault.
+2. **Connect personal cloud storage.** Choose a provider and sign in. This account holds the keyring and encrypted vault for the devices to sync.
+3. **Generate the join link.** Take the link to the second device by scanning its QR code there or sending the link. The cluster still has one member.
+
+**On the second device**
+
+4. **Open the join link.** Opening it continues setup for the existing vault. The invitation identifies the cloud provider used in step 2.
+5. **Sign in to the same cloud account.** The second device generates its own key pair. Once authorized, it joins the keyring and saves an encrypted vault copy from that account. Both devices can now open their local copies.

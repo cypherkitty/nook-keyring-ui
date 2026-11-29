@@ -17,9 +17,9 @@ Use **My device** for the device in hand and **My other device** for the one rec
 
 1. **Set up my device.** Setting up the device creates the default vault and its first offline copy. Once setup succeeds, the step reads “My device is ready.”
 2. **Cloud sync.** Offer Google Drive and Dropbox. Show the selected provider in setup.
-3. **Generate join link.** Once the link is ready, group back navigation and vault identity in an invitation header. Pair the QR code with the scan instruction, the selected provider and the secondary copy and preview actions. Show the URL for manual copying if clipboard access fails. Generating the link leaves the device count at one.
-
-On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Show the joined device’s name in the setup result.
+3. **Generate join link.** Once the link is ready, group back navigation and vault identity in an invitation header. Pair the QR code with the scan instruction, the selected provider and the secondary copy and preview actions. Show the URL for manual copying if clipboard access fails. Mark step 03 complete and show steps 04 and 05 beside the QR code. The device count stays at one.
+4. **Open the link on the other device.** A valid invitation completes step 04 on arrival. Use the same vault header, progress markers and action area. Show the receiving device and its cloud in the diagram.
+5. **Sign in to my cloud.** Use the step 02 provider picker and name the account to reuse. When the vault is found, offer **Save offline copy**. Show the device name and the completed step once its copy is saved.
 
 ## Main-screen design
 
@@ -40,4 +40,4 @@ On the receiving device, prompt for the same cloud account. Offer **Save offline
 
 - Exercise setup, cloud selection, link generation and joining on mobile and desktop.
 - Reload after vault creation and after connecting storage. Each reload should restore the current action.
-- Verify the member count advances **0 → 1 → 1 → 2** and both linked devices show the same vault name.
+- Verify the member count advances **0 → 1 → 1 → 2** and both linked devices show the same vault name. Verify step 04 opens from both the QR destination and the preview. Exercise step 05 with the matching provider and a mismatched one.

@@ -38,8 +38,11 @@
   <div class="scan">
     <img id="join-qr" tabindex="-1" src={qrImage} alt="Join link for my other device" width="168" height="168" />
     <div class="instructions">
-      <h3 id="scan-title">Scan with my other device</h3>
-      <p>Connect the same {account} account.</p>
+      <h3 id="scan-title">Continue on my other device</h3>
+      <ol class="next-steps" start="4" aria-label="Next steps on my other device">
+        <li><span aria-hidden="true">04</span> Scan the code or open the join link.</li>
+        <li><span aria-hidden="true">05</span> Sign in to the same {account} account.</li>
+      </ol>
       <div class="alternatives">
         <button onclick={copyLink}>
           {#if copied}<Check size={16} aria-hidden="true" />{:else}<Copy size={16} aria-hidden="true" />{/if}
@@ -64,7 +67,9 @@
   img { display:block; flex:none; }
   .instructions { min-width:0; }
   h3 { font-size:clamp(1.15rem,2.6vw,1.5rem); font-weight:550; letter-spacing:-.025em; }
-  p { margin-top:4px; font-size:.9rem; color:var(--quiet); }
+  .next-steps { display:grid; gap:6px; margin-top:10px; text-align:left; color:var(--quiet); font-size:.9rem; }
+  .next-steps li { display:grid; grid-template-columns:2ch 1fr; align-items:baseline; gap:10px; }
+  .next-steps span { color:var(--dim); font:.76rem var(--mono); }
   .alternatives { display:flex; flex-wrap:wrap; align-items:center; gap:0 16px; margin-top:16px; }
   .alternatives button, a { display:inline-flex; align-items:center; min-height:44px; font-size:.83rem; }
   .alternatives button { gap:7px; padding-inline:10px; border:1px solid var(--rule); }

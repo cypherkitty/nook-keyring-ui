@@ -6,6 +6,7 @@
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import VaultPictogram from "./VaultPictogram.svelte";
 
+  let { receiving = false } = $props();
   let expanded = $state(false);
 </script>
 
@@ -46,16 +47,19 @@
       </div>
     {/snippet}
 
-    {@render device("My device", "laptop")}
-    <div class="location">
+    {@render device("My device", receiving ? "phone" : "laptop")}
+    {#if receiving}
+      <div class="receiver-sync" aria-hidden="true"><ArrowRightLeft size={24} /></div>
+    {/if}
+    <div class="location" class:receiver-cloud={receiving}>
       <div class="location-label">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
       <div class="symbol">
-        {@render connector()}
+        {#if !receiving}{@render connector()}{/if}
         <VaultPictogram kind="cloud" />
-        {@render connector()}
+        {#if !receiving}{@render connector()}{/if}
       </div>
     </div>
-    {@render device("My other device", "phone")}
+    {#if !receiving}{@render device("My other device", "phone")}{/if}
   </div>
 </figure>
 
@@ -133,7 +137,7 @@
   }
   .connector {
     position:absolute;
-    left:calc(3px - var(--laptop-inset));
+    left:calc(3px - var(--first-inset));
     right:calc(50% + var(--cloud-size) / 2 + 4px);
     display:flex;
     align-items:center;
@@ -142,7 +146,17 @@
   }
   .connector:last-child {
     left:calc(50% + var(--cloud-size) / 2 + 4px);
-    right:calc(3px - var(--phone-inset));
+    right:calc(3px - var(--last-inset));
   }
+  .receiver-cloud { grid-area:1 / 3 / span 2; }
+  .receiver-sync {
+    grid-area:2 / 2;
+    display:flex;
+    align-items:center;
+    gap:2px;
+    color:var(--quiet);
+    margin-inline:calc(4px - var(--first-inset)) calc(4px - var(--last-inset));
+  }
+  .receiver-sync::before, .receiver-sync::after,
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
 </style>
