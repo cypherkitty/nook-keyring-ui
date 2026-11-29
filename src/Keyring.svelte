@@ -102,21 +102,13 @@
 </article>
 
 <style>
-  .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; }
+  .workpiece { --setup-highlight:color-mix(in srgb,var(--ink) 5%,var(--canvas)); width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; }
   .setup-panel { --marker:44px; }
-  .steps { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .steps::before {
-    content:""; position:absolute; top:calc(20px + var(--marker)/2 - 6px); left:16.667%; right:16.667%; height:12px;
-    background:
-      repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 35px) center / 100% 12px no-repeat,
-      repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 7px) center / 100% 6px no-repeat;
-  }
-  .steps li { position:relative; min-width:0; text-align:center; color:var(--quiet); }
-  .steps li::before { content:""; display:block; width:1px; height:20px; margin:auto; background:var(--rule); }
-  .steps li[aria-current]::before { background:var(--ink); }
+  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .steps li { min-width:0; text-align:center; color:var(--quiet); padding-top:14px; }
   .step-action,.step-state { display:flex; flex-direction:column; align-items:center; gap:9px; width:100%; padding:0 4px 10px; font-size:.86rem; line-height:1.35; }
-  .marker { position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); box-shadow:0 0 0 4px var(--canvas); font:400 .82rem var(--mono); }
-  .steps [aria-current] { color:var(--ink); }
+  .marker { position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
+  .steps [aria-current] { color:var(--ink); background:var(--setup-highlight); border-radius:0 0 14px 14px; }
   .steps [aria-current] .marker { border:1.5px solid var(--ink); }
   .step-action .marker { color:var(--canvas); background:var(--signal); }
   .step-action:hover .marker { background:white; }
