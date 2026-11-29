@@ -9,8 +9,7 @@
 
   let workspace = $state(readWorkspace());
   let route = $state(location.hash);
-  const phoneView = $derived(route === "#second-device" ||
-    (Boolean(workspace.account) && (route === "#keyring/phone-preview" || (!route && !workspace.device))));
+  const phoneView = $derived(route === "#second-device" || route === "#keyring/phone-preview");
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
   let dialogKind = $state("cloud");
@@ -57,7 +56,7 @@
     if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device) return;
     dialogOpen = false;
     opener = null;
-    if (!workspace.vault && route !== "#second-device") {
+    if (!workspace.vault && !phoneView) {
       route = "";
       history.replaceState(null, "", location.pathname + location.search);
     }
@@ -74,10 +73,6 @@
     if (!phoneView || !current.vault || current.account !== connectedAccount || current.device) {
       workspace = current;
       return;
-    }
-    if (!route) {
-      route = "#keyring/phone-preview";
-      history.replaceState(null, "", route);
     }
     save({ ...current, device: name });
     focusSection("second-device-title");
@@ -100,8 +95,7 @@
       focusSection("set-up-device");
     } else if (stage === "local" || stage === "cloud") {
       save({ ...workspace, account: value });
-      location.hash = "#keyring/phone-preview";
-      followLink();
+      focusSection("handoff");
     }
   }
 </script>
@@ -117,7 +111,7 @@
     </div>
     <div class="header-actions">
       {#if sessionOnly}<span class="session-status" role="status">This session only</span>{/if}
-      {#if vault && route !== "#second-device"}
+      {#if vault && !phoneView}
         <Button variant="ghost" size="icon" class="utility-button" aria-label="Workspace actions"
           popovertarget="workspace-options" bind:ref={optionsButton}><More aria-hidden="true" /></Button>
         <div id="workspace-options" class="workspace-options" popover="auto" bind:this={options}>
@@ -128,13 +122,11 @@
   </div>
 </header>
 
-<main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
-  <Keyring {stage} {vault} {account} {device} showPhone={phoneView} onEdit={(trigger) => openDialog("cloud", trigger)}>
-    {#snippet receiver()}
-      {#key account}
-        <SecondDevice {vault} {account} {device} onJoin={linkDevice} />
-      {/key}
-    {/snippet}
+<main class="workbench" data-stage={stage} aria-labelledby={phoneView ? "second-device-title" : "vault-identity"}>
+  {#if phoneView}
+    {#key account}<SecondDevice {vault} {account} {device} onJoin={linkDevice} />{/key}
+  {:else}
+  <Keyring {stage} {vault} {account} {device} onEdit={(trigger) => openDialog("cloud", trigger)}>
     {#snippet children()}
       {#if stage === "ready"}
         <Button id="set-up-device" type="button" class="action"
@@ -145,6 +137,7 @@
       {/if}
     {/snippet}
   </Keyring>
+  {/if}
 </main>
 
 <SetupDialog bind:open={dialogOpen} kind={dialogKind} {account} {vault} onReturn={closeDialog} />
