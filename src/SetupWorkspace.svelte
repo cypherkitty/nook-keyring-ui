@@ -53,7 +53,7 @@
   .workpiece {
     --dot-pitch:clamp(3px,.55vw,3.5px);
     --first-width:calc(21 * var(--dot-pitch));
-    --last-width:calc(13 * var(--dot-pitch));
+    --last-width:calc(11 * var(--dot-pitch));
     --end-track:clamp(92px,20vw,132px);
     --first-inset:calc((var(--end-track) - var(--first-width)) / 2);
     --last-inset:calc((var(--end-track) - var(--last-width)) / 2);

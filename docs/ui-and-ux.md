@@ -13,7 +13,7 @@ Lead with **Keys, not accounts** and the device–cloud illustration. Place a sm
 
 ## Device setup
 
-Use **My device** for the device in hand. In the architecture illustration, label the stacked screens **My other devices** to show that more devices can join. On the receiving screen, **My device** refers to the device opening the link. Pair device labels with familiar icons. Reserve the keyring metaphor for technical documentation.
+Use **My device** for the device in hand. In the architecture illustration, a single locked phone represents **My other devices**. The plural label shows that more devices can join. On the receiving screen, **My device** refers to the device opening the link. Pair device labels with familiar icons. Reserve the keyring metaphor for technical documentation.
 
 1. **Set up my device.** Setting up the device creates the default vault and its first offline copy. Once setup succeeds, check step 01.
 2. **Cloud sync.** Offer Google Drive and Dropbox. Show the selected provider in setup.

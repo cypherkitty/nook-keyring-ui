@@ -59,7 +59,7 @@
         {#if !receiving}{@render connector()}{/if}
       </div>
     </div>
-    {#if !receiving}{@render device("My other devices", "devices")}{/if}
+    {#if !receiving}{@render device("My other devices", "phone")}{/if}
   </div>
 </figure>
 
