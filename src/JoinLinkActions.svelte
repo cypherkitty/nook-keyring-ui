@@ -2,10 +2,11 @@
   import { tick } from "svelte";
   import { renderSVG } from "uqr";
   import { shareableJoinUrl } from "./join-link.js";
+  import FileLock from "@lucide/svelte/icons/file-lock";
   import Copy from "@lucide/svelte/icons/copy";
   import Check from "@lucide/svelte/icons/check";
 
-  let { url } = $props();
+  let { url, vault, account, backToCloud } = $props();
   const shareUrl = $derived(shareableJoinUrl(url));
   const qrImage = $derived("data:image/svg+xml;charset=utf-8," + encodeURIComponent(
     renderSVG(shareUrl, { border: 4, ecc: "M", pixelSize: 1 })
@@ -29,25 +30,53 @@
   }
 </script>
 
-<div class="handoff">
-  <img id="join-qr" tabindex="-1" class="qr" src={qrImage} alt="Scan with your phone camera to open the join link" width="196" height="196" />
-  <button class="copy-link" onclick={copyLink}>
-    {#if copied}<Check size={16} aria-hidden="true" />{:else}<Copy size={16} aria-hidden="true" />{/if}
-    <span aria-live="polite">{copied ? "Link copied" : "Copy join link"}</span>
-  </button>
-  {#if manualCopy}
-    <label for="join-url">Copy this link manually</label>
-    <input id="join-url" bind:this={field} value={shareUrl} readonly onclick={(event) => event.currentTarget.select()} />
-  {/if}
-  <a class="demo-link" href={url}>Preview on this device</a>
-</div>
+<section class="invitation" aria-labelledby="scan-title">
+  <header>
+    {@render backToCloud()}
+    <span class="identity"><FileLock size={15} aria-hidden="true" />{vault}</span>
+  </header>
+  <div class="scan">
+    <img id="join-qr" tabindex="-1" src={qrImage} alt="Join link for the other device" width="168" height="168" />
+    <div class="instructions">
+      <h3 id="scan-title">Scan with your phone</h3>
+      <p>Connect the same {account} account.</p>
+      <div class="alternatives">
+        <button onclick={copyLink}>
+          {#if copied}<Check size={16} aria-hidden="true" />{:else}<Copy size={16} aria-hidden="true" />{/if}
+          <span aria-live="polite">{copied ? "Link copied" : "Copy join link"}</span>
+        </button>
+        <a href={url}>Preview on this device</a>
+      </div>
+      {#if manualCopy}
+        <label for="join-url">Copy this link manually</label>
+        <input id="join-url" bind:this={field} value={shareUrl} readonly onclick={(event) => event.currentTarget.select()} />
+      {/if}
+    </div>
+  </div>
+</section>
 
 <style>
-  .handoff { display:grid; justify-items:center; gap:10px; }
-  .qr { display:block; max-width:100%; height:auto; }
-  .copy-link { min-height:44px; padding:8px 14px; border:1px solid var(--rule); }
-  button { display:flex; align-items:center; justify-content:center; gap:8px; }
-  a { color:var(--quiet); font-size:.82rem; }
-  label { font-size:.85rem; }
+  .invitation { grid-column:1 / -1; min-width:0; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--rule); padding-bottom:8px; }
+  header :global(.back-step) { border-color:transparent; padding-inline:0 6px; }
+  .identity { display:flex; align-items:center; gap:6px; color:var(--quiet); font-size:.82rem; overflow-wrap:anywhere; }
+  .identity :global(svg) { flex:none; }
+  .scan { display:flex; gap:clamp(16px,3vw,30px); align-items:center; padding-top:20px; }
+  img { display:block; flex:none; }
+  .instructions { min-width:0; }
+  h3 { font-size:clamp(1.15rem,2.6vw,1.5rem); font-weight:550; letter-spacing:-.025em; }
+  p { margin-top:4px; font-size:.9rem; color:var(--quiet); }
+  .alternatives { display:flex; flex-wrap:wrap; align-items:center; gap:0 16px; margin-top:16px; }
+  .alternatives button, a { display:inline-flex; align-items:center; min-height:44px; font-size:.83rem; }
+  .alternatives button { gap:7px; padding-inline:10px; border:1px solid var(--rule); }
+  a { color:var(--quiet); text-decoration:underline; text-underline-offset:3px; }
+  label { display:block; margin:8px 0 4px; font-size:.85rem; }
   input { width:100%; min-width:0; padding:9px; border:1px solid var(--rule); font:.8rem var(--mono); }
+  @media (max-width:480px) {
+    .scan { flex-direction:column; text-align:center; }
+    .alternatives { justify-content:center; margin-top:8px; }
+    header :global(.step-number) { display:none; }
+    header :global(.back-step) { flex:none; }
+    .identity { text-align:right; }
+  }
 </style>

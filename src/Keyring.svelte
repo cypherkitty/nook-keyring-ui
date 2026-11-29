@@ -55,29 +55,30 @@
 
   {#if !device}
     <section class="dock" style:--column={activeStep + 1} aria-label="Current setup action">
-      {#if activeStep === 2}
+      {#snippet backToCloud()}
         <button class="back-step" id="change-account" onclick={edit} aria-label="Back to cloud sync, step 2, to change cloud storage">
           <ArrowLeft size={16} aria-hidden="true" />
           <span class="step-number" aria-hidden="true">02</span>
           Back to cloud sync
         </button>
-      {/if}
-      <VaultCopy {vault} caption={activeStep === 2 && invite ? "Scan with your phone camera" : ["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
-      <div class="controls">
-        {#if !vault}
-          <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>
-        {:else if !account || editing}
-          <div id="connect-storage" tabindex="-1" bind:this={field}>
-            <StoragePicker compact currentProvider={account} onChoose={connect} />
-          </div>
-        {:else}
-          {#if invite}
-            {#key url}<JoinLinkActions {url} />{/key}
+      {/snippet}
+      {#if activeStep === 2 && invite}
+        {#key url}<JoinLinkActions {url} {vault} {account} {backToCloud} />{/key}
+      {:else}
+        {#if activeStep === 2}{@render backToCloud()}{/if}
+        <VaultCopy {vault} caption={["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
+        <div class="controls">
+          {#if !vault}
+            <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>
+          {:else if !account || editing}
+            <div id="connect-storage" tabindex="-1" bind:this={field}>
+              <StoragePicker compact currentProvider={account} onChoose={connect} />
+            </div>
           {:else}
             <button class="primary" id="generate-link" onclick={onGenerate}>Generate join link</button>
           {/if}
-        {/if}
-      </div>
+        </div>
+      {/if}
     </section>
   {/if}
   {#if vault}<p class="membership" role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/if}
