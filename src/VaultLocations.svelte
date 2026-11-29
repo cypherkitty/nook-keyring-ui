@@ -8,7 +8,7 @@
 
 <figure>
   <figcaption>
-    <h2>One vault across your devices</h2>
+    <h2>One vault, offline on each device</h2>
   </figcaption>
 
   <div class="locations">
@@ -24,7 +24,6 @@
           </span>
           {#if connectsToCloud}{@render connector()}{/if}
         </div>
-        <div class="caption">Offline copy</div>
       </div>
     {/snippet}
 
@@ -34,7 +33,7 @@
         <Cloud size={30} strokeWidth={1.6} aria-hidden="true" />
         {@render connector()}
       </div>
-      <div class="caption">Your cloud<span class="sr-only"> keeps both offline copies in sync.</span></div>
+      <div class="caption">Your cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
     </div>
     {@render device("Another device", Smartphone, false)}
   </div>
