@@ -57,10 +57,7 @@
   <VaultLocations />
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-labelledby="setup-title">
-    <header class="panel-heading">
-      <h2 id="setup-title">{device ? "Setup complete" : "Vault setup"}</h2>
-      {#if vault}<span class="membership" role="status">{count} {count === 1 ? "device" : "devices"} linked</span>{/if}
-    </header>
+    <h2 class="sr-only" id="setup-title">{device ? "Setup complete" : "Vault setup"}</h2>
     <ol class="steps" aria-label="Setup progress">
       {#each steps as step, i}
         {@const done = step.complete && i !== activeStep}
@@ -101,25 +98,35 @@
         <button class="demo-link change" id="change-account" onclick={edit}>Change cloud account</button>
       {/if}
     </div>
+    {#if vault}<p class="membership" role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/if}
   </section>
 </article>
 
 <style>
   .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; }
-  .setup-panel { --marker:30px; margin-top:clamp(30px,5vh,50px); padding:16px; border-radius:14px; border:1px solid var(--rule); background:var(--surface); }
-  .panel-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
-  .panel-heading h2 { font-size:.98rem; font-weight:550; }
+  .setup-panel { --marker:44px; margin-top:clamp(30px,5vh,44px); }
   .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .steps li { min-width:0; text-align:center; color:var(--quiet); padding-top:14px; }
+  .steps li { position:relative; min-width:0; text-align:center; color:var(--quiet); }
+  .steps li:not(:last-child)::after {
+    content:"";
+    position:absolute;
+    top:calc(var(--marker)/2 - 3px);
+    left:calc(50% + var(--marker)/2 + 7px);
+    width:calc(100% - var(--marker) - 14px);
+    height:6px;
+    background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 7px);
+    opacity:.55;
+    pointer-events:none;
+  }
   .step-action,.step-state { display:flex; flex-direction:column; align-items:center; gap:9px; width:100%; padding:0 4px 6px; overflow-wrap:anywhere; font-size:.86rem; line-height:1.35; }
   .marker { position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
-  .steps [aria-current] { color:var(--ink);  }
+  .steps [aria-current] { color:var(--ink); font-weight:560; }
   .steps [aria-current] .marker { border:1.5px solid var(--ink); }
   .step-action .marker { color:var(--canvas); background:var(--signal); }
-  .step-action:hover .marker { background:white; }
+  .step-action:hover .marker,.step-action:focus-visible .marker { background:white; box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 12%,transparent); }
   .step-action span :global(.lucide-arrow-right) { display:inline; vertical-align:middle; }
   .done .marker { border-color:var(--quiet); color:var(--ink); }
-  .membership { color:var(--quiet); font:.72rem var(--mono); }
+  .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
   .dock { margin:14px auto 0; max-width:460px; text-align:center; }
   .dock:empty { display:none; }
   .change { margin-top:12px; }
