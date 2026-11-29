@@ -53,8 +53,9 @@
   .workpiece {
     --dot-pitch:clamp(3px,.55vw,3.5px);
     --first-width:calc(21 * var(--dot-pitch));
-    --device-gap:calc(2 * var(--dot-pitch));
-    --last-width:calc(28 * var(--dot-pitch) + var(--device-gap));
+    --member-pitch:clamp(2.5px,.45vw,3px);
+    --last-width:calc(21 * var(--member-pitch));
+    --fork-reach:clamp(10px,2vw,20px);
     --end-track:clamp(92px,20vw,132px);
     --first-inset:calc((var(--end-track) - var(--first-width)) / 2);
     --last-inset:calc((var(--end-track) - var(--last-width)) / 2);

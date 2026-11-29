@@ -40,16 +40,10 @@
     {#snippet connector()}
       <span class="connector" aria-hidden="true"><ArrowRightLeft size={24} strokeWidth={2} aria-hidden="true" /></span>
     {/snippet}
-    {#snippet device(label, kinds)}
-      <div class="location">
-        <div class="location-label">{label}</div>
-        <div class="symbol device-symbols" role="img" aria-label={kinds.length > 1 ? "Other devices, each holding a copy of the encrypted vault" : "Encrypted vault copy"}>
-          {#each kinds as kind}<VaultPictogram {kind} />{/each}
-        </div>
-      </div>
-    {/snippet}
-
-    {@render device("My device", [receiving ? "phone" : "laptop"])}
+    <div class="location">
+      <div class="location-label">My device</div>
+      <div class="symbol"><VaultPictogram kind={receiving ? "phone" : "laptop"} /></div>
+    </div>
     {#if receiving}
       <div class="receiver-sync" aria-hidden="true"><ArrowRightLeft size={24} /></div>
     {/if}
@@ -61,7 +55,17 @@
         {#if !receiving}{@render connector()}{/if}
       </div>
     </div>
-    {#if !receiving}{@render device("My other devices", ["phone", "monitor"])}{/if}
+    {#if !receiving}
+      <div class="location">
+        <div class="location-label">My other devices</div>
+        <div class="symbol">
+          <div class="fork" role="img" aria-label="Multiple devices can sync their own encrypted vault copies through my cloud">
+            <span class="branch"><VaultPictogram kind="laptop" /></span>
+            <span class="branch additional"><VaultPictogram kind="laptop" /></span>
+          </div>
+        </div>
+      </div>
+    {/if}
   </div>
 </figure>
 
@@ -138,12 +142,24 @@
     place-items:center;
     color:var(--signal);
   }
-  .device-symbols {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:var(--device-gap);
+  .fork {
+    --branch-gap:8px;
+    display:grid;
+    gap:var(--branch-gap);
+    width:var(--last-width);
   }
+  .branch { --dot-pitch:var(--member-pitch); position:relative; display:flex; }
+  .branch::before {
+    content:"";
+    position:absolute;
+    right:100%;
+    width:var(--fork-reach);
+    height:calc(50% + var(--branch-gap) / 2);
+    border-left:1px solid var(--rule);
+  }
+  .branch:first-child::before { top:50%; border-top:1px solid var(--rule); }
+  .branch.additional { color:var(--dim); }
+  .branch.additional::before { bottom:50%; border-bottom:1px solid var(--rule); }
   .connector {
     position:absolute;
     left:calc(3px - var(--first-inset));
@@ -155,7 +171,7 @@
   }
   .connector:last-child {
     left:calc(50% + var(--cloud-size) / 2 + 4px);
-    right:calc(3px - var(--last-inset));
+    right:calc(var(--fork-reach) - var(--last-inset));
   }
   .receiver-cloud { grid-area:1 / 3 / span 2; }
   .receiver-sync {
