@@ -6,7 +6,7 @@ Open directly on **My devices**. Show which devices hold an offline copy of the 
 
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
-- Use a device icon alongside **Set up this device**. On success, show a locked-file icon labeled **Offline copy** beneath the device name. Add a matching file mark to cloud storage once it holds the encrypted copy.
+- Show the purpose before the steps. Group the two offline copies under one vault and show personal cloud storage as their encrypted sync service. Use a dashed file mark for a future copy and a filled mark with **Available offline** once the device joins. Keep setup actions in the stepper area.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 

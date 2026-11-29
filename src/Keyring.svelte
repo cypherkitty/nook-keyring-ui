@@ -2,12 +2,7 @@
   import { tick } from "svelte";
   import Check from "@lucide/svelte/icons/check";
   import Link from "@lucide/svelte/icons/link";
-  import Cloud from "@lucide/svelte/icons/cloud";
-  import FileLock from "@lucide/svelte/icons/file-lock";
-  import Pencil from "@lucide/svelte/icons/pencil";
-  import Plus from "@lucide/svelte/icons/plus";
-  import Laptop from "@lucide/svelte/icons/laptop";
-  import Phone from "@lucide/svelte/icons/smartphone";
+  import VaultLocations from "./VaultLocations.svelte";
   import StoragePicker from "./StoragePicker.svelte";
 
   let { vault, account, device, invite, onSetup, onConnect, onGenerate } = $props();
@@ -56,6 +51,8 @@
 <article class="workpiece" aria-labelledby="vault-identity">
   <header><h2>My devices</h2><span role="status">{count} {count === 1 ? "device" : "devices"} linked</span></header>
 
+  <VaultLocations {vault} {account} {device} />
+
   {#if !device}
     <ol class="steps" aria-label="Device setup">
       {#each ["Set up device", "Add your cloud", "Generate join link"] as label, i}
@@ -67,96 +64,41 @@
     </ol>
   {/if}
 
-  <div class="devices">
-    {#snippet deviceEntry(name, Icon)}
-      <div class="device-entry">
-        <span class="device-icon" aria-hidden="true"><Icon size={34} strokeWidth={1.55} /></span>
-        <div class="device-info">
-          <strong>{name}</strong>
-          {#if vault}
-            <span class="offline"><FileLock size={15} aria-hidden="true" />Offline copy</span>
-          {:else}
-            <span>Keep your passwords here for offline use.</span>
-          {/if}
-        </div>
-      </div>
-    {/snippet}
-    {#if vault}
-      <ul aria-label="Devices with offline copies">
-        <li>{@render deviceEntry("This device", Laptop)}</li>
-        {#if device}<li>{@render deviceEntry(device, Phone)}</li>{/if}
-      </ul>
-    {:else}
-      {@render deviceEntry("This device", Laptop)}
-      <button class="setup" id="set-up-device" onclick={onSetup}>Set up this device</button>
-    {/if}
-  </div>
-
-  <section class="dock" id="location-cloud" tabindex="-1" aria-label="Personal cloud storage">
+  <section class="dock" id="location-cloud" tabindex="-1" aria-label="Device setup actions">
     {#if editing && !device}
       <div class="picker" bind:this={field}>
         <StoragePicker onChoose={connect} />
         <button class="demo-link" onclick={cancel}>Cancel</button>
       </div>
-    {:else}
-      <div class="storage">
-        <span class="pocket" class:loaded={!!account} aria-hidden="true">
-          {#if account}<FileLock class="file" size={22}/>{/if}<Cloud size={40} strokeWidth={1.3}/>
-        </span>
-        <div class="destination">
-          {#if account}
-            <strong>{account}</strong><small>Encrypted sync copy</small>
-          {:else if vault}
-            <button class="add" id="connect-storage" onclick={edit}><Plus size={15} aria-hidden="true"/>Add your cloud</button>
-          {:else}
-            <span>Your cloud</span>
-          {/if}
-        </div>
-        {#if account && !device}
-          <button class="change" id="change-account" aria-label="Change cloud account" title="Change account" onclick={edit}><Pencil size={15} aria-hidden="true"/></button>
+    {:else if !vault}
+      <button class="setup" id="set-up-device" onclick={onSetup}>Set up this device</button>
+    {:else if !account}
+      <button class="setup" id="connect-storage" onclick={edit}>Add your cloud</button>
+    {:else if !device}
+      <div class="invite">
+        {#if invite}
+          <label for="join-url">Open on your other device</label>
+          <div class="share"><input id="join-url" bind:this={urlField} value={url} readonly onclick={(event) => event.currentTarget.select()} /><button onclick={copyLink}>Copy link</button></div>
+          <span role="status">{copyStatus}</span>
+          <a class="demo-link" href={url}>Preview join link</a>
+        {:else}
+          <button class="generate" id="generate-link" onclick={onGenerate}><Link size={16} aria-hidden="true"/>Generate join link</button>
         {/if}
       </div>
-      {#if account && !device}
-        <div class="invite">
-          {#if invite}
-            <label for="join-url">Open on your other device</label>
-            <div class="share"><input id="join-url" bind:this={urlField} value={url} readonly onclick={(event) => event.currentTarget.select()} /><button onclick={copyLink}>Copy link</button></div>
-            <span role="status">{copyStatus}</span>
-            <a class="demo-link" href={url}>Preview join link</a>
-          {:else}
-            <button class="generate" id="generate-link" onclick={onGenerate}><Link size={16} aria-hidden="true"/>Generate join link</button>
-          {/if}
-        </div>
-      {/if}
+      <button class="demo-link change" id="change-account" onclick={edit}>Change cloud account</button>
     {/if}
   </section>
 </article>
 
 <style>
   .workpiece { width:min(calc(100% - 32px),490px); margin:clamp(20px,5vh,50px) auto; }
-  header,.storage,.add { display:flex; align-items:center; gap:9px; }
+  header { display:flex; align-items:center; gap:9px; }
   header { justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--rule); }
   h2 { font-size:1.2rem; font-weight:600; letter-spacing:-.035em; }
   header span { color:var(--quiet); font-size:.78rem; }
-  .devices { padding-block:24px; }
-  .device-entry { display:flex; align-items:center; gap:14px; }
-  .device-icon { width:54px; height:54px; display:grid; place-items:center; flex:none; border-radius:10px; background:color-mix(in srgb,var(--ink) 6%,var(--canvas)); }
-  .device-info { min-width:0; display:grid; gap:3px; }
-  .device-info strong { font-size:1rem; overflow-wrap:anywhere; }
-  .device-info span { color:var(--quiet); font-size:.85rem; }
-  .device-info .offline { display:inline-flex; align-items:center; gap:5px; }
-  .offline :global(svg) { color:var(--signal); }
-  .devices li + li { margin-top:16px; }
-  .setup { margin:12px 0 0 68px; }
-  .dock { padding:12px 0; border-block:1px solid var(--rule); }
-  .storage { min-height:44px; }
-  .pocket { display:grid; place-items:center; position:relative; flex:none; width:54px; color:#8e9595; }
-  .pocket.loaded { color:var(--signal); }
-  .pocket :global(.file) { position:absolute; top:-3px; left:15px; background:var(--canvas); border-radius:2px; }
-  .destination { min-width:0; overflow-wrap:anywhere; font-size:.92rem; }
-  .destination small { display:block; color:var(--quiet); font-size:.78rem; }
-  .change { margin-left:auto; padding:12px; }
-  .add { min-height:44px; text-align:left; color:var(--signal); font-weight:550; }
+  .dock { padding-block:16px; }
+  .dock:empty { display:none; }
+  .change { margin-top:12px; }
   .steps { display:flex; margin-top:16px; gap:8px; }
   .steps li { flex:1; position:relative; color:var(--quiet); font-size:.77rem; line-height:1.25; }
   .marker { display:grid; place-items:center; width:21px; height:21px; border:1px solid currentColor; border-radius:50%; margin-bottom:5px; font-family:var(--mono); }
@@ -164,15 +106,10 @@
   .steps [aria-current], .steps .done { color:var(--ink); }
   .steps [aria-current] .marker { background:var(--signal); border-color:var(--signal); color:var(--canvas); }
   .steps .done .marker { color:var(--signal); }
-  .invite { border-top:1px solid var(--rule); margin-top:9px; padding-top:12px; }
   .setup,.generate,.share button { display:inline-flex; align-items:center; gap:7px; background:var(--signal); color:var(--canvas); min-height:42px; padding:8px 12px; border-radius:5px; font-weight:600; }
   .invite label { font-weight:600; font-size:.9rem; }
   .share { display:flex; gap:8px; margin:7px 0; }
   .share input { min-width:0; flex:1; padding:8px; border:1px solid var(--rule); border-radius:5px; font: .78rem var(--mono); }
   .invite [role=status]:not(:empty) { display:block; color:var(--quiet); font-size:.82rem; }
   .picker .demo-link { margin-top:9px; }
-  @media(prefers-reduced-motion:no-preference) {
-    .pocket :global(.file) { animation:receive .3s ease-out; }
-    @keyframes receive { from { opacity:0; transform:translateY(-10px); } }
-  }
 </style>
