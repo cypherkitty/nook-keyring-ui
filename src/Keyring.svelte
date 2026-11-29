@@ -196,11 +196,11 @@
     content:"";
     position:absolute;
     left:var(--anchor);
-    top:-2px;
+    top:-1px;
     transform:translateX(-50%);
     width:40px;
-    height:3px;
-    background:var(--signal);
+    height:2px;
+    background:#fc6701;
   }
   @media (max-width:540px) {
     .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:16px 4px; }
