@@ -1,20 +1,22 @@
 <script>
   import { Button } from "$lib/components/ui/button";
-  import { Input } from "$lib/components/ui/input";
   import * as Dialog from "$lib/components/ui/dialog";
 
   let {
     open = $bindable(false),
     kind,
-    value = $bindable(""),
+    account,
     vault,
     onReturn,
   } = $props();
-  let input = $state(null);
+  let picker = $state(null);
+  let selection = $state("");
+  const demoAccounts = ["Personal storage", "Secondary storage"];
+  const choices = $derived(account && !demoAccounts.includes(account) ? [account, ...demoAccounts] : demoAccounts);
   let cancelButton = $state(null);
   let submittedValue = null;
   const actions = {
-    cloud: { title: "Change cloud account", submit: "Save account" },
+    cloud: { title: "Choose cloud storage", submit: "Use this account" },
     reset: { title: "Reset this workspace?", submit: "Reset workspace" },
   };
 
@@ -23,14 +25,14 @@
     submittedValue = null;
     if (kind === "reset") cancelButton?.focus();
     else {
-      input?.focus();
-      input?.select();
+      selection = account || demoAccounts[0];
+      picker?.focus();
     }
   }
 
   function submit(event) {
     event.preventDefault();
-    const name = kind === "reset" ? "reset" : value.trim();
+    const name = kind === "reset" ? "reset" : selection;
     if (!name) return;
     submittedValue = name;
     open = false;
@@ -57,26 +59,16 @@
       </Dialog.Title>
       <Dialog.Description class="dialog-description">
         {#if kind === "reset"}Clear the vault name, cloud account and linked devices saved in this browser.
-        {:else}Choose the account that will hold your encrypted copy of <strong>
-            {vault}
-          </strong>.{/if}
+        {:else}Try connecting <strong>{vault}</strong> with a demo account. On the second device, use the same account.{/if}
       </Dialog.Description>
     </Dialog.Header>
     <form class="dialog-form" onsubmit={submit}>
       {#if kind !== "reset"}
         <div class="field">
-          <label for="setup-value">Cloud account email</label>
-          <Input
-            id="setup-value"
-            class="setup-input rounded-none"
-            bind:value
-            bind:ref={input}
-            type="email"
-            autocomplete="off"
-            autocapitalize="none"
-            spellcheck={false}
-            required
-          />
+          <label for="setup-account">Demo storage account</label>
+          <select id="setup-account" class="setup-input" bind:this={picker} bind:value={selection}>
+            {#each choices as choice}<option value={choice}>{choice}</option>{/each}
+          </select>
         </div>
       {/if}
       <Dialog.Footer class="dialog-actions">

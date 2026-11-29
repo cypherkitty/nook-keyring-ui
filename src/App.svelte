@@ -8,12 +8,10 @@
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
   let workspace = $state(readWorkspace());
-  let email = $state("");
   let deviceName = $state("My phone");
   let sessionOnly = $state(false);
   let dialogOpen = $state(false);
   let dialogKind = $state("cloud");
-  let dialogValue = $state("");
   let opener;
   let options = $state(null);
   let optionsButton = $state(null);
@@ -47,11 +45,6 @@
     sessionOnly = !writeWorkspace(next);
   }
 
-  function clearDrafts() {
-    email = "";
-    deviceName = "My phone";
-  }
-
   function syncWorkspace(event) {
     if (event.key !== storageKey && event.key !== null) return;
     const previous = workspace;
@@ -60,7 +53,7 @@
     if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device) return;
     dialogOpen = false;
     opener = null;
-    if (previous.vault !== workspace.vault) clearDrafts();
+    if (previous.vault !== workspace.vault) deviceName = "My phone";
     if (!workspace.vault) {
       history.replaceState(null, "", location.pathname + location.search);
     }
@@ -69,14 +62,7 @@
   function setUpDevice() {
     if (stage !== "ready") return;
     save({ ...workspace, vault: "Personal vault" });
-    focusSection("cloud-email");
-  }
-
-  function connectAccount(event) {
-    event.preventDefault();
-    if (stage !== "local" || !email.trim()) return;
-    save({ ...workspace, account: email.trim() });
-    focusSection("device-name");
+    focusSection("connect-storage");
   }
 
   function linkDevice(event) {
@@ -89,7 +75,6 @@
 
   function openDialog(kind, trigger) {
     dialogKind = kind;
-    dialogValue = account;
     opener = trigger;
     dialogOpen = true;
   }
@@ -100,10 +85,10 @@
       opener.focus();
     } else if (dialogKind === "reset") {
       save(emptyWorkspace());
-      clearDrafts();
+      deviceName = "My phone";
       history.replaceState(null, "", location.pathname + location.search);
       focusSection("set-up-device");
-    } else if (stage === "cloud") {
+    } else if (stage === "local" || stage === "cloud") {
       save({ ...workspace, account: value });
       focusSection("device-name");
     }
@@ -138,14 +123,8 @@
       <Button id="set-up-device" type="button" class="action rounded-none"
         aria-describedby="device-setup-purpose" onclick={setUpDevice}>Set up this device</Button>
     {:else if stage === "local"}
-      <form class="action-form" aria-label="Connect your own cloud account" onsubmit={connectAccount}>
-        <div class="field">
-          <label for="cloud-email">Cloud account email</label>
-          <Input id="cloud-email" class="setup-input rounded-none" type="email" bind:value={email}
-            placeholder="you@example.com" required autocomplete="off" autocapitalize="none" spellcheck={false} />
-        </div>
-        <Button type="submit" class="action rounded-none">Connect storage</Button>
-      </form>
+      <Button id="connect-storage" type="button" class="action rounded-none"
+        onclick={(event) => openDialog("cloud", event.currentTarget)}>Connect my cloud storage</Button>
     {:else if stage === "cloud"}
       <form class="action-form" aria-label="Join from the second device with the same cloud account" onsubmit={linkDevice}>
         <div class="field">
@@ -153,10 +132,10 @@
           <Input id="device-name" class="setup-input rounded-none" bind:value={deviceName} aria-describedby="join-account"
             pattern={".*\\S.*"} title="Enter a device name" required autocomplete="off" />
         </div>
-        <Button type="submit" class="action rounded-none">Link device</Button>
+        <Button type="submit" class="action rounded-none">Join this keyring</Button>
       </form>
     {/if}
   </Keyring>
 </main>
 
-<SetupDialog bind:open={dialogOpen} kind={dialogKind} bind:value={dialogValue} {vault} onReturn={closeDialog} />
+<SetupDialog bind:open={dialogOpen} kind={dialogKind} {account} {vault} onReturn={closeDialog} />

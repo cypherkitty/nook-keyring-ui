@@ -48,7 +48,7 @@
           {@render copy(true, "Offline copy from your cloud")}
         {:else if stage === "cloud"}
           {@render copy(false, "Ready to copy from your cloud")}
-          <p class="purpose" id="join-account">On the second device, use <strong>{account}</strong>.</p>
+          <p class="purpose" id="join-account">Open Nook on the second device and connect the same account, <strong>{account}</strong>, to join this keyring.</p>
           {@render children()}
         {:else}
           {@render copy(false, "Link through your cloud to keep a copy here")}
@@ -61,7 +61,7 @@
         <Cloud size={23} aria-hidden="true" />
         <div>
           <h2 id="location-cloud" tabindex="-1">Sync through your cloud account{#if stage === "local"}<span class="step">2 of 2</span>{/if}</h2>
-          <p>{account ? "Encrypted sync copy · " + account : "Connect your account to share an encrypted copy between devices."}</p>
+          <p>{account ? account + " · Encrypted sync copy (demo)" : "Connect your account to share an encrypted copy between devices."}</p>
         </div>
       </div>
       {#if stage === "local"}
