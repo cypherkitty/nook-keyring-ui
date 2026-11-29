@@ -36,12 +36,12 @@
 <style>
   figure {
     margin:0;
-    padding:clamp(20px,4vw,32px) 0;
+    padding:clamp(16px,3vw,24px) 0;
     background:color-mix(in srgb,var(--canvas) 72%,black);
     box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rule) 45%,transparent);
   }
   figcaption h2 { max-width:100%; padding-inline:14px; margin-inline:auto; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
-  ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:clamp(24px,5vh,46px) 0 0; }
+  ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:clamp(12px,2.5vh,22px) 0 0; }
   li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; padding:12px 5px 0; text-align:center; }
   .connection {
     position:absolute;

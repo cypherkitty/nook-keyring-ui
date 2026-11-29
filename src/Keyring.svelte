@@ -104,7 +104,12 @@
     margin-top:var(--diagram-gap);
   }
   .setup-panel h2 { margin:0 0 16px; font-size:1.12rem; font-weight:560; }
-  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .steps {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--dim) 55%,transparent) 0 1px,transparent 1px 7px)
+      left calc(var(--marker)/2 - 3px) / 100% 6px no-repeat;
+  }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
   .step-pointer {
     position:absolute;
@@ -127,18 +132,7 @@
     border-width:0 2px 2px 0;
     transform:translateX(-50%) rotate(45deg);
   }
-  .steps li:not(:last-child)::after {
-    content:"";
-    position:absolute;
-    top:calc(var(--marker)/2 - 3px);
-    left:calc(50% + var(--marker)/2 + 7px);
-    width:calc(100% - var(--marker) - 14px);
-    height:6px;
-    background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 7px);
-    opacity:.55;
-    pointer-events:none;
-  }
-  .marker { position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
+  .marker { box-shadow:0 0 0 6px var(--canvas); position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
   .steps [aria-current] { color:var(--ink); font-weight:560; }
   .steps [aria-current] .marker { border-color:var(--signal); background:var(--signal); color:var(--canvas); }
   .done .marker { border-color:var(--quiet); color:var(--ink); }
