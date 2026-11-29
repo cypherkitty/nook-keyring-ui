@@ -61,7 +61,6 @@
 <style>
   figure {
     margin:0;
-    padding-top:clamp(16px,3vw,24px);
   }
   figcaption { width:fit-content; max-width:100%; margin-inline:auto; }
   .caption-header { display:flex; align-items:center; gap:2px; }

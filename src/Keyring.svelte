@@ -97,7 +97,7 @@
     display:grid;
     grid-template-columns:minmax(0, min(704px, 100% - 32px));
     justify-content:center;
-    margin:clamp(24px,6vh,68px) auto;
+    margin:clamp(12px,2vw,20px) auto clamp(24px,6vh,68px);
   }
   .dock {
     position:relative;
