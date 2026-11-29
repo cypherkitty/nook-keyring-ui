@@ -4,8 +4,6 @@
   import Smartphone from "@lucide/svelte/icons/smartphone";
   import Cloud from "@lucide/svelte/icons/cloud";
   import KeyRound from "@lucide/svelte/icons/key-round";
-
-  let { vault } = $props();
 </script>
 
 <figure>
@@ -26,10 +24,7 @@
           </span>
           {#if connectsToCloud}{@render connector()}{/if}
         </div>
-        <div class="caption">
-          <strong>{vault || "Personal vault"}</strong>
-          <small>Offline copy</small>
-        </div>
+        <div class="caption">Offline copy</div>
       </div>
     {/snippet}
 
@@ -139,6 +134,4 @@
     line-height:1.35;
     overflow-wrap:anywhere;
   }
-  .caption strong { font-weight:520; }
-  .caption small { display:block; margin-top:2px; color:var(--quiet); font-size:.79rem; }
 </style>
