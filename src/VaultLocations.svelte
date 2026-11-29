@@ -8,7 +8,7 @@
 
 <figure>
   <figcaption>
-    <h2>Local vault. Personal cloud.</h2>
+    <h2>Your own cloud syncs one vault across your devices.</h2>
   </figcaption>
   <ul aria-label="Vault locations">
     {#snippet copy(name, Icon, caption, connectionLabel = "")}

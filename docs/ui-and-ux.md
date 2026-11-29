@@ -1,6 +1,6 @@
 # Nook UI and UX
 
-Lead with **Local vault. Personal cloud.** and the device–cloud illustration. Put the setup actions directly below. Show the linked-device count once the first device is set up.
+Lead with **Your own cloud syncs one vault across your devices.** and the device–cloud illustration. Put the setup actions directly below. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
