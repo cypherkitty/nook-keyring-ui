@@ -3,7 +3,7 @@
   import Laptop from "@lucide/svelte/icons/laptop";
   import Smartphone from "@lucide/svelte/icons/smartphone";
   import Cloud from "@lucide/svelte/icons/cloud";
-  import KeyRound from "@lucide/svelte/icons/key-round";
+  import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
 </script>
 
 <figure>
@@ -17,23 +17,23 @@
     {/snippet}
     {#snippet device(label, Icon)}
       <div class="location">
-        <div class="device-label"><Icon size={15} aria-hidden="true" /><span>{label}</span></div>
+        <div class="location-label"><Icon size={15} aria-hidden="true" /><span>{label}</span></div>
         <div class="symbol">
-          <span class="vault" aria-hidden="true">
-            <KeyRound size={27} strokeWidth={1.8} />
+          <span class="vault" role="img" aria-label="Encrypted vault copy">
+            <LockKeyhole size={27} strokeWidth={1.8} aria-hidden="true" />
           </span>
         </div>
       </div>
     {/snippet}
 
     {@render device("My device", Laptop)}
-    <div class="location relay">
+    <div class="location">
+      <div class="location-label">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
       <div class="symbol">
         {@render connector()}
         <Cloud size={30} strokeWidth={1.6} aria-hidden="true" />
         {@render connector()}
       </div>
-      <div class="caption">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
     </div>
     {@render device("My other device", Smartphone)}
   </div>
@@ -49,7 +49,7 @@
   .locations {
     display:grid;
     grid-template-columns:var(--setup-columns);
-    grid-template-rows:auto auto auto;
+    grid-template-rows:auto auto;
     row-gap:10px;
     margin-top:24px;
     text-align:center;
@@ -57,10 +57,10 @@
   .location {
     min-width:0;
     display:grid;
-    grid-row:span 3;
+    grid-row:span 2;
     grid-template-rows:subgrid;
   }
-  .device-label {
+  .location-label {
     display:flex;
     justify-content:center;
     align-items:center;
@@ -71,7 +71,7 @@
     font-size:.82rem;
     line-height:1.25;
   }
-  .device-label :global(svg) { flex:none; }
+  .location-label :global(svg) { flex:none; }
   .symbol {
     position:relative;
     grid-row:2;
@@ -126,11 +126,4 @@
     right:var(--vault-edge);
   }
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
-  .caption {
-    grid-row:3;
-    padding-inline:3px;
-    font-size:.86rem;
-    line-height:1.35;
-    overflow-wrap:anywhere;
-  }
 </style>
