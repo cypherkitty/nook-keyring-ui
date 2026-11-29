@@ -1,13 +1,12 @@
 # Nook product, architecture and design
 
-Nook is a local-first password manager. The app opens directly on the user’s keyring.
+Nook is a local-first password manager. A **vault** holds a user’s passwords. A **keyring** is the group of the user’s devices that can each open that same vault offline.
 
 ## Product model
 
-- **Vault** — the passwords the user keeps together.
-- **Keyring** — the user’s devices that can open the same vault. Only devices count as members.
-- **First device** — the vault works offline as soon as the user creates it, before connecting a cloud account.
-- **Additional devices** — each keeps its own encrypted offline copy. If one device is lost, another linked device can still open the vault.
+- **Why group devices?** The keyring answers “Where can I still open my passwords?” If a laptop and phone belong to one keyring, losing the laptop still leaves the phone with its own encrypted copy of the same vault.
+- **What changes membership?** Creating a vault on the laptop adds its first member. Connecting cloud storage gives the vault a sync path. The member count stays at one until the phone joins and gets its own offline copy.
+- **What opens on launch?** A new user sees an empty keyring with the action to create a vault on this device. A returning user sees the same keyring with its saved members and any remaining setup action.
 - **Prototype scope** — one vault and its first two devices. The product model supports more devices.
 
 ## Storage and sync
