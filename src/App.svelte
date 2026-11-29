@@ -119,7 +119,7 @@
 </script>
 
 <svelte:window onhashchange={followLink} onstorage={syncWorkspace} />
-<svelte:head><title>{phoneView ? "Second device" : vault ? vault : "Set up this device"} · Nook</title></svelte:head>
+<svelte:head><title>{phoneView ? "Link my device" : vault ? vault : "Set up my device"} · Nook</title></svelte:head>
 
 <header class="masthead">
   <div class="header-inner">

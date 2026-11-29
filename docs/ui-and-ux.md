@@ -6,17 +6,17 @@ Lead with **One vault, offline on each device** and the device–cloud illustrat
 
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
-- Carry three charcoal tones across the viewport. Give the architecture the darkest tone, the stepper the page tone and the current action the lightest tone. Fade the outer edges into the page. Depict both offline copies as identical solid vaults with a key on each face. Connect their edges through the cloud on one horizontal sync line, including on phones. Place the device label above each vault. The title states the offline benefit once. The workspace header identifies the vault. Label the cloud **Your cloud** throughout setup. Use provider branding in the storage picker.
+- Carry three charcoal tones across the viewport. Give the architecture the darkest tone, the stepper the page tone and the current action the lightest tone. Fade the outer edges into the page. Depict both offline copies as identical solid vaults with a key on each face. Connect their edges through the cloud on one horizontal sync line, including on phones. Place the device label above each vault. The title states the offline benefit once. The workspace header identifies the vault. Label the cloud **My cloud** throughout setup. Use provider branding in the storage picker.
 - Start setup below the illustration with the numbered steps. Leave clear space between the diagram and the borderless stepper. Use one downward arrow from the diagram’s lower edge to the current step. Remove it when all devices have joined. Run the tick marks across the width of the diagram, with a small gap around each step marker. Start the action area with one divider. Align its short bright segment to the active marker. Keep the vault visible beside the controls. Name the stage in the stepper and use the action verb on the button. Show the provider choices as soon as local setup finishes.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 
 ## Device setup
 
-Use the device name and a familiar device icon. Reserve the keyring metaphor for technical documentation.
+Use **My device** for the device in hand and **My other device** for the one receiving the invitation. On the receiving screen, **My device** refers to the device opening the link. Pair device labels with familiar icons. Reserve the keyring metaphor for technical documentation.
 
-1. **Set up my device.** “Set up this device” creates the default vault and its first offline copy. Once setup succeeds, the step reads “Device set up.”
-2. **Add your cloud.** Offer Google Drive and Dropbox. Show the selected provider in setup.
+1. **Set up my device.** Setting up the device creates the default vault and its first offline copy. Once setup succeeds, the step reads “My device is ready.”
+2. **Cloud sync.** Offer Google Drive and Dropbox. Show the selected provider in setup.
 3. **Generate join link.** Once the link is ready, group back navigation and vault identity in an invitation header. Pair the QR code with the scan instruction, the selected provider and the secondary copy and preview actions. Show the URL for manual copying if clipboard access fails. Generating the link leaves the device count at one.
 
 On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Show the joined device’s name in the setup result.

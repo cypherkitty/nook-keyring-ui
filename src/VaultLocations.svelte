@@ -27,15 +27,15 @@
       </div>
     {/snippet}
 
-    {@render device("This device", Laptop, true)}
+    {@render device("My device", Laptop, true)}
     <div class="location relay">
       <div class="symbol">
         <Cloud size={30} strokeWidth={1.6} aria-hidden="true" />
         {@render connector()}
       </div>
-      <div class="caption">Your cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
+      <div class="caption">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
     </div>
-    {@render device("Another device", Smartphone, false)}
+    {@render device("My other device", Smartphone, false)}
   </div>
 </figure>
 

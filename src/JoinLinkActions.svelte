@@ -36,16 +36,16 @@
     <span class="identity"><KeyRound size={18} aria-hidden="true" />{vault}</span>
   </header>
   <div class="scan">
-    <img id="join-qr" tabindex="-1" src={qrImage} alt="Join link for the other device" width="168" height="168" />
+    <img id="join-qr" tabindex="-1" src={qrImage} alt="Join link for my other device" width="168" height="168" />
     <div class="instructions">
-      <h3 id="scan-title">Scan with your phone</h3>
+      <h3 id="scan-title">Scan with my other device</h3>
       <p>Connect the same {account} account.</p>
       <div class="alternatives">
         <button onclick={copyLink}>
           {#if copied}<Check size={16} aria-hidden="true" />{:else}<Copy size={16} aria-hidden="true" />{/if}
           <span aria-live="polite">{copied ? "Link copied" : "Copy join link"}</span>
         </button>
-        <a href={url}>Preview on this device</a>
+        <a href={url}>Preview on my device</a>
       </div>
       {#if manualCopy}
         <label for="join-url">Copy this link manually</label>

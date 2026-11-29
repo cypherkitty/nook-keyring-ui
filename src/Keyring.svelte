@@ -12,9 +12,9 @@
   let field = $state(null);
   const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
   const steps = $derived([
-    { label: vault ? "Device set up" : "Set up my device", complete: !!vault },
+    { label: vault ? "My device is ready" : "Set up my device", complete: !!vault },
     { label: account && !editing ? account : "Cloud sync", complete: !!account },
-    { label: device ? device + " joined" : invite ? "Waiting to join" : "Second device", complete: !!device }
+    { label: device ? device + " joined" : invite ? "Waiting to join" : "My other device", complete: !!device }
   ]);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
   const count = $derived(device ? 2 : vault ? 1 : 0);
@@ -69,7 +69,7 @@
         <VaultCopy {vault} caption={["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
         <div class="controls">
           {#if !vault}
-            <button class="primary" id="set-up-device" onclick={onSetup}>Set up this device</button>
+            <button class="primary" id="set-up-device" onclick={onSetup}>Set up my device</button>
           {:else if !account || editing}
             <div id="connect-storage" tabindex="-1" bind:this={field}>
               <StoragePicker compact currentProvider={account} onChoose={connect} />
