@@ -1,47 +1,53 @@
 <script>
+  import Check from "@lucide/svelte/icons/check";
+  import Laptop from "@lucide/svelte/icons/laptop";
+  import Phone from "@lucide/svelte/icons/smartphone";
+  import Cloud from "@lucide/svelte/icons/cloud";
   import Lock from "@lucide/svelte/icons/lock-keyhole";
-  import { Button } from "$lib/components/ui/button";
-  import VaultAccess from "./VaultAccess.svelte";
+  import WifiOff from "@lucide/svelte/icons/wifi-off";
 
-  let { stage, vault, account, device, selected, onChoose, onEdit, children } = $props();
-  const preview = $derived(stage === "ready");
-  const configureCloud = $derived(stage === "local" && selected !== "vault");
-  const inspectAccount = $derived(!!account && selected === "cloud");
+  let { stage, vault, account, device, onEdit, children } = $props();
 </script>
 
-<div class="configurator">
-  <section class="settings-sheet" aria-label="Vault configuration">
-    {#if preview}
-      <h2 tabindex="-1" id="setup-title">Create your local vault</h2>
-      <p class="sheet-note">Keep your passwords here, encrypted and available offline. Next, link a second device through your own cloud account.</p>
-      {@render children()}
-    {:else if configureCloud}
-      <h2 id="location-cloud" tabindex="-1">Connect your own storage</h2>
-      <p class="sheet-note">Your local vault is ready. Your cloud account will hold the encrypted copy your devices use to sync.</p>
-      <div id="location-device" tabindex="-1">{@render children()}</div>
-    {:else if inspectAccount}
-      <h2 id="location-cloud" tabindex="-1">Your cloud account</h2>
-      <p class="account-detail"><Lock aria-hidden="true" />{account}</p>
-      <p class="sheet-note">Your storage holds an encrypted copy. Each linked device keeps its own offline vault.</p>
-      {#if !device}
-        <Button class="action" onclick={() => onChoose("device")}>Continue linking</Button>
-        <button class="sheet-link" onclick={(event) => onEdit(event.currentTarget)}>Change cloud account</button>
+<section class="setup-list" aria-label="Build your keyring">
+  <article class="step" class:active={!vault} class:saved={!!vault}>
+    <div class="step-number" aria-label={vault ? "Step 1 complete" : "Step 1"}>{#if vault}<Check />{:else}01{/if}</div>
+    <div class="gain">
+      <div class="device-label"><Laptop />This device</div>
+      <h2 id="location-vault" tabindex="-1">Open passwords offline</h2>
+      <div class="capability"><Lock />Encrypted here</div>
+    </div>
+    <div class="step-action">
+      {#if stage === "ready"}
+        {@render children()}
+      {:else}
+        <div class="vault-copy"><Lock /><span>{vault}</span><WifiOff aria-label="Available offline" /></div>
       {/if}
-    {:else if stage === "cloud" && selected === "device"}
-      <h2 id="location-device" tabindex="-1">Bring in your second device</h2>
-      <p class="sheet-note" id="join-account">Open Nook on that device with <strong>{account}</strong> to get its own offline copy.</p>
-      {@render children()}
-    {:else}
-      <h2 id={selected === "device" ? "location-device" : "location-vault"} tabindex="-1">{device ? "Your vault is on both devices" : "Your local vault is ready"}</h2>
-      <p class="sheet-note">{device ? "Either device can open your passwords offline. Changes sync through your own cloud account." : "Your passwords can stay here, encrypted and available offline."}</p>
-      {#if !account}
-        <Button class="action" onclick={() => onChoose("cloud")}>Link another device</Button>
-        <p class="action-hint">Add a second offline copy through your own cloud.</p>
-      {:else if !device}
-        <Button class="action" onclick={() => onChoose("device")}>Continue linking</Button>
-      {/if}
-    {/if}
-  </section>
+    </div>
+  </article>
 
-  <VaultAccess {vault} {account} {device} {onChoose} />
-</div>
+  <article class="step" class:active={!!vault && !device} class:saved={!!device}>
+    <div class="step-number" aria-label={device ? "Step 2 complete" : "Step 2"}>{#if device}<Check />{:else}02{/if}</div>
+    <div class="gain">
+      <div class="device-label"><Phone />{device || "Second device"}</div>
+      <h2 id="location-device" tabindex="-1">Keep access if you lose a device</h2>
+      <div class="capability"><Cloud />Encrypted sync via your cloud</div>
+    </div>
+    <div class="step-action">
+      {#if stage === "ready"}
+        <div class="future-copy"><Lock /><span>Second offline copy</span><span class="status">Up next</span></div>
+      {:else if stage === "local"}
+        {@render children()}
+      {:else}
+        {#if device}
+          <div class="vault-copy"><Lock /><span>{vault}</span><WifiOff aria-label="Available offline" /></div>
+        {/if}
+        <div class="account-line" id="location-cloud" tabindex="-1">
+          <Cloud /><span id="join-account">{#if !device}On your next device, use <strong>{account}</strong>{:else}{account}{/if}</span>
+          {#if !device}<button type="button" onclick={(event) => onEdit(event.currentTarget)} aria-label="Change cloud account">Change</button>{/if}
+        </div>
+        {#if !device}{@render children()}{/if}
+      {/if}
+    </div>
+  </article>
+</section>

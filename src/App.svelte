@@ -21,9 +21,6 @@
   let optionsButton = $state(null);
   const { vault, account, device } = $derived(workspace);
   const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
-  const locationByStage = { ready: "vault", local: "cloud", cloud: "device", linked: "device" };
-  // Inspecting a location changes the view. Only a saved action advances setup.
-  let selectedLocation = $derived(locationByStage[stage]);
   const membershipByStage = {
     ready: "0 devices linked",
     local: "1 device · Local only",
@@ -40,16 +37,11 @@
     if (rect.top < 0 || rect.bottom > innerHeight) heading.scrollIntoView({ block: "nearest" });
   }
 
-  function showLocation(id) {
-    selectedLocation = id;
-    return focusSection(stage === "ready" ? "setup-title" : "location-" + id);
-  }
-
   function followLink() {
     switch (location.hash) {
       case "#keyring/cloud":
       case "#keyring/device":
-        return showLocation(location.hash.split("/")[1]);
+        return focusSection(location.hash.endsWith("/cloud") && account ? "location-cloud" : "location-device");
       case "#vault":
       case "#vault/keyring":
       case "#keyring":
@@ -89,14 +81,14 @@
     const name = vaultName.trim();
     if (stage !== "ready" || !name) return;
     save({ ...workspace, vault: name });
-    showLocation("cloud");
+    focusSection("cloud-email");
   }
 
   function connectAccount(event) {
     event.preventDefault();
     if (stage !== "local" || !email.trim()) return;
     save({ ...workspace, account: email.trim() });
-    showLocation("device");
+    focusSection(device ? "location-device" : "device-name");
   }
 
   function linkDevice(event) {
@@ -104,7 +96,7 @@
     const name = deviceName.trim();
     if (stage !== "cloud" || !name) return;
     save({ ...workspace, device: name });
-    showLocation("device");
+    focusSection(device ? "location-device" : "device-name");
   }
 
   function openDialog(kind, trigger) {
@@ -125,7 +117,7 @@
       focusSection("vault-name");
     } else if (stage === "cloud") {
       save({ ...workspace, account: value });
-      showLocation("device");
+      focusSection(device ? "location-device" : "device-name");
     }
   }
 </script>
@@ -156,10 +148,9 @@
   <div class="vault-heading">
     <span class="vault-emblem"><Safe aria-hidden="true" /></span>
     <h1 id="vault-identity" tabindex="-1" title={vault || "My keyring"}>{vault || "My keyring"}</h1>
-    <p class="membership" aria-live="polite" aria-atomic="true">{membershipByStage[stage]}</p>
+    <p class="membership" aria-live="polite" aria-atomic="true"><span class="member-meter" aria-hidden="true"><i class:filled={!!vault}></i><i class:filled={!!device}></i></span>{membershipByStage[stage]}</p>
   </div>
   <VaultMilestones {stage} {vault} {account} {device}
-    selected={selectedLocation} onChoose={showLocation}
     onEdit={(trigger) => openDialog("cloud", trigger)}>
       {#if stage === "ready"}
         <form class="action-form" aria-label="Create a vault on this device" onsubmit={createVault}>
