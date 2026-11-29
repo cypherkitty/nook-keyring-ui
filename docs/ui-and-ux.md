@@ -1,6 +1,6 @@
 # Nook UI and UX
 
-Lead with **One vault. My passwords, wherever I need them.** and the device–cloud illustration. Place the progress stepper below the illustration, then the current setup action in an action area spanning the two vaults. Show the linked-device count once the first device is set up.
+Lead with **Keys, not accounts.** and the device–cloud illustration. Place the progress stepper below the illustration, then the current setup action in an action area spanning the two vaults. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 

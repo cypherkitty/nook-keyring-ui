@@ -4,7 +4,7 @@
 
 <figure>
   <figcaption>
-    <h2>One vault. My passwords, wherever I need them.</h2>
+    <h2>Keys, not accounts.</h2>
   </figcaption>
 
   <div class="locations">
