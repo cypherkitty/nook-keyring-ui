@@ -81,7 +81,6 @@
   }
 
   function clearDrafts() {
-    view = "keyring";
     vaultName = "Personal vault";
     email = "";
     deviceName = "My phone";
@@ -98,7 +97,10 @@
     dialogOpen = false;
     opener = null;
     if (previous.vault !== workspace.vault) clearDrafts();
-    if (!workspace.vault) history.replaceState(null, "", location.pathname + location.search);
+    if (!workspace.vault) {
+      view = "keyring";
+      history.replaceState(null, "", location.pathname + location.search);
+    }
   }
 
   function createVault(event) {
@@ -139,6 +141,7 @@
     if (value === null) {
       opener.focus();
     } else if (dialogKind === "reset") {
+      view = "keyring";
       save(emptyWorkspace());
       clearDrafts();
       history.replaceState(null, "", location.pathname + location.search);
