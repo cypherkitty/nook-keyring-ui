@@ -6,18 +6,13 @@ The first device can create a vault locally. To link another device, the owner c
 
 Each device generates its own key pair. A **keyring** is a Nook account. It lists the public keys of all devices in the cluster. Each **vault** is an encrypted YAML file containing password records encrypted with a data encryption key (DEK) and a copy of that DEK encrypted for each member’s public key. The app opens directly on the keyring and restores the saved setup stage on return.
 
-## Product specification
+## Documentation
 
-For the device and cloud storage model, two-step setup contract, screen design and prototype implementation, see [Nook product, architecture and design](AGENTS.md).
+- [Product, architecture and design](docs/product-and-architecture.md)
+- [GitHub Pages deployments and PR previews](docs/github-pages.md)
 
-The prototype simulates that flow in one browser and persists setup metadata locally.
+The prototype demonstrates setup in one browser and saves its progress locally. [Open the live prototype](https://cypherkitty.github.io/nook-keyring-ui/)
 
 ## Development
 
 To run locally, use `bun install --frozen-lockfile` followed by `bun --bun run dev`.
-
-## GitHub Pages
-
-GitHub Actions publishes the static app when changes merge into `main`. [Live prototype](https://cypherkitty.github.io/nook-keyring-ui/)
-
-Each successful PR build publishes a preview at `/nook-keyring-ui/pr/<number>/`. Open **Pages preview** in the PR checks to see it. Closing or merging the PR removes its preview.
