@@ -10,11 +10,6 @@
   let deviceName = $state("My phone");
   let nameInput = $state(null);
   const found = $derived(!!account && connected === account);
-  const steps = $derived([
-    { label: available ? "Join link opened" : "Open join link", complete: available },
-    { label: available && device ? "Offline copy saved" : found ? "Save offline copy" : "Sign in to my cloud", complete: available && !!device }
-  ]);
-
   async function connect(provider) {
     connected = provider;
     await tick();
@@ -61,7 +56,7 @@
   {#if showBack || !available}<a class="demo-link" href="#vault">Back to vault</a>{/if}
 {/snippet}
 
-<SetupWorkspace receiving {steps} activeStep={!available ? 0 : device ? null : 1} heading={available && device ? "Setup complete" : ""}
+<SetupWorkspace receiving current={!available ? 4 : device ? null : 5} completed={!available ? 0 : device ? 5 : 4} heading={available && device ? "Setup complete" : ""}
   {action} footer={showBack || device || !available ? footer : undefined} />
 
 <style>

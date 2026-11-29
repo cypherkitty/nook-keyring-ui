@@ -1,9 +1,14 @@
 <script>
   import Check from "@lucide/svelte/icons/check";
+  import Laptop from "@lucide/svelte/icons/laptop";
+  import Smartphone from "@lucide/svelte/icons/smartphone";
   import VaultLocations from "./VaultLocations.svelte";
 
-  let { steps, activeStep, receiving = false, heading = "", action, actionStep = activeStep, footer } = $props();
-  const firstStep = $derived(receiving ? 4 : 1);
+  let { current, completed, receiving = false, heading = "", action, footer } = $props();
+  const groups = [
+    { label: "First device", icon: Laptop, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
+    { label: "Second device", icon: Smartphone, start: 4, labels: ["Open link", "Sign in"] }
+  ];
 </script>
 
 <article class="workpiece" class:receiving aria-labelledby="vault-identity">
@@ -11,28 +16,33 @@
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
-    <ol class="steps" start={firstStep} aria-label="Setup progress" style:--tick-focus={activeStep === null ? undefined : activeStep * 100 / (steps.length - 1) + "%"}>
-      {#each steps as step, i}
-        {@const done = step.complete && i !== activeStep}
-        <li class:done aria-current={i === activeStep ? "step" : undefined}>
-          {#if i === activeStep}<span class="step-pointer" aria-hidden="true"></span>{/if}
-          <span class="marker" aria-hidden="true">
-            {#if done && !receiving}
-              <Check size={18} />
-            {:else}
-              0{firstStep + i}
-              {#if done}<Check class="badge" size={14} />{/if}
-            {/if}
-          </span>
-          <span>{step.label}</span>
-          {#if done}<span class="sr-only">Complete</span>{/if}
-        </li>
+    <div class="journey" aria-label="Setup progress" role="group"
+      style:--tick-focus={current ? (current - 1) * 25 + "%" : undefined}>
+      {#each groups as group}
+        <div class="phase" style:--count={group.labels.length}>
+          <h3 class:current-group={current >= group.start && current < group.start + group.labels.length}>
+            <group.icon size={15} aria-hidden="true" />{group.label}
+          </h3>
+          <ol class="steps" start={group.start} aria-label={group.label}>
+            {#each group.labels as label, i}
+              {@const number = group.start + i}
+              <li aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
+                <span class="marker">
+                  <span class="sr-only">Step </span>0{number}
+                  {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
+                </span>
+                <span>{label}</span>
+                {#if number <= completed}<span class="sr-only">Complete</span>{/if}
+              </li>
+            {/each}
+          </ol>
+        </div>
       {/each}
-    </ol>
+    </div>
   </section>
 
   {#if action}
-    <section class="dock" data-anchored={actionStep !== null ? "" : undefined} style:--position={actionStep === null ? undefined : actionStep / (steps.length - 1)} aria-label="Current setup action">
+    <section class="dock" data-anchored={current !== null ? "" : undefined} style:--position={current === null ? undefined : (current - 0.5) / 5} aria-label="Current setup action">
       {@render action()}
     </section>
   {/if}
@@ -73,20 +83,36 @@
     --first-width:calc(11 * var(--dot-pitch));
     --last-width:calc(17 * var(--dot-pitch));
   }
-  .receiving .steps li:last-child { grid-column:3; }
-  .marker :global(.badge) { position:absolute; right:-2px; bottom:-2px; background:var(--canvas); border-radius:50%; }
-  .setup-panel h2 { margin:0 0 16px; font-size:1.12rem; font-weight:560; }
-  .steps {
+  .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
+  .journey {
+    --group-height:32px;
+    --group-gap:14px;
     position:relative;
     display:grid;
-    grid-template-columns:var(--setup-columns);
+    grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+    margin-inline:var(--first-inset) var(--last-inset);
   }
-  .steps::before {
+  .phase { min-width:0; }
+  .phase h3 {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    height:var(--group-height);
+    margin:0 4px var(--group-gap);
+    border-bottom:1px solid var(--rule);
+    font-size:.78rem;
+    font-weight:500;
+    color:var(--dim);
+  }
+  .phase h3.current-group { color:var(--ink); border-color:var(--quiet); }
+  .steps { display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
+  .journey::before {
     content:"";
     position:absolute;
     pointer-events:none;
-    inset-inline:calc(var(--end-track) / 2);
-    top:calc(var(--marker) / 2 - 7px);
+    inset-inline:10%;
+    top:calc(var(--group-height) + var(--group-gap) + var(--marker) / 2 - 7px);
     height:14px;
     --tick-spacing:8px;
     background:
@@ -96,7 +122,7 @@
         center / 100% 7px no-repeat;
     opacity:.4;
   }
-  .steps:has([aria-current="step"])::before {
+  .journey:has([aria-current="step"])::before {
     opacity:1;
     mask-image:linear-gradient(90deg,
       #0002 calc(var(--tick-focus) - 85%),
@@ -106,27 +132,7 @@
       #0002 calc(var(--tick-focus) + 85%));
   }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
-  .step-pointer {
-    position:absolute;
-    left:50%;
-    top:calc(0px - var(--diagram-gap));
-    height:calc(var(--diagram-gap) - 6px);
-    width:2px;
-    transform:translateX(-50%);
-    background:var(--quiet);
-    pointer-events:none;
-  }
-  .step-pointer::after {
-    content:"";
-    position:absolute;
-    left:50%;
-    bottom:0;
-    width:9px;
-    height:9px;
-    border:solid var(--quiet);
-    border-width:0 2px 2px 0;
-    transform:translateX(-50%) rotate(45deg);
-  }
+  .marker :global(.badge) { position:absolute; right:-2px; bottom:-2px; background:var(--canvas); border-radius:50%; stroke-width:3; }
   .marker { box-shadow:0 0 0 6px var(--canvas); position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
   .steps [aria-current] { color:var(--ink); font-weight:560; }
   .steps [aria-current="step"] .marker { border:2px solid #fc6701; background:var(--signal); color:var(--canvas); }
@@ -135,8 +141,7 @@
   .dock {
     position:relative;
     isolation:isolate;
-    --track-length:calc(100% - (var(--first-width) + var(--last-width)) / 2);
-    --anchor:calc(var(--first-width) / 2 + var(--position) * var(--track-length));
+    --anchor:calc(var(--position) * 100%);
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
     gap:20px;
@@ -162,6 +167,10 @@
     background:var(--signal);
   }
   @media (max-width:540px) {
+    .setup-panel { --marker:32px; }
+    .journey, .dock { margin-inline:0; }
+    .dock::after { left:50%; }
+    .steps li { font-size:.76rem; padding-inline:2px; text-wrap:balance; }
     .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:16px 4px; }
 
     .dock :global(.primary) { width:100%; }
