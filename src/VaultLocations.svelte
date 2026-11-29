@@ -42,8 +42,7 @@
   figure {
     margin:0;
     padding:clamp(16px,3vw,24px) 0;
-    background:color-mix(in srgb,var(--canvas) 90%,black);
-    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rule) 20%,transparent);
+    background:radial-gradient(ellipse at center, rgb(255 255 255 / 3%), transparent 72%);
   }
   figcaption h2 { padding-inline:14px; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
 
@@ -51,7 +50,7 @@
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
     grid-template-rows:auto auto;
-    row-gap:8px;
+    row-gap:5px;
     margin:24px 0 0;
     --device-inset:14px;
   }
@@ -73,10 +72,8 @@
   }
   .copy {
     display:grid;
-    align-items:center;
-    padding:12px;
-    background:var(--surface);
-    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rule) 55%,transparent);
+    place-items:center;
+    padding-block:6px;
   }
   .sync {
     grid-column:2;

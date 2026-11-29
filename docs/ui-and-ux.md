@@ -1,13 +1,13 @@
 # Nook UI and UX
 
-Lead with **One vault across your devices** and the device–cloud illustration. Place the progress stepper below the illustration, then the current setup action in its own panel. Show the linked-device count once the first device is set up.
+Lead with **One vault across your devices** and the device–cloud illustration. Place the progress stepper below the illustration, then the current setup action in a full-width action area. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
-- Group the vault title and architecture illustration on one inset surface throughout setup. Use the same named vault row and **Offline copy** caption on both devices. Pair each device label with a small pictogram. Center a small cloud pictogram labeled **Your cloud** on the two-way sync line throughout setup. Use provider branding in the storage picker.
-- Start setup below the illustration with the numbered steps. Leave clear space between the diagram and the borderless stepper. Use one downward arrow from the diagram’s lower edge to the current step. Remove it when all devices have joined. Run the tick marks across the width of the diagram, with a small gap around each step marker. Use a full-width action panel with its notch aligned to the active marker. Keep the vault visible beside the controls. Name the stage in the stepper and use the action verb on the button. Show the provider choices as soon as local setup finishes.
+- Group the vault title and architecture illustration with whitespace and a soft tonal shift. Keep the vault rows unboxed. Use the same named vault row and **Offline copy** caption on both devices. Pair each device label with a small pictogram. Center a small cloud pictogram labeled **Your cloud** on the two-way sync line throughout setup. Use provider branding in the storage picker.
+- Start setup below the illustration with the numbered steps. Leave clear space between the diagram and the borderless stepper. Use one downward arrow from the diagram’s lower edge to the current step. Remove it when all devices have joined. Run the tick marks across the width of the diagram, with a small gap around each step marker. Start the action area with one divider. Align its short bright segment to the active marker. Keep the vault visible beside the controls. Name the stage in the stepper and use the action verb on the button. Show the provider choices as soon as local setup finishes.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 

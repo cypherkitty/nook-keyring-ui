@@ -58,7 +58,6 @@
 <style>
   .invitation { grid-column:1 / -1; min-width:0; }
   header { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--rule); padding-bottom:8px; }
-  header :global(.back-step) { border-color:transparent; padding-inline:0 6px; }
   .identity { display:flex; align-items:center; gap:6px; color:var(--quiet); font-size:.82rem; overflow-wrap:anywhere; }
   .identity :global(svg) { flex:none; }
   .scan { display:flex; gap:clamp(16px,3vw,30px); align-items:center; padding-top:20px; }
