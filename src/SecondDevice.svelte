@@ -34,7 +34,6 @@
   <div class="screen">
     <h1 id="second-device-title" tabindex="-1">{device || (found ? "Keyring found" : "Join from another device")}</h1>
     {#if device}
-      <p>This phone keeps its own copy, even if the first device is lost.</p>
       <VaultCopy {vault} caption="Available offline on this phone" />
       <div class="source"><Cloud size={15} aria-hidden="true"/>{account}</div>
     {:else if found}
@@ -47,7 +46,7 @@
         <Button class="action" type="submit">Join this keyring</Button>
       </form>
     {:else if account}
-      <p>Connect <strong>{account}</strong> to find the vault for this device.</p>
+      <p>Use <strong>{account}</strong> to find your vault.</p>
       <form onsubmit={connect}>
         <label for="phone-account">Demo storage account</label>
         <select class="setup-input" id="phone-account" bind:value={selection} required>
@@ -66,7 +65,7 @@
 <style>
   .receiver { max-width:500px; margin:auto; }
   .back { display:inline-block; color:var(--signal); padding:8px 0; font-size:.85rem; margin-bottom:10px; }
-  .screen { background:var(--surface); color:var(--ink); padding:clamp(20px,4vw,32px); border:1px solid var(--rule); border-top:3px solid var(--signal); }
+  .screen { background:var(--surface); color:var(--ink); padding:clamp(20px,4vw,32px); border:1px solid var(--rule); border-radius:12px; }
   h1 { font-size:1.65rem; font-weight:580; letter-spacing:-.045em; overflow-wrap:anywhere; }
   p { color:var(--quiet); font-size:.9rem; line-height:1.45; margin:6px 0 20px; overflow-wrap:anywhere; }
   .screen :global(.vault-file) { margin-top:12px; padding:13px 0; border-block:1px solid var(--rule); }

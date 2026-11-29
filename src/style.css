@@ -1,22 +1,22 @@
 :root {
-  --canvas: #161719;
-  --surface: #212225;
-  --ink: #f3f1ec;
-  --quiet: #bbb9b4;
+  --canvas: #f0f2f6;
+  --surface: #fff;
+  --ink: #19263d;
+  --quiet: #526076;
   --dim: #9b9b99;
-  --rule: #3e4043;
-  --signal: #ff9c62;
-  --warm: #ffb58a;
+  --rule: #ced5df;
+  --signal: #293fa4;
+  --warm: #344bb1;
   --success: #7cd39a;
   --background: var(--canvas);
   --foreground: var(--ink);
   --popover: var(--surface);
   --popover-foreground: var(--ink);
   --primary: var(--signal);
-  --primary-foreground: #25180f;
-  --muted: #352c28;
+  --primary-foreground: #fff;
+  --muted: #e8edff;
   --muted-foreground: var(--quiet);
-  --input: #767777;
+  --input: #8492a9;
   --border: var(--rule);
   --ring: var(--warm);
   --radius: 4px;
@@ -24,7 +24,7 @@
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --gutter: clamp(18px, 4.4vw, 78px);
-  color-scheme: dark;
+  color-scheme: light;
   font-family: var(--sans);
   font-synthesis: none;
 }
@@ -45,7 +45,7 @@ input:focus-visible {
   outline-offset: 3px;
 }
 .masthead {
-  background: #1c1d1f; color:var(--ink); border-bottom: 1px solid #3e4043;
+  background: #fff; color:var(--ink); border-bottom: 1px solid #ced5df;
 }
 .header-inner {
   min-height: 61px;
@@ -75,7 +75,7 @@ input:focus-visible {
   height: 23px;
 }
 .brand-purpose {
-  --quiet:#bbb9b4; --rule:#3e4043;
+  --quiet:#526076; --rule:#ced5df;
   padding-left: 17px;
   border-left: 1px solid var(--rule);
   font-size: 0.88rem;
@@ -119,14 +119,14 @@ input:focus-visible {
   border: 1px solid var(--signal);
   border-radius: 4px;
   background: var(--signal);
-  color: #25180f;
+  color: #fff;
   font: 640 0.94rem/1.35 var(--sans);
   letter-spacing: -0.012em;
 }
 .action:hover {
-  color: #25180f;
-  background: #ffb07f;
-  border-color: #ffb07f;
+  color: #fff;
+  background: #1c308b;
+  border-color: #1c308b;
 }
 .setup-dialog {
   display: grid;
@@ -186,10 +186,10 @@ input:focus-visible {
 
 
 .header-actions { display: flex; align-items: center; gap: 14px; }
-.header-actions { --quiet:#bbb9b4; }
+.header-actions { --quiet:#526076; }
 .utility-button { color: var(--quiet); font-size: .875rem; }
 .utility-button { width: 36px; height: 36px; }
-.utility-button:hover, .workspace-options button:hover { background: #323235; color: var(--ink); }
+.utility-button:hover, .workspace-options button:hover { background: #e5eaf4; color: var(--ink); }
 .workspace-options {
   position: fixed; inset: 52px max(var(--gutter), calc((100vw - 1040px) / 2)) auto auto;
   margin: 0; padding: 4px; border: 1px solid var(--rule);
