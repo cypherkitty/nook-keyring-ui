@@ -6,8 +6,17 @@ Nook is a local-first password manager. You build a personal cluster of your own
 
 - **Device keys.** Each device generates its own key pair. The device keeps its private key and contributes its public key to your keyring.
 - **Keyring.** This is your Nook account. It contains the list of public keys for all devices in your cluster. When you add a phone to a cluster that already has your laptop, the keyring lists both devices’ public keys.
-- **Vaults.** A vault holds your passwords. Each linked device keeps an encrypted copy it can open offline. If you lose your laptop, the phone still has its copy.
+- **Vaults.** Each vault is an encrypted YAML file. Each linked device keeps a copy it can open offline. If you lose your laptop, the phone still has its copy.
 - **Shared storage.** You can start a vault locally. To add another device, connect cloud storage you control, such as Dropbox, Google Drive or iCloud Drive. It stores your keyring and encrypted vaults so your devices can sync.
+
+## Vault file format
+
+The YAML file contains two kinds of data.
+
+1. **An encrypted copy of the data encryption key (DEK) for each keyring member.** Each copy contains the same vault DEK encrypted with that device’s public key.
+2. **Encrypted password records.** The vault’s DEK encrypts the password records. All members use the same encrypted records.
+
+To open its local vault, a device uses its private key to decrypt its copy of the DEK, then uses the DEK to decrypt the records.
 
 ## Storage and sync
 

@@ -1,6 +1,6 @@
 # Nook local keyring
 
-Nook is a local-first password manager built around your personal cluster of devices. Each device generates its own key pair. Your **keyring** is your Nook account and lists the public keys of the devices you’ve added. Your **vaults** hold your passwords. The app opens directly on the keyring and restores the saved setup stage on return.
+Nook is a local-first password manager built around your personal cluster of devices. Each device generates its own key pair. Your **keyring** is your Nook account and lists the public keys of the devices you’ve added. Each **vault** is an encrypted YAML file containing password records encrypted with a data encryption key (DEK) and a copy of that DEK encrypted for each member’s public key. The app opens directly on the keyring and restores the saved setup stage on return.
 
 ## Product specification
 
