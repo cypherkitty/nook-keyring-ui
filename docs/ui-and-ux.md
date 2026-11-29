@@ -15,7 +15,7 @@ Lead with **One vault, offline on each device** and the device–cloud illustrat
 
 Use the device name and a familiar device icon. Reserve the keyring metaphor for technical documentation.
 
-1. **Add first device.** “Set up this device” creates the default vault and its first offline copy. Once setup succeeds, the step reads “First device added.”
+1. **Set up my device.** “Set up this device” creates the default vault and its first offline copy. Once setup succeeds, the step reads “Device set up.”
 2. **Add your cloud.** Offer Google Drive and Dropbox. Show the selected provider in setup.
 3. **Generate join link.** Once the link is ready, group back navigation and vault identity in an invitation header. Pair the QR code with the scan instruction, the selected provider and the secondary copy and preview actions. Show the URL for manual copying if clipboard access fails. Generating the link leaves the device count at one.
 
