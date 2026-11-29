@@ -74,6 +74,13 @@
 
   {#if !device}
     <section class="dock" style:--column={activeStep + 1} aria-label="Current setup action">
+      {#if activeStep === 2}
+        <button class="back-step" id="change-account" onclick={edit} aria-label="Back to cloud sync, step 2, to change cloud storage">
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span class="step-number" aria-hidden="true">02</span>
+          Back to cloud sync
+        </button>
+      {/if}
       <VaultCopy {vault} caption={["Create an offline copy here", "Choose where to sync", "Syncs through " + account][activeStep]} />
       <div class="controls">
         {#if !vault}
@@ -92,11 +99,6 @@
           {:else}
             <button class="primary" id="generate-link" onclick={onGenerate}>Generate join link</button>
           {/if}
-          <button class="back-step" id="change-account" onclick={edit} aria-label="Back to cloud sync, step 2, to change cloud storage">
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span class="step-number" aria-hidden="true">02</span>
-            Back to cloud sync
-          </button>
         {/if}
       </div>
     </section>
@@ -181,7 +183,8 @@
     gap:8px;
     width:fit-content;
     min-height:44px;
-    margin:12px 0 0 auto;
+    grid-column:1 / -1;
+    justify-self:start;
     padding:6px 12px;
     border:1px solid var(--rule);
     color:var(--quiet);
@@ -189,9 +192,6 @@
   }
   .back-step:is(:hover,:focus-visible) { border-color:var(--ink); color:var(--ink); }
   .step-number { padding-right:8px; border-right:1px solid var(--rule); font:.75rem var(--mono); }
-  @media (max-width:540px) {
-    .back-step { margin-inline:auto; }
-  }
   .share button { border:1px solid var(--quiet); padding:8px 16px; min-height:44px; font-size:.87rem; }
   .dock label { font-weight:600; font-size:.9rem; }
   .share { display:flex; gap:8px; margin:7px 0; }
