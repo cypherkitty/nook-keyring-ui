@@ -1,21 +1,20 @@
 # Nook product, architecture and design
 
-Nook is a local-first password manager. A **vault** holds a user’s passwords. A **keyring** is the group of the user’s devices that can each open that same vault offline.
+## What is Nook?
 
-## Product model
+Nook is a local-first password manager. You build a personal cluster of your own devices, starting with one device and adding others to share your password vaults.
 
-- **Why group devices?** The keyring answers “Where can I still open my passwords?” If a laptop and phone belong to one keyring, losing the laptop still leaves the phone with its own encrypted copy of the same vault.
-- **What changes membership?** Creating a vault on the laptop adds its first member. Connecting cloud storage gives the vault a sync path. The member count stays at one until the phone joins and gets its own offline copy.
-- **What opens on launch?** A new user sees an empty keyring with the action to create a vault on this device. A returning user sees the same keyring with its saved members and any remaining setup action.
-- **Prototype scope** — one vault and its first two devices. The product model supports more devices.
+- **Device keys.** Each device generates its own key pair. The device keeps its private key and contributes its public key to your keyring.
+- **Keyring.** This is your Nook account. It contains the list of public keys for all devices in your cluster. When you add a phone to a cluster that already has your laptop, the keyring lists both devices’ public keys.
+- **Vaults.** A vault holds your passwords. Each linked device keeps an encrypted copy it can open offline. If you lose your laptop, the phone still has its copy.
+- **Shared storage.** You can start a vault locally. To add another device, connect cloud storage you control, such as Dropbox, Google Drive or iCloud Drive. It stores your keyring and encrypted vaults so your devices can sync.
 
 ## Storage and sync
 
 - **Devices** store the encrypted vault locally. Offline, each opens the last version it received.
-- **The user’s own cloud account** holds the encrypted online sync copy. The user chooses and controls that storage.
 - **Nook’s web host** serves the application files.
 - **Changes flow both ways.** Either device encrypts a change locally and uploads it when online. The other device retrieves it through the same cloud account and updates its own copy.
-- **Open production decisions** include key management, device authorization, revocation and conflict resolution.
+- **Open production decisions** include how to authorize a new device, revoke a device and resolve conflicting vault edits.
 
 ## Two-step setup
 
@@ -37,7 +36,7 @@ Nook is a local-first password manager. A **vault** holds a user’s passwords. 
 ## Prototype implementation
 
 - **Runtime** — static Svelte app on GitHub Pages, using shadcn-svelte controls.
-- **Simulation** — one browser demonstrates both devices. Encryption, password storage, cloud sign-in and cross-device transfer are simulated. The email field identifies the storage account.
+- **Simulation** — one browser demonstrates one vault and its first two devices. Device key generation, encryption, cloud sign-in and cross-device transfer are outside the implemented UI. The email field identifies the storage account.
 - **Setup** — derives the stage from saved fields and handles user actions. [App.svelte](src/App.svelte)
 - **Keyring view** — renders device slots, offline copies and the shared cloud connection. [Keyring.svelte](src/Keyring.svelte)
 - **Persistence** — saves only the vault name, account label and second device name in browser local storage. Each deployment path has its own workspace. [workspace.js](src/workspace.js)
