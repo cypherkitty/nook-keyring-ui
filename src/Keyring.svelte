@@ -40,7 +40,7 @@
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={device ? "Setup complete" : "Device setup"}>
     {#if device}<h2>Setup complete</h2>{/if}
-    <ol class="steps" aria-label="Setup progress">
+    <ol class="steps" aria-label="Setup progress" style:--tick-focus={activeStep === null ? undefined : activeStep * 50 + "%"}>
       {#each steps as step, i}
         {@const done = step.complete && i !== activeStep}
         <li class:done aria-current={i === activeStep ? "step" : undefined}>
@@ -123,15 +123,33 @@
   }
   .setup-panel h2 { margin:0 0 16px; font-size:1.12rem; font-weight:560; }
   .steps {
+    position:relative;
     display:grid;
     grid-template-columns:var(--setup-columns);
+  }
+  .steps::before {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    inset-inline:calc(var(--end-track) / 2);
+    top:calc(var(--marker) / 2 - 7px);
+    height:14px;
     --tick-spacing:8px;
-    --track-width:calc(100% - var(--end-track));
     background:
-      repeating-linear-gradient(90deg,var(--quiet) 0 1px,transparent 1px calc(6 * var(--tick-spacing)))
-        center calc(var(--marker)/2 - 7px) / var(--track-width) 14px no-repeat,
-      repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px var(--tick-spacing))
-        center calc(var(--marker)/2 - 3.5px) / var(--track-width) 7px no-repeat;
+      repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(6 * var(--tick-spacing)))
+        center / 100% 14px no-repeat,
+      repeating-linear-gradient(90deg,var(--signal) 0 1px,transparent 1px var(--tick-spacing))
+        center / 100% 7px no-repeat;
+    opacity:.4;
+  }
+  .steps:has([aria-current="step"])::before {
+    opacity:1;
+    mask-image:linear-gradient(90deg,
+      #0002 calc(var(--tick-focus) - 85%),
+      #0004 calc(var(--tick-focus) - 45%),
+      #000 var(--tick-focus),
+      #0004 calc(var(--tick-focus) + 45%),
+      #0002 calc(var(--tick-focus) + 85%));
   }
   .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
   .step-pointer {
