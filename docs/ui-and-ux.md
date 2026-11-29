@@ -1,6 +1,6 @@
 # Nook UI and UX
 
-Lead with **Each device keeps an offline copy of your vault** and the device–cloud illustration. Put the setup actions directly below. Show the linked-device count once the first device is set up.
+Lead with **One vault on your devices. In sync through your cloud.** and the device–cloud illustration. Put the setup actions directly below. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
@@ -28,7 +28,7 @@ On the receiving device, prompt for the same cloud account. Offer **Save offline
 - **Show the gain before the click.** Pair each action with its outcome. The first makes passwords available offline here. The second gives another device an independent copy. [GOV.UK — Start using a service](https://design-system.service.gov.uk/patterns/start-using-a-service/)
 - **Show progress in place.** List the devices that can open the vault offline. Setting up this device adds the first entry. Generating a join link reveals the handoff. The next entry appears when that device joins. [NN/g — Visibility of System Status](https://www.nngroup.com/articles/visibility-system-status/)
 - **Use familiar labels.** Name the chosen service wherever the owner needs to recognize it. [NN/g — Match Between the System and the Real World](https://www.nngroup.com/articles/match-system-real-world/)
-- **Keep the app compact.** Show a brief handoff after generating the join link. Keep phone mockups and side-by-side previews out of the workspace. Omit hero images, slogans, scenario pickers, topology diagrams and separate settings lists.
+- **Keep the app compact.** Show a brief handoff after generating the join link. Keep phone mockups and side-by-side previews out of the workspace. Omit hero images, promotional taglines, scenario pickers, topology diagrams and separate settings lists.
 
 ## Workspace actions and feedback
 
