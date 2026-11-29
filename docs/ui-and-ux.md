@@ -5,11 +5,11 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 ## Two-step setup
 
 1. **Generate the first device’s key pair.** Nook automatically creates the keyring and local vault in the same setup action.
-   - `ready` · **0 devices** — show both device slots and the vault name field. Offer one action to set up this device.
-   - `local` · **1 device** — show this device as the first keyring member with its named offline copy. Keep the second slot outlined.
+   - On first open · **0 devices** — show both device slots and the vault name field. Offer one action to set up this device.
+   - After creating the keyring · **1 device** — show this device as the first keyring member with its named offline copy. Keep the second slot outlined.
 2. **Link another device through the user’s cloud.**
-   - `cloud` · **1 device** — connecting storage identifies the encrypted sync copy. Prompt the user to open Nook on the second device with the same account.
-   - `linked` · **2 devices** — fill the second slot with the device’s name and its offline copy from the cloud. Both copies carry the same vault name.
+   - After connecting storage · **1 device** — connecting storage identifies the encrypted sync copy. Prompt the user to open Nook on the second device with the same account.
+   - After linking the second device · **2 devices** — fill the second slot with the device’s name and its offline copy from the cloud. Both copies carry the same vault name.
 
 ## Main-screen design
 
@@ -19,11 +19,11 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 - **Use familiar labels.** Say “This device” and “Your cloud account.” Keep provider names out of the UI. [NN/g — Match Between the System and the Real World](https://www.nngroup.com/articles/match-system-real-world/)
 - **Keep the app compact.** Use dark surfaces, square controls and orange action accents. Omit hero images, slogans, scenario pickers, topology diagrams and separate settings lists.
 
-## Interface implementation
+## Workspace actions and feedback
 
-- **Components.** Use Svelte and shadcn-svelte. The keyring view renders device slots, offline copies and the connection to personal cloud storage. [Keyring.svelte](../src/Keyring.svelte)
-- **Workspace actions.** Allow account changes before the second device joins. Ask for confirmation before resetting the workspace. [SetupDialog.svelte](../src/SetupDialog.svelte)
-- **Save failure.** Show **This session only** when setup cannot persist.
+- Let the owner change the cloud account before the second device joins.
+- Ask for confirmation before resetting the workspace.
+- Show **This session only** if setup progress cannot be saved.
 
 ## Checks for setup changes
 
