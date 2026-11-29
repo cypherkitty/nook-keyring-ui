@@ -1,5 +1,4 @@
 <script>
-  import ArrowLeftRight from "@lucide/svelte/icons/arrow-left-right";
   import VaultPictogram from "./VaultPictogram.svelte";
 </script>
 
@@ -10,7 +9,7 @@
 
   <div class="locations">
     {#snippet connector()}
-      <span class="connector" aria-hidden="true"><ArrowLeftRight size={14} /></span>
+      <span class="connector" aria-hidden="true"><VaultPictogram kind="sync" /></span>
     {/snippet}
     {#snippet device(label, kind)}
       <div class="location">
