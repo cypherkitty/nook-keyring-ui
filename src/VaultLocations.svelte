@@ -42,7 +42,6 @@
   figure {
     margin:0;
     padding:clamp(16px,3vw,24px) 0;
-    background:radial-gradient(ellipse at center, rgb(255 255 255 / 3%), transparent 72%);
   }
   figcaption h2 { padding-inline:14px; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
 

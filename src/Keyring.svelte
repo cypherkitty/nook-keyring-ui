@@ -85,8 +85,30 @@
 </article>
 
 <style>
-  .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .workpiece > :global(*) { grid-column:1 / -1; }
+  .workpiece {
+    container-type:inline-size;
+    display:grid;
+    grid-template-columns:minmax(0, min(704px, 100% - 32px));
+    justify-content:center;
+    margin:clamp(24px,6vh,68px) auto;
+  }
+  .workpiece > :global(figure), .dock {
+    position:relative;
+    isolation:isolate;
+  }
+  .workpiece > :global(figure)::after, .dock::after {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset-block:0;
+    left:50%;
+    width:100cqw;
+    transform:translateX(-50%);
+    pointer-events:none;
+  }
+  .workpiece > :global(figure)::after {
+    background:linear-gradient(to bottom, transparent, #222425 18%, #222425 82%, transparent);
+  }
   .setup-panel {
     --marker:44px;
     --diagram-gap:clamp(28px,5vh,44px);
@@ -128,7 +150,6 @@
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
   .dock {
     --anchor:calc((var(--column) - .5) * 100% / 3);
-    position:relative;
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
     gap:20px;
@@ -136,6 +157,10 @@
     margin-top:20px;
     border-top:1px solid var(--rule);
     padding:20px 0 8px;
+  }
+  .dock::after {
+    inset-block:0 -16px;
+    background:linear-gradient(to bottom, #343638, #323436 calc(100% - 24px), transparent);
   }
   .controls { min-width:0; text-align:right; }
   .dock::before {
