@@ -1,6 +1,7 @@
 <script>
   import { tick } from "svelte";
   import Check from "@lucide/svelte/icons/check";
+  import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
   import VaultLocations from "./VaultLocations.svelte";
   import StoragePicker from "./StoragePicker.svelte";
@@ -62,6 +63,9 @@
       {#each steps as step, i}
         {@const done = step.complete && i !== activeStep}
         <li class:done aria-current={i === activeStep ? "step" : undefined}>
+          {#if i === activeStep}
+            <span class="step-pointer" aria-hidden="true"><ArrowDown size={26} strokeWidth={1.4}/></span>
+          {/if}
           {#snippet marker()}
             <span class="marker" aria-hidden="true">{#if done}<Check size={18}/>{:else}0{i + 1}{/if}</span>
           {/snippet}
@@ -104,7 +108,26 @@
 
 <style>
   .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; }
-  .setup-panel { --marker:44px; margin-top:clamp(30px,5vh,44px); }
+  .setup-panel {
+    --marker:44px;
+    --inset:18px;
+    --gap:38px;
+    margin-top:var(--gap);
+    padding:var(--inset) 0 14px;
+    border-radius:14px;
+    background:var(--surface);
+  }
+  .step-pointer {
+    position:absolute;
+    left:50%;
+    bottom:calc(100% + var(--inset));
+    transform:translateX(-50%);
+    height:var(--gap);
+    display:grid;
+    place-items:center;
+    color:var(--quiet);
+    pointer-events:none;
+  }
   .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .steps li { position:relative; min-width:0; text-align:center; color:var(--quiet); }
   .steps li:not(:last-child)::after {
@@ -127,7 +150,7 @@
   .step-action span :global(.lucide-arrow-right) { display:inline; vertical-align:middle; }
   .done .marker { border-color:var(--quiet); color:var(--ink); }
   .membership { margin-top:16px; text-align:center; color:var(--quiet); font:.72rem var(--mono); }
-  .dock { margin:14px auto 0; max-width:460px; text-align:center; }
+  .dock { margin:14px auto 0; width:min(calc(100% - 24px),460px); text-align:center; }
   .dock:empty { display:none; }
   .change { margin-top:12px; }
   .share button { border:1px solid var(--quiet); border-radius:30px; padding:8px 16px; min-height:44px; font-size:.87rem; }
