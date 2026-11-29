@@ -8,7 +8,7 @@
 </script>
 
 <figure>
-  <figcaption><h2>Open the same vault offline on either device</h2></figcaption>
+  <figcaption><h2>Each device keeps an offline copy of your vault</h2></figcaption>
   <ul aria-label="Vault locations">
     {#snippet copy(index, name, Icon, ready, caption, connection = null)}
       <li class:ready aria-current={activeStep === index ? "step" : undefined}>
@@ -37,7 +37,7 @@
 
 <style>
   figure { margin:0; border-bottom:1px solid var(--rule); padding-bottom:4px; }
-  figcaption { max-width:24ch; margin:0 auto; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
+  figcaption h2 { max-width:25ch; margin-inline:auto; text-align:center; text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
   ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:clamp(24px,5vh,46px) 0 18px; }
   li[aria-current] .symbol { color:var(--signal); border-color:var(--signal); }
   li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; padding:0 5px; text-align:center; }

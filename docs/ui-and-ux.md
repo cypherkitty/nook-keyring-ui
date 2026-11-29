@@ -1,6 +1,6 @@
 # Nook UI and UX
 
-Lead with **Open the same vault offline on either device** and the device–cloud illustration. Put the setup actions directly below. Show the linked-device count once the first device is set up.
+Lead with **Each device keeps an offline copy of your vault** and the device–cloud illustration. Put the setup actions directly below. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
