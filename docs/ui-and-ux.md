@@ -6,9 +6,8 @@ Lead with **One vault on your devices. In sync through your cloud.** and the dev
 
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
-- Show the purpose before the steps. Group the two offline copies under one vault and place an equally prominent cloud icon between the devices. Label it **Encrypted sync** and fill its file mark when storage is connected. Use a dashed file mark for a future copy and a filled mark with **Available offline** once the device joins. Keep setup actions in the stepper area.
-- Center each circular setup control beneath its diagram location. Use one continuous, subtle background behind the current location and its step. Reserve connecting lines for device-to-cloud sync. Use a filled numbered circle for the next action and a check for completion. Return focus to the cloud when changing providers.
-- Connect each device icon to the cloud with a two-way arrow. Use a dashed line for a future connection. Fill in the first line when cloud storage is connected and the second when the invited device joins.
+- Keep the architecture illustration stable throughout setup. Label each device’s offline copy and use two-way arrows to show encrypted sync through the owner’s cloud.
+- Give setup its own panel below the illustration. Show the current action, completed steps, chosen provider and linked-device count there.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 
@@ -17,10 +16,10 @@ Lead with **One vault on your devices. In sync through your cloud.** and the dev
 Use the device name and a familiar device icon. Reserve the keyring metaphor for technical documentation.
 
 1. **Set up this device.** Create the default vault and show the device’s offline copy.
-2. **Add your cloud.** Offer Google Drive and Dropbox. Show the selected provider beside the encrypted sync copy.
+2. **Add your cloud.** Offer Google Drive and Dropbox. Show the selected provider in setup.
 3. **Generate join link.** Show a link to copy and open on the other device. Generating the link leaves the device count at one.
 
-On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Show the joined device’s name and offline copy in the vault overview.
+On the receiving device, prompt for the same cloud account. Offer **Save offline copy** once the vault is found. Show the joined device’s name in the setup result.
 
 ## Main-screen design
 

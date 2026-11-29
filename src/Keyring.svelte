@@ -13,8 +13,8 @@
   const activeStep = $derived(device ? null : editing ? 1 : account ? 2 : vault ? 1 : 0);
   const steps = $derived([
     { label: vault ? "Device set up" : "Set up this device", complete: !!vault, id: "set-up-device", run: onSetup },
-    { label: account && !editing ? "Cloud connected" : "Add your cloud", complete: !!account, id: "connect-storage", run: edit },
-    { label: device ? "Device joined" : invite ? "Open join link" : "Generate join link", complete: !!device, id: "generate-link", run: onGenerate }
+    { label: account && !editing ? account : "Add your cloud", complete: !!account, id: "connect-storage", run: edit },
+    { label: device ? device + " joined" : invite ? "Open join link" : "Generate join link", complete: !!device, id: "generate-link", run: onGenerate }
   ]);
   const url = $derived(invite ? new URL("#join/" + invite, location.href).href : "");
   async function copyLink() {
@@ -54,9 +54,13 @@
 </script>
 
 <article class="workpiece" aria-labelledby="vault-identity">
-  <VaultLocations {vault} {account} {device} {invite} {activeStep} />
+  <VaultLocations />
 
-  <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label="Device setup">
+  <section class="setup-panel" id="location-cloud" tabindex="-1" aria-labelledby="setup-title">
+    <header class="panel-heading">
+      <h2 id="setup-title">{device ? "Setup complete" : "Vault setup"}</h2>
+      {#if vault}<span class="membership" role="status">{count} {count === 1 ? "device" : "devices"} linked</span>{/if}
+    </header>
     <ol class="steps" aria-label="Setup progress">
       {#each steps as step, i}
         {@const done = step.complete && i !== activeStep}
@@ -98,23 +102,24 @@
       {/if}
     </div>
   </section>
-  {#if vault}<p class="membership" role="status">{count} {count === 1 ? "device" : "devices"} linked</p>{/if}
 </article>
 
 <style>
-  .workpiece { --setup-highlight:color-mix(in srgb,var(--ink) 5%,var(--canvas)); width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; }
-  .setup-panel { --marker:44px; }
+  .workpiece { width:min(calc(100% - 32px),704px); margin:clamp(24px,6vh,68px) auto; }
+  .setup-panel { --marker:30px; margin-top:clamp(30px,5vh,50px); padding:16px; border-radius:14px; border:1px solid var(--rule); background:var(--surface); }
+  .panel-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+  .panel-heading h2 { font-size:.98rem; font-weight:550; }
   .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .steps li { min-width:0; text-align:center; color:var(--quiet); padding-top:14px; }
-  .step-action,.step-state { display:flex; flex-direction:column; align-items:center; gap:9px; width:100%; padding:0 4px 10px; font-size:.86rem; line-height:1.35; }
+  .step-action,.step-state { display:flex; flex-direction:column; align-items:center; gap:9px; width:100%; padding:0 4px 6px; overflow-wrap:anywhere; font-size:.86rem; line-height:1.35; }
   .marker { position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
-  .steps [aria-current] { color:var(--ink); background:var(--setup-highlight); border-radius:0 0 14px 14px; }
+  .steps [aria-current] { color:var(--ink);  }
   .steps [aria-current] .marker { border:1.5px solid var(--ink); }
   .step-action .marker { color:var(--canvas); background:var(--signal); }
   .step-action:hover .marker { background:white; }
   .step-action span :global(.lucide-arrow-right) { display:inline; vertical-align:middle; }
   .done .marker { border-color:var(--quiet); color:var(--ink); }
-  .membership { text-align:center; margin-top:18px; color:var(--quiet); font:.72rem var(--mono); }
+  .membership { color:var(--quiet); font:.72rem var(--mono); }
   .dock { margin:14px auto 0; max-width:460px; text-align:center; }
   .dock:empty { display:none; }
   .change { margin-top:12px; }
