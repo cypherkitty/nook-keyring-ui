@@ -54,17 +54,19 @@
     margin:0;
     padding:clamp(16px,3vw,24px) 0;
   }
-  figcaption { margin-inline:var(--laptop-inset) var(--phone-inset); }
-  .caption-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  figcaption { width:fit-content; max-width:100%; margin-inline:auto; }
+  .caption-header { display:flex; align-items:center; gap:clamp(12px, 3vw, 24px); }
   h2 { text-wrap:balance; font-size:clamp(1.6rem,4.1vw,2.7rem); font-weight:440; letter-spacing:-.052em; line-height:1.08; }
   button {
     display:inline-flex;
     flex:none;
     align-items:center;
-    gap:8px;
+    gap:10px;
     min-height:44px;
-    padding-inline:3px;
-    color:var(--quiet);
+    padding:8px 14px;
+    border:1px solid var(--rule);
+    background:var(--surface);
+    color:var(--ink);
     font-size:.84rem;
     font-weight:500;
   }
@@ -77,11 +79,8 @@
     transform:translateY(-2px) rotate(45deg);
   }
   button[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg); }
-  button:hover, button:focus-visible { color:var(--ink); }
-  .explanation { max-width:46ch; margin-block:16px 24px; color:var(--quiet); }
-  @media (max-width:540px) {
-    figcaption { margin-inline:0; }
-  }
+  button[aria-expanded="true"], button:hover, button:focus-visible { border-color:var(--quiet); background:var(--muted); }
+  .explanation { contain:inline-size; max-width:46ch; margin-block:16px 24px; color:var(--quiet); }
   .intro {
     color:var(--ink);
     font-size:1.06rem;

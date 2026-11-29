@@ -1,6 +1,6 @@
 # Nook UI and UX
 
-Lead with **Keys, not accounts.** and the device–cloud illustration. Place **How Nook works** at the right end of the headline row. Expand its description below, aligned with the headline’s left edge. Keep the introduction, divider and three icon-led lines together. Place the progress stepper below the illustration, then the current setup action in an action area spanning the two vaults. Show the linked-device count once the first device is set up.
+Lead with **Keys, not accounts.** and the device–cloud illustration. Center the headline and its outlined **How Nook works** button together, with the button immediately to the right. Expand its description below, aligned with the headline’s left edge. Keep the introduction, divider and three icon-led lines together. Place the progress stepper below the illustration, then the current setup action in an action area spanning the two vaults. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
