@@ -8,7 +8,8 @@ Each device generates its own key pair. A **keyring** is a Nook account. It list
 
 ## Documentation
 
-- [Product, architecture and design](docs/product-and-architecture.md)
+- [Product and architecture](docs/product-and-architecture.md)
+- [UI and UX](docs/ui-and-ux.md)
 - [GitHub Pages deployments and PR previews](docs/github-pages.md)
 
 The prototype demonstrates setup in one browser and saves its progress locally. [Open the live prototype](https://cypherkitty.github.io/nook-keyring-ui/)
