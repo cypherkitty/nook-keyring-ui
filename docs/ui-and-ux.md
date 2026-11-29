@@ -4,7 +4,9 @@ Open directly on the keyring. Keep it visible as the first vault is created and 
 
 ## Minimal UI text
 
-- Let placement and state carry the meaning. Put **Set up this device** beside the laptop icon under **Devices with offline access**. On success, show **This device** in that same spot with a checkmark and **Offline copy**.
+**Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
+
+- Put **Set up this device** beside the laptop icon under **Devices with offline access**. On success, show **This device** in that same spot with a checkmark and **Offline copy**.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 
