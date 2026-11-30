@@ -5,12 +5,19 @@
 
   let { current, completed, receiving = false, heading = "", action, footer } = $props();
   const groups = $derived([
-    { label: receiving ? "My other device" : "My device", start: 1, labels: ["Set up", "Add cloud", "Create link"] },
-    { label: receiving ? "My device" : "My other device", start: 4, labels: ["Set up", "Join vault"] }
+    { label: receiving ? "My other device" : "My device", start: 1, column: 0, span: 2, labels: ["Set up", "Add cloud", "Create link"] },
+    { label: receiving ? "My device" : "My other device", start: 4, column: 2, span: 1, labels: ["Set up", "Join vault"] }
   ]);
+  const centers = $derived(groups.flatMap(group => group.labels.map((_, index) =>
+    (group.column + group.span * (index + 0.5) / group.labels.length) / 3
+  )));
+  const position = $derived(current == null ? undefined : centers[current - 1]);
+  const first = $derived(centers[0]);
+  const last = $derived(centers[centers.length - 1]);
 </script>
 
-<article class="workpiece" class:receiving aria-labelledby="vault-identity">
+<article class="workpiece" class:receiving aria-labelledby="vault-identity"
+  style:--step-position={position === undefined ? undefined : position * 100 + "%"}>
   <VaultLocations {receiving} />
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
@@ -18,15 +25,15 @@
     <div class="progress" class:active={current != null}>
       {#if current}
         <div class="step-pointer" aria-hidden="true"
-          data-source={current === 2 || current === 5 ? "cloud" : "device"}
-          style:--step-position={(current - 0.5) / 5}>
+          data-source={current === 2 || current === 5 ? "cloud" : "device"}>
           <span class="pointer-tip"></span>
         </div>
       {/if}
       <div class="journey" aria-label="Setup progress" role="group"
-        style:--tick-focus={current ? (current - 1) * 25 + "%" : undefined}>
+        style:--first-marker={first * 100 + "%"} style:--last-marker={last * 100 + "%"}
+        style:--tick-focus={position === undefined ? undefined : (position - first) / (last - first) * 100 + "%"}>
         {#each groups as group}
-          <div class="phase" style:--count={group.labels.length}>
+          <div class="phase" style:--span={group.span} style:--count={group.labels.length}>
             <h3 class:current-group={current >= group.start && current < group.start + group.labels.length}>
               <VaultPictogram compact />{group.label}
             </h3>
@@ -50,7 +57,7 @@
   </section>
 
   {#if action}
-    <section class="dock" data-anchored={current !== null ? "" : undefined} style:--position={current === null ? undefined : (current - 0.5) / 5} aria-label="Current setup action">
+    <section class="dock" data-anchored={current !== null ? "" : undefined} aria-label="Current setup action">
       {@render action()}
     </section>
   {/if}
@@ -59,14 +66,11 @@
 
 <style>
   .workpiece {
-    --end-track:clamp(92px,20vw,132px);
-    --dot-pitch:min(3.5px,calc(var(--end-track) / 35));
+    --dot-pitch:clamp(2.6px,.7vw,3.5px);
     --first-width:calc(13 * var(--dot-pitch));
     /* Two device boxes, five columns of dots and two two-column gaps. */
     --last-width:calc(2 * var(--first-width) + 9 * var(--dot-pitch));
-    --first-inset:calc((var(--end-track) - var(--first-width)) / 2);
-    --last-inset:calc((var(--end-track) - var(--last-width)) / 2);
-    --setup-columns:var(--end-track) minmax(0,1fr) var(--end-track);
+    --setup-columns:repeat(3,minmax(0,1fr));
     container-type:inline-size;
     display:grid;
     grid-template-columns:minmax(0, min(704px, 100% - 32px));
@@ -78,15 +82,13 @@
     position:absolute;
     z-index:-1;
     inset-block:0;
-    left:calc(50% + (var(--last-inset) - var(--first-inset)) / 2);
+    left:50%;
     width:100cqw;
     transform:translateX(-50%);
     pointer-events:none;
   }
   .setup-panel {
     --marker:44px;
-    --rail-left:var(--first-inset);
-    --rail-right:var(--last-inset);
   }
   .receiving {
     --last-width:calc(17 * var(--dot-pitch));
@@ -100,20 +102,19 @@
   .progress.active { --step-gap:clamp(34px,5vh,46px); }
   .step-pointer {
     --source:50%;
-    --target:calc(var(--rail-left) + (100% - var(--rail-left) - var(--rail-right)) * var(--step-position));
     position:absolute;
     inset:var(--group-height) 0 auto;
     height:calc(var(--step-gap) - 6px);
     color:var(--quiet);
     pointer-events:none;
   }
-  .step-pointer[data-source="device"] { --source:calc(var(--end-track) / 2); }
-  .receiving .step-pointer[data-source="cloud"] { --source:calc(100% - var(--end-track) / 2); }
+  .step-pointer[data-source="device"] { --source:calc(100% / 6); }
+  .receiving .step-pointer[data-source="cloud"] { --source:calc(100% * 5 / 6); }
   .step-pointer::before, .step-pointer::after, .pointer-tip { position:absolute; }
   .step-pointer::before, .step-pointer::after { content:""; }
   .step-pointer::before { left:var(--source); top:0; bottom:50%; border-left:2px solid; }
-  .step-pointer::after { left:min(var(--source), var(--target)); right:calc(100% - max(var(--source), var(--target))); top:50%; border-top:2px solid; }
-  .pointer-tip { left:var(--target); top:50%; bottom:0; border-left:2px solid; }
+  .step-pointer::after { left:min(var(--source), var(--step-position)); right:calc(100% - max(var(--source), var(--step-position))); top:50%; border-top:2px solid; }
+  .pointer-tip { left:var(--step-position); top:50%; bottom:0; border-left:2px solid; }
   .pointer-tip::after {
     content:""; position:absolute; left:-1px; bottom:0; width:8px; height:8px;
     border:solid currentColor; border-width:0 2px 2px 0; transform:translateX(-50%) rotate(45deg);
@@ -121,10 +122,9 @@
   .journey {
     position:relative;
     display:grid;
-    grid-template-columns:minmax(0,3fr) minmax(0,2fr);
-    margin-inline:var(--rail-left) var(--rail-right);
+    grid-template-columns:var(--setup-columns);
   }
-  .phase { min-width:0; display:grid; grid-template-rows:var(--group-height) auto; row-gap:var(--step-gap); }
+  .phase { grid-column:span var(--span); min-width:0; display:grid; grid-template-rows:var(--group-height) auto; row-gap:var(--step-gap); }
   .phase h3 {
     display:flex;
     align-items:center;
@@ -143,7 +143,7 @@
     content:"";
     position:absolute;
     pointer-events:none;
-    inset-inline:10%;
+    inset-inline:var(--first-marker) calc(100% - var(--last-marker));
     top:calc(var(--group-height) + var(--step-gap) + var(--marker) / 2 - 7px);
     height:14px;
     --tick-spacing:8px;
@@ -173,13 +173,11 @@
   .dock {
     position:relative;
     isolation:isolate;
-    --anchor:calc(var(--position) * 100%);
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
     gap:20px;
     align-items:center;
     margin-top:20px;
-    margin-inline:var(--first-inset) var(--last-inset);
     border-top:1px solid var(--rule);
     padding:20px 0 8px;
   }
@@ -191,7 +189,7 @@
   .dock[data-anchored]::before {
     content:"";
     position:absolute;
-    left:var(--anchor);
+    left:var(--step-position);
     top:-1px;
     transform:translateX(-50%);
     width:40px;
@@ -199,15 +197,14 @@
     background:var(--signal);
   }
   @media (max-width:540px) {
-    .setup-panel { --marker:32px; --rail-left:0px; --rail-right:0px; }
-    .journey, .dock { margin-inline:0; }
-    .dock::after { left:50%; }
+    .setup-panel { --marker:32px; }
     .steps li { font-size:.76rem; padding-inline:2px; text-wrap:balance; }
     .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:16px 4px; }
 
     .dock :global(.primary) { width:100%; }
   }
-  @media (max-width:360px) {
+  @media (max-width:420px) {
+    .phase h3 { margin-inline:2px; font-size:.75rem; text-align:center; line-height:1.15; }
     .phase h3 :global(svg) { display:none; }
   }
   .dock :global(.primary) { min-height:44px; padding:10px 20px; background:var(--signal); color:var(--canvas); font-weight:600; }
