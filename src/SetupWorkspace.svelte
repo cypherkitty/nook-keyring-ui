@@ -5,10 +5,10 @@
   import VaultLocations from "./VaultLocations.svelte";
 
   let { current, completed, receiving = false, heading = "", action, footer } = $props();
-  const groups = [
-    { label: "Inviting device", icon: Laptop, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
-    { label: "Joining device", icon: Smartphone, start: 4, labels: ["Set up", "Join vault"] }
-  ];
+  const groups = $derived([
+    { label: receiving ? "My other device" : "My device", icon: Laptop, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
+    { label: receiving ? "My device" : "My other device", icon: Smartphone, start: 4, labels: ["Set up", "Join vault"] }
+  ]);
 </script>
 
 <article class="workpiece" class:receiving aria-labelledby="vault-identity">
@@ -16,35 +16,37 @@
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
-    {#if current}
-      <div class="step-pointer" aria-hidden="true"
-        data-source={current === 2 || current === 5 ? "cloud" : "device"}
-        style:--step-position={(current - 0.5) / 5}>
-        <span class="pointer-tip"></span>
-      </div>
-    {/if}
-    <div class="journey" aria-label="Setup progress" role="group"
-      style:--tick-focus={current ? (current - 1) * 25 + "%" : undefined}>
-      {#each groups as group}
-        <div class="phase" style:--count={group.labels.length}>
-          <h3 class:current-group={current >= group.start && current < group.start + group.labels.length}>
-            <group.icon size={15} aria-hidden="true" />{group.label}
-          </h3>
-          <ol class="steps" start={group.start} aria-label={group.label}>
-            {#each group.labels as label, i}
-              {@const number = group.start + i}
-              <li aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
-                <span class="marker">
-                  <span class="sr-only">Step </span>0{number}
-                  {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
-                </span>
-                <span>{label}</span>
-                {#if number <= completed}<span class="sr-only">Complete</span>{/if}
-              </li>
-            {/each}
-          </ol>
+    <div class="progress" class:active={current != null}>
+      {#if current}
+        <div class="step-pointer" aria-hidden="true"
+          data-source={current === 2 || current === 5 ? "cloud" : "device"}
+          style:--step-position={(current - 0.5) / 5}>
+          <span class="pointer-tip"></span>
         </div>
-      {/each}
+      {/if}
+      <div class="journey" aria-label="Setup progress" role="group"
+        style:--tick-focus={current ? (current - 1) * 25 + "%" : undefined}>
+        {#each groups as group}
+          <div class="phase" style:--count={group.labels.length}>
+            <h3 class:current-group={current >= group.start && current < group.start + group.labels.length}>
+              <group.icon size={15} aria-hidden="true" />{group.label}
+            </h3>
+            <ol class="steps" start={group.start} aria-label={group.label}>
+              {#each group.labels as label, i}
+                {@const number = group.start + i}
+                <li aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
+                  <span class="marker">
+                    <span class="sr-only">Step </span>0{number}
+                    {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
+                  </span>
+                  <span>{label}</span>
+                  {#if number <= completed}<span class="sr-only">Complete</span>{/if}
+                </li>
+              {/each}
+            </ol>
+          </div>
+        {/each}
+      </div>
     </div>
   </section>
 
@@ -92,12 +94,18 @@
     --last-width:calc(17 * var(--dot-pitch));
   }
   .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
+  .progress {
+    position:relative;
+    --group-height:30px;
+    --step-gap:12px;
+  }
+  .progress.active { --step-gap:clamp(34px,5vh,46px); }
   .step-pointer {
     --source:50%;
     --target:calc(var(--rail-left) + (100% - var(--rail-left) - var(--rail-right)) * var(--step-position));
-    position:relative;
-    height:clamp(28px,5vh,40px);
-    margin-bottom:6px;
+    position:absolute;
+    inset:var(--group-height) 0 auto;
+    height:calc(var(--step-gap) - 6px);
     color:var(--quiet);
     pointer-events:none;
   }
@@ -113,34 +121,32 @@
     border:solid currentColor; border-width:0 2px 2px 0; transform:translateX(-50%) rotate(45deg);
   }
   .journey {
-    --group-height:32px;
     position:relative;
     display:grid;
     grid-template-columns:minmax(0,3fr) minmax(0,2fr);
     margin-inline:var(--rail-left) var(--rail-right);
   }
-  .phase { min-width:0; display:grid; grid-template-rows:1fr auto; }
+  .phase { min-width:0; display:grid; grid-template-rows:var(--group-height) auto; row-gap:var(--step-gap); }
   .phase h3 {
     display:flex;
     align-items:center;
     justify-content:center;
     gap:6px;
     height:var(--group-height);
-    grid-row:2;
-    margin:10px 4px 0;
-    border-top:1px solid var(--rule);
+    margin:0 4px;
+    border-bottom:1px solid var(--rule);
     font-size:.78rem;
     font-weight:500;
     color:var(--dim);
   }
   .phase h3.current-group { color:var(--ink); border-color:var(--quiet); }
-  .steps { grid-row:1; display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
+  .steps { display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
   .journey::before {
     content:"";
     position:absolute;
     pointer-events:none;
     inset-inline:10%;
-    top:calc(var(--marker) / 2 - 7px);
+    top:calc(var(--group-height) + var(--step-gap) + var(--marker) / 2 - 7px);
     height:14px;
     --tick-spacing:8px;
     background:
@@ -202,6 +208,9 @@
     .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:16px 4px; }
 
     .dock :global(.primary) { width:100%; }
+  }
+  @media (max-width:360px) {
+    .phase h3 :global(svg) { display:none; }
   }
   .dock :global(.primary) { min-height:44px; padding:10px 20px; background:var(--signal); color:var(--canvas); font-weight:600; }
 </style>
