@@ -6,7 +6,7 @@
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import VaultPictogram from "./VaultPictogram.svelte";
 
-  let { receiving = false } = $props();
+  let { receiving = false, sourceLabel } = $props();
   let expanded = $state(false);
 </script>
 
@@ -41,7 +41,7 @@
       <span class="connector" aria-hidden="true"><ArrowRightLeft size={24} strokeWidth={2} aria-hidden="true" /></span>
     {/snippet}
     <div class="location">
-      <div class="location-label">{receiving ? "My other device" : "My device"}</div>
+      <div class="location-label">{sourceLabel}</div>
       <div class="symbol"><VaultPictogram /></div>
     </div>
     <div class="location">

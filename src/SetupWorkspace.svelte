@@ -4,8 +4,9 @@
   import VaultLocations from "./VaultLocations.svelte";
 
   let { current, completed, receiving = false, heading = "", action, footer } = $props();
+  const sourceLabel = $derived(receiving ? "Device that created the link" : "My device");
   const groups = $derived([
-    { label: receiving ? "My other device" : "My device", start: 1, column: 0, span: 2, labels: ["Set up", "Add cloud", "Create link"] },
+    { label: sourceLabel, start: 1, column: 0, span: 2, labels: ["Set up", "Add cloud", "Create link"] },
     { label: receiving ? "My device" : "My other device", start: 4, column: 2, span: 1, labels: ["Set up", "Join vault"] }
   ]);
   const centers = $derived(groups.flatMap(group => group.labels.map((_, index) =>
@@ -18,7 +19,7 @@
 
 <article class="workpiece" aria-labelledby="vault-identity"
   style:--step-position={position === undefined ? undefined : position * 100 + "%"}>
-  <VaultLocations {receiving} />
+  <VaultLocations {receiving} {sourceLabel} />
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
