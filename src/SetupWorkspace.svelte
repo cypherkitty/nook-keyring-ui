@@ -1,13 +1,12 @@
 <script>
   import Check from "@lucide/svelte/icons/check";
-  import Laptop from "@lucide/svelte/icons/laptop";
-  import Smartphone from "@lucide/svelte/icons/smartphone";
+  import VaultPictogram from "./VaultPictogram.svelte";
   import VaultLocations from "./VaultLocations.svelte";
 
   let { current, completed, receiving = false, heading = "", action, footer } = $props();
   const groups = $derived([
-    { label: receiving ? "My other device" : "My device", icon: Laptop, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
-    { label: receiving ? "My device" : "My other device", icon: Smartphone, start: 4, labels: ["Set up", "Join vault"] }
+    { label: receiving ? "My other device" : "My device", start: 1, labels: ["Set up", "Add cloud", "Create link"] },
+    { label: receiving ? "My device" : "My other device", start: 4, labels: ["Set up", "Join vault"] }
   ]);
 </script>
 
@@ -29,7 +28,7 @@
         {#each groups as group}
           <div class="phase" style:--count={group.labels.length}>
             <h3 class:current-group={current >= group.start && current < group.start + group.labels.length}>
-              <group.icon size={15} aria-hidden="true" />{group.label}
+              <VaultPictogram compact />{group.label}
             </h3>
             <ol class="steps" start={group.start} aria-label={group.label}>
               {#each group.labels as label, i}
@@ -60,11 +59,11 @@
 
 <style>
   .workpiece {
-    --dot-pitch:clamp(3px,.55vw,3.5px);
-    --first-width:calc(21 * var(--dot-pitch));
-    /* Two 11-column phones, five columns of dots and two two-column gaps. */
-    --last-width:calc(31 * var(--dot-pitch));
     --end-track:clamp(92px,20vw,132px);
+    --dot-pitch:min(3.5px,calc(var(--end-track) / 35));
+    --first-width:calc(13 * var(--dot-pitch));
+    /* Two device boxes, five columns of dots and two two-column gaps. */
+    --last-width:calc(2 * var(--first-width) + 9 * var(--dot-pitch));
     --first-inset:calc((var(--end-track) - var(--first-width)) / 2);
     --last-inset:calc((var(--end-track) - var(--last-width)) / 2);
     --setup-columns:var(--end-track) minmax(0,1fr) var(--end-track);
@@ -90,7 +89,6 @@
     --rail-right:var(--last-inset);
   }
   .receiving {
-    --first-width:calc(11 * var(--dot-pitch));
     --last-width:calc(17 * var(--dot-pitch));
   }
   .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }

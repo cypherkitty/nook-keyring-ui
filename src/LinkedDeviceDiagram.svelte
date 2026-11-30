@@ -4,10 +4,7 @@
 
   let { members } = $props();
   let width = $state(0);
-  const devices = $derived([{ id:"first", name:"My device", kind:"laptop" }, ...members.map(member => ({
-    ...member,
-    kind: /phone|pixel|galaxy/i.test(member.name) ? "phone" : /laptop|macbook|notebook/i.test(member.name) ? "laptop" : "screen"
-  }))]);
+  const devices = $derived([{ id:"first", name:"My device" }, ...members]);
   const columns = $derived(Math.min(devices.length, width >= 570 ? 4 : width >= 400 ? 3 : 2));
   const rows = $derived.by(() => {
     const result = [];
@@ -26,7 +23,7 @@
       <div class="branch" style:--occupied={row.length}>
         {#each row as device (device.id)}
           <div class="endpoint">
-            <div class="portrait"><VaultPictogram kind={device.kind} /></div>
+            <VaultPictogram />
             <span>{device.name}</span>
           </div>
         {/each}
@@ -62,8 +59,7 @@
   }
   .sync::before { content:""; position:absolute; top:50%; width:100%; border-top:1px solid var(--rail); }
   .sync :global(svg) { z-index:1; background:var(--canvas); }
-  .endpoint { display:grid; align-content:start; justify-items:center; min-width:0; padding-inline:3px; }
+  .endpoint { display:grid; align-content:start; justify-items:center; min-width:0; padding-inline:3px; color:var(--signal); }
   .endpoint::before { content:""; height:var(--lead); border-left:1px solid var(--rail); }
-  .portrait { height:calc(17 * var(--dot-pitch)); display:grid; place-items:center; color:var(--signal); }
   .endpoint span { max-width:100%; overflow-wrap:anywhere; margin-top:8px; }
 </style>

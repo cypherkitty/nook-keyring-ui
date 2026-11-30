@@ -13,7 +13,7 @@
   {#if account}
     <LinkedDeviceDiagram {members} />
   {:else if vault}
-    <div class="local"><VaultPictogram kind="laptop" /><span>My device</span></div>
+    <div class="local"><VaultPictogram /><span>My device</span></div>
   {:else}
     <a class="demo-link" href="#vault">Set up my device</a>
   {/if}

@@ -1,7 +1,7 @@
 <script>
   import { tick } from "svelte";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
-  import MonitorSmartphone from "@lucide/svelte/icons/monitor-smartphone";
+  import VaultPictogram from "./VaultPictogram.svelte";
   import Plus from "@lucide/svelte/icons/plus";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
   import JoinLinkActions from "./JoinLinkActions.svelte";
@@ -37,7 +37,7 @@
 
 {#snippet deviceLink()}
   <a class="device-link" href="#devices" aria-label={"View my devices, " + count + " linked"}>
-    {#if joinedName}<MonitorSmartphone size={16} aria-hidden="true" />{/if}
+    {#if joinedName}<VaultPictogram compact />{/if}
     <span>{count} {count === 1 ? "device" : "devices"} linked</span>
     {#if !joinedName}<ArrowRight size={16} aria-hidden="true" />{/if}
   </a>

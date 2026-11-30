@@ -42,7 +42,7 @@
     {/snippet}
     <div class="location">
       <div class="location-label">My device</div>
-      <div class="symbol"><VaultPictogram kind={receiving ? "phone" : "laptop"} /></div>
+      <div class="symbol"><VaultPictogram /></div>
     </div>
     {#if receiving}
       <div class="receiver-sync" aria-hidden="true"><ArrowRightLeft size={24} /></div>
@@ -60,13 +60,13 @@
         <div class="location-label">My other devices</div>
         <div class="symbol">
           <div class="device-series" role="img" aria-label="Multiple devices can sync their own encrypted vault copies through my cloud">
-            <VaultPictogram kind="phone" />
+            <VaultPictogram />
             <svg class="continuation" viewBox="0 0 15 3" fill="currentColor" aria-hidden="true">
               <circle cx="1.5" cy="1.5" r="1.3" />
               <circle cx="7.5" cy="1.5" r="1.3" />
               <circle cx="13.5" cy="1.5" r="1.3" />
             </svg>
-            <span class="additional"><VaultPictogram kind="phone" /></span>
+            <span class="additional"><VaultPictogram /></span>
           </div>
         </div>
       </div>
@@ -124,6 +124,7 @@
   .location {
     min-width:0;
     display:grid;
+    grid-template-columns:minmax(0,1fr);
     grid-row:span 2;
     grid-template-rows:subgrid;
   }
@@ -144,6 +145,7 @@
     position:relative;
     grid-row:2;
     display:grid;
+    grid-template-columns:minmax(0,1fr);
     place-items:center;
     color:var(--signal);
   }

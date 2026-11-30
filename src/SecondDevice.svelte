@@ -26,7 +26,7 @@
   const found = $derived(!!account && connected === account);
   const current = $derived(!available || device ? null : preparedName ? 5 : 4);
   onMount(() => {
-    deviceName = count > 1 ? "Device " + (count + 1) : "My phone";
+    deviceName = "Device " + (count + 1);
     preparedName = readPreparedName(invitation);
   });
 
