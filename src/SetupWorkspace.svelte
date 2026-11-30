@@ -3,13 +3,10 @@
   import Check from "@lucide/svelte/icons/check";
   import VaultLocations from "./VaultLocations.svelte";
 
-  let { current, completed, receiving = false, heading = "", action, footer } = $props();
+  let { current = null, completed = 0, receiving = false, heading = "", action, footer } = $props();
   const sourceLabel = $derived(receiving ? "Invite sender" : "My device");
-  const groups = $derived([
-    { label: sourceLabel, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
-    { label: receiving ? "My device" : "My other device", start: 4, labels: ["Set up", "Join vault"] }
-  ]);
-  const fraction = $derived(current == null ? undefined : (current - 1) / 4);
+  const steps = ["Set up device", "Add cloud", "Invite device"];
+  const fraction = $derived(current == null ? undefined : (current - 1) / (steps.length - 1));
 </script>
 
 <article class="workpiece" aria-labelledby="vault-identity"
@@ -18,34 +15,29 @@
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
-    <div class="progress" class:active={current != null}>
-      <div class="journey" aria-label="Setup progress" role="group"
-        style:--tick-focus={fraction === undefined ? undefined : fraction * 100 + "%"}>
-        {#each groups as group}
-          <ol class="steps" start={group.start} aria-label={group.label}
-            style:--tracks={2 * group.labels.length - 1}>
-            {#each group.labels as label, i}
-              {@const number = group.start + i}
-              <li style:grid-column={2 * i + 1} aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
-                {#if number === current}
-                  <ArrowDown class="step-pointer" size={20} aria-hidden="true" />
-                {/if}
-                <span class="marker">
-                  <span class="sr-only">Step </span>0{number}
-                  {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
-                </span>
-                <span class="caption">{label}</span>
-                {#if number <= completed}<span class="sr-only">Complete</span>{/if}
-              </li>
-            {/each}
-          </ol>
+    {#if current != null}
+      <ol class="journey steps" aria-label="Setup progress"
+        style:--tick-focus={fraction * 100 + "%"}>
+        {#each steps as label, i}
+          {@const number = i + 1}
+          <li style:grid-column={2 * i + 1} aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
+            {#if number === current}
+              <ArrowDown class="step-pointer" size={20} aria-hidden="true" />
+            {/if}
+            <span class="marker">
+              <span class="sr-only">Step </span>0{number}
+              {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
+            </span>
+            <span class="caption">{label}</span>
+            {#if number <= completed}<span class="sr-only">Complete</span>{/if}
+          </li>
         {/each}
-      </div>
-    </div>
+      </ol>
+    {/if}
   </section>
 
   {#if action}
-    <section class="dock" data-anchored={current !== null ? "" : undefined} aria-label="Current setup action">
+    <section class="dock" data-anchored={current != null ? "" : undefined} aria-label="Current setup action">
       {@render action()}
     </section>
   {/if}
@@ -76,7 +68,7 @@
     pointer-events:none;
   }
   .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
-  .progress.active { padding-top:20px; }
+  .journey { margin-top:20px; }
   .steps li :global(.step-pointer) {
     position:absolute;
     bottom:calc(100% + 6px);
@@ -88,13 +80,11 @@
   .journey {
     position:relative;
     display:grid;
-    grid-template-columns:repeat(4, var(--marker) minmax(0,1fr)) var(--marker);
+    grid-template-columns:repeat(2, var(--marker) minmax(0,1fr)) var(--marker);
   }
-  .steps { grid-column:span var(--tracks); display:grid; grid-template-columns:subgrid; }
-  .steps:last-child { grid-column-end:-1; }
-  .caption { width:max-content; max-width:min(19vw, 14ch); }
-  .steps:first-child li:first-child .caption { align-self:start; text-align:start; }
-  .steps:last-child li:last-child .caption { align-self:end; text-align:end; }
+  .caption { width:max-content; max-width:min(27vw, 14ch); }
+  .steps li:first-child .caption { align-self:start; text-align:start; }
+  .steps li:last-child .caption { align-self:end; text-align:end; }
   .journey::before {
     content:"";
     position:absolute;

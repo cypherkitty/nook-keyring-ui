@@ -24,7 +24,6 @@
   let picker = $state(null);
   let saveButton = $state(null);
   const found = $derived(!!account && connected === account);
-  const current = $derived(!available || device ? null : preparedName ? 5 : 4);
   onMount(() => {
     deviceName = "Device " + (count + 1);
     preparedName = readPreparedName(invitation);
@@ -90,7 +89,7 @@
   {#if showBack || !available}<a class="demo-link" href="#vault">Back to vault</a>{/if}
 {/snippet}
 
-<SetupWorkspace receiving {current} completed={!available ? 0 : device ? 5 : current - 1} heading={available && device ? "Setup complete" : ""}
+<SetupWorkspace receiving heading={available && device ? "Setup complete" : ""}
   {action} footer={showBack || device || !available ? footer : undefined} />
 
 <style>

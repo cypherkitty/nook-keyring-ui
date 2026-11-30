@@ -6,9 +6,9 @@ Use one content width and one pair of side gutters for related components. Measu
 
 | Element | Required alignment |
 | --- | --- |
-| Outside edges | The left device outline, step 01 circle and action divider start on the same edge. The rightmost device outline, step 05 circle and divider end on the same edge. |
+| Outside edges | The left device outline, step 01 circle and action divider start on the same edge. The rightmost device outline, step 03 circle and divider end on the same edge. |
 | Cloud connectors | Reserve the actual widths of the device symbols, including the additional-device pictogram. Split the remaining connector space equally. Center each sync arrow on its line and keep both lines on the symbols’ horizontal midline. |
-| Stepper | Use one scale for all five circles. All four center-to-center distances must match across the boundary between the two device groups. Keep ticks between the first and last circles. |
+| Stepper | Use one scale for the three inviting-device circles. Both center-to-center distances must match. Keep ticks between the first and last circles. |
 | Active step | Center the downward arrow and the short action-divider highlight on the active circle. Keep that alignment as progress advances and labels wrap. |
 | Captions | Align diagram labels to a common bottom edge and start step captions on the same row. Keep outer captions inside the content gutters. |
 

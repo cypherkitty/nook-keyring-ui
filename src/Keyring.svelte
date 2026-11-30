@@ -84,7 +84,7 @@
   {/if}
 {/snippet}
 
-<SetupWorkspace {current} completed={joinedName ? 5 : waiting ? 3 : current - 1}
+<SetupWorkspace {current} completed={waiting ? 3 : activeStep}
   {action} footer={vault && !joinedName ? deviceLink : undefined} />
 
 <style>
