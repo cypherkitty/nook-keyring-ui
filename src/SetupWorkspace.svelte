@@ -67,8 +67,8 @@
 <style>
   .workpiece {
     --dot-pitch:clamp(2.6px,.7vw,3.5px);
-    --first-width:calc(13 * var(--dot-pitch));
-    /* Two device boxes, five columns of dots and two two-column gaps. */
+    --first-width:calc(11 * var(--dot-pitch));
+    /* Two devices, five columns of dots and two two-column gaps. */
     --last-width:calc(2 * var(--first-width) + 9 * var(--dot-pitch));
     --setup-columns:repeat(3,minmax(0,1fr));
     container-type:inline-size;
