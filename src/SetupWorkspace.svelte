@@ -16,6 +16,13 @@
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
+    {#if current}
+      <div class="step-pointer" aria-hidden="true"
+        data-source={current === 1 || current === 4 ? "device" : current === 3 ? "others" : "cloud"}
+        style:--step-position={(current - 0.5) / 5}>
+        <span class="pointer-tip"></span>
+      </div>
+    {/if}
     <div class="journey" aria-label="Setup progress" role="group"
       style:--tick-focus={current ? (current - 1) * 25 + "%" : undefined}>
       {#each groups as group}
@@ -77,43 +84,63 @@
   }
   .setup-panel {
     --marker:44px;
-    --diagram-gap:clamp(28px,5vh,44px);
-    margin-top:var(--diagram-gap);
+    --rail-left:var(--first-inset);
+    --rail-right:var(--last-inset);
   }
   .receiving {
     --first-width:calc(11 * var(--dot-pitch));
     --last-width:calc(17 * var(--dot-pitch));
   }
   .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
+  .step-pointer {
+    --source:50%;
+    --target:calc(var(--rail-left) + (100% - var(--rail-left) - var(--rail-right)) * var(--step-position));
+    position:relative;
+    height:clamp(28px,5vh,40px);
+    margin-bottom:6px;
+    color:var(--quiet);
+    pointer-events:none;
+  }
+  .step-pointer[data-source="device"] { --source:calc(var(--end-track) / 2); }
+  .step-pointer[data-source="others"], .receiving .step-pointer[data-source="cloud"] { --source:calc(100% - var(--end-track) / 2); }
+  .step-pointer::before, .step-pointer::after, .pointer-tip { position:absolute; }
+  .step-pointer::before, .step-pointer::after { content:""; }
+  .step-pointer::before { left:var(--source); top:0; bottom:50%; border-left:2px solid; }
+  .step-pointer::after { left:min(var(--source), var(--target)); right:calc(100% - max(var(--source), var(--target))); top:50%; border-top:2px solid; }
+  .pointer-tip { left:var(--target); top:50%; bottom:0; border-left:2px solid; }
+  .pointer-tip::after {
+    content:""; position:absolute; left:-1px; bottom:0; width:8px; height:8px;
+    border:solid currentColor; border-width:0 2px 2px 0; transform:translateX(-50%) rotate(45deg);
+  }
   .journey {
     --group-height:32px;
-    --group-gap:14px;
     position:relative;
     display:grid;
     grid-template-columns:minmax(0,3fr) minmax(0,2fr);
-    margin-inline:var(--first-inset) var(--last-inset);
+    margin-inline:var(--rail-left) var(--rail-right);
   }
-  .phase { min-width:0; }
+  .phase { min-width:0; display:grid; grid-template-rows:1fr auto; }
   .phase h3 {
     display:flex;
     align-items:center;
     justify-content:center;
     gap:6px;
     height:var(--group-height);
-    margin:0 4px var(--group-gap);
-    border-bottom:1px solid var(--rule);
+    grid-row:2;
+    margin:10px 4px 0;
+    border-top:1px solid var(--rule);
     font-size:.78rem;
     font-weight:500;
     color:var(--dim);
   }
   .phase h3.current-group { color:var(--ink); border-color:var(--quiet); }
-  .steps { display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
+  .steps { grid-row:1; display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
   .journey::before {
     content:"";
     position:absolute;
     pointer-events:none;
     inset-inline:10%;
-    top:calc(var(--group-height) + var(--group-gap) + var(--marker) / 2 - 7px);
+    top:calc(var(--marker) / 2 - 7px);
     height:14px;
     --tick-spacing:8px;
     background:
@@ -168,7 +195,7 @@
     background:var(--signal);
   }
   @media (max-width:540px) {
-    .setup-panel { --marker:32px; }
+    .setup-panel { --marker:32px; --rail-left:0px; --rail-right:0px; }
     .journey, .dock { margin-inline:0; }
     .dock::after { left:50%; }
     .steps li { font-size:.76rem; padding-inline:2px; text-wrap:balance; }
