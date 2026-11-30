@@ -1,4 +1,5 @@
 <script>
+  import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import Check from "@lucide/svelte/icons/check";
   import VaultPictogram from "./VaultPictogram.svelte";
   import VaultLocations from "./VaultLocations.svelte";
@@ -24,12 +25,6 @@
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
     <div class="progress" class:active={current != null}>
-      {#if current}
-        <div class="step-pointer" aria-hidden="true"
-          data-source={receiving ? "joining-group" : current === 2 ? "cloud" : "device"}>
-          <span class="pointer-tip"></span>
-        </div>
-      {/if}
       <div class="journey" aria-label="Setup progress" role="group"
         style:--first-marker={first * 100 + "%"} style:--last-marker={last * 100 + "%"}
         style:--tick-focus={position === undefined ? undefined : (position - first) / (last - first) * 100 + "%"}>
@@ -42,6 +37,9 @@
               {#each group.labels as label, i}
                 {@const number = group.start + i}
                 <li aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
+                  {#if number === current}
+                    <ArrowDown class="step-pointer" size={20} aria-hidden="true" />
+                  {/if}
                   <span class="marker">
                     <span class="sr-only">Step </span>0{number}
                     {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
@@ -97,25 +95,14 @@
     --group-height:30px;
     --step-gap:12px;
   }
-  .progress.active { --step-gap:clamp(34px,5vh,46px); }
-  .step-pointer {
-    --source:50%;
+  .progress.active { --step-gap:32px; }
+  .steps li :global(.step-pointer) {
     position:absolute;
-    inset:var(--group-height) 0 auto;
-    height:calc(var(--step-gap) - 6px);
+    bottom:calc(100% + 6px);
+    left:50%;
+    transform:translateX(-50%);
     color:var(--quiet);
     pointer-events:none;
-  }
-  .step-pointer[data-source="device"] { --source:calc(var(--first-width) / 2); }
-  .step-pointer[data-source="joining-group"] { --source:calc(100% * 5 / 6); }
-  .step-pointer::before, .step-pointer::after, .pointer-tip { position:absolute; }
-  .step-pointer::before, .step-pointer::after { content:""; }
-  .step-pointer::before { left:var(--source); top:0; bottom:50%; border-left:2px solid; }
-  .step-pointer::after { left:min(var(--source), var(--step-position)); right:calc(100% - max(var(--source), var(--step-position))); top:50%; border-top:2px solid; }
-  .pointer-tip { left:var(--step-position); top:50%; bottom:0; border-left:2px solid; }
-  .pointer-tip::after {
-    content:""; position:absolute; left:-1px; bottom:0; width:8px; height:8px;
-    border:solid currentColor; border-width:0 2px 2px 0; transform:translateX(-50%) rotate(45deg);
   }
   .journey {
     position:relative;
