@@ -6,33 +6,27 @@
   let { current, completed, receiving = false, heading = "", action, footer } = $props();
   const sourceLabel = $derived(receiving ? "Invite sender" : "My device");
   const groups = $derived([
-    { label: sourceLabel, start: 1, column: 0, span: 2, labels: ["Set up", "Add cloud", "Create link"] },
-    { label: receiving ? "My device" : "My other device", start: 4, column: 2, span: 1, labels: ["Set up", "Join vault"] }
+    { label: sourceLabel, start: 1, labels: ["Set up", "Add cloud", "Create link"] },
+    { label: receiving ? "My device" : "My other device", start: 4, labels: ["Set up", "Join vault"] }
   ]);
-  const centers = $derived(groups.flatMap(group => group.labels.map((_, index) =>
-    (group.column + group.span * (index + 0.5) / group.labels.length) / 3
-  )));
-  const position = $derived(current == null ? undefined : centers[current - 1]);
-  const first = $derived(centers[0]);
-  const last = $derived(centers[centers.length - 1]);
+  const fraction = $derived(current == null ? undefined : (current - 1) / 4);
 </script>
 
 <article class="workpiece" aria-labelledby="vault-identity"
-  style:--step-position={position === undefined ? undefined : position * 100 + "%"}>
+  style:--step-position={fraction === undefined ? undefined : `calc(var(--marker) / 2 + (100% - var(--marker)) * ${fraction})`}>
   <VaultLocations {receiving} {sourceLabel} />
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
     <div class="progress" class:active={current != null}>
       <div class="journey" aria-label="Setup progress" role="group"
-        style:--first-marker={first * 100 + "%"} style:--last-marker={last * 100 + "%"}
-        style:--tick-focus={position === undefined ? undefined : (position - first) / (last - first) * 100 + "%"}>
+        style:--tick-focus={fraction === undefined ? undefined : fraction * 100 + "%"}>
         {#each groups as group}
           <ol class="steps" start={group.start} aria-label={group.label}
-            style:--span={group.span} style:--count={group.labels.length}>
+            style:--tracks={2 * group.labels.length - 1}>
             {#each group.labels as label, i}
               {@const number = group.start + i}
-              <li aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
+              <li style:grid-column={2 * i + 1} aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
                 {#if number === current}
                   <ArrowDown class="step-pointer" size={20} aria-hidden="true" />
                 {/if}
@@ -40,7 +34,7 @@
                   <span class="sr-only">Step </span>0{number}
                   {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
                 </span>
-                <span>{label}</span>
+                <span class="caption">{label}</span>
                 {#if number <= completed}<span class="sr-only">Complete</span>{/if}
               </li>
             {/each}
@@ -64,7 +58,7 @@
     --first-width:calc(11 * var(--dot-pitch));
     /* Two devices, five columns of dots and two two-column gaps. */
     --last-width:calc(2 * var(--first-width) + 9 * var(--dot-pitch));
-    --setup-columns:repeat(3,minmax(0,1fr));
+    --marker:44px;
     container-type:inline-size;
     display:grid;
     grid-template-columns:minmax(0, min(704px, 100% - 32px));
@@ -81,9 +75,6 @@
     transform:translateX(-50%);
     pointer-events:none;
   }
-  .setup-panel {
-    --marker:44px;
-  }
   .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
   .progress.active { padding-top:20px; }
   .steps li :global(.step-pointer) {
@@ -97,14 +88,18 @@
   .journey {
     position:relative;
     display:grid;
-    grid-template-columns:var(--setup-columns);
+    grid-template-columns:repeat(4, var(--marker) minmax(0,1fr)) var(--marker);
   }
-  .steps { grid-column:span var(--span); min-width:0; display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
+  .steps { grid-column:span var(--tracks); display:grid; grid-template-columns:subgrid; }
+  .steps:last-child { grid-column-end:-1; }
+  .caption { width:max-content; max-width:min(19vw, 14ch); }
+  .steps:first-child li:first-child .caption { align-self:start; text-align:start; }
+  .steps:last-child li:last-child .caption { align-self:end; text-align:end; }
   .journey::before {
     content:"";
     position:absolute;
     pointer-events:none;
-    inset-inline:var(--first-marker) calc(100% - var(--last-marker));
+    inset-inline:calc(var(--marker) / 2);
     top:calc(var(--marker) / 2 - 7px);
     height:14px;
     --tick-spacing:8px;
@@ -124,7 +119,7 @@
       #0004 calc(var(--tick-focus) + 45%),
       #0002 calc(var(--tick-focus) + 85%));
   }
-  .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
+  .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
   .marker :global(.badge) { position:absolute; right:-2px; bottom:-2px; background:var(--canvas); color:var(--ink); border-radius:50%; stroke-width:3; }
   .marker { box-shadow:0 0 0 6px var(--canvas); position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
   .steps [aria-current] { color:var(--ink); font-weight:560; }
@@ -153,13 +148,13 @@
     left:var(--step-position);
     top:-1px;
     transform:translateX(-50%);
-    width:40px;
+    width:min(40px,var(--marker));
     height:2px;
     background:var(--signal);
   }
   @media (max-width:540px) {
-    .setup-panel { --marker:32px; }
-    .steps li { font-size:.76rem; padding-inline:2px; text-wrap:balance; }
+    .workpiece { --marker:32px; }
+    .steps li { font-size:.76rem; text-wrap:balance; }
     .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:16px 4px; }
 
     .dock :global(.primary) { width:100%; }

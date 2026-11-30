@@ -44,14 +44,14 @@
       <div class="location-label">{sourceLabel}</div>
       <div class="symbol"><VaultPictogram /></div>
     </div>
+    {@render connector()}
     <div class="location">
       <div class="location-label">My cloud<span class="sr-only"> keeps the device copies in sync.</span></div>
       <div class="symbol">
-        {@render connector()}
         <VaultPictogram kind="cloud" />
-        {@render connector()}
       </div>
     </div>
+    {@render connector()}
     <div class="location">
       <div class="location-label">{receiving ? "My device" : "My other devices"}</div>
       <div class="symbol">
@@ -112,7 +112,7 @@
   .locations {
     --cloud-size:calc(17 * var(--dot-pitch));
     display:grid;
-    grid-template-columns:var(--setup-columns);
+    grid-template-columns:var(--first-width) minmax(0,1fr) var(--cloud-size) minmax(0,1fr) var(--last-width);
     grid-template-rows:auto auto;
     row-gap:10px;
     margin-top:clamp(18px,2.5vw,28px);
@@ -134,7 +134,9 @@
     align-self:end;
     overflow-wrap:anywhere;
     gap:5px;
-    margin-inline:-8px;
+    width:max-content;
+    max-width:clamp(76px,25vw,155px);
+    justify-self:center;
     color:var(--quiet);
     font-size:.875rem;
     font-weight:500;
@@ -148,12 +150,11 @@
     place-items:center;
     color:var(--signal);
   }
-  .location:first-child .symbol { justify-items:start; }
-  .location:last-child .symbol { justify-items:end; }
-  .location:first-child .location-label,
-  .location:last-child .location-label { margin-inline:0; }
-  .location:first-child .location-label { justify-content:start; text-align:start; }
-  .location:last-child .location-label { justify-content:end; text-align:end; }
+  .location:first-child { grid-column:1; }
+  .location:nth-child(3) { grid-column:3; }
+  .location:last-child { grid-column:5; }
+  .location:first-child .location-label { justify-self:start; text-align:start; }
+  .location:last-child .location-label { justify-self:end; text-align:end; }
   .device-series {
     display:flex;
     align-items:center;
@@ -163,24 +164,20 @@
   .continuation { width:calc(5 * var(--dot-pitch)); color:var(--quiet); }
   .additional { display:flex; color:var(--dim); }
   .connector {
-    position:absolute;
-    left:calc(-100% + var(--first-width) + 3px);
-    right:calc(50% + var(--cloud-size) / 2 + 4px);
+    grid-row:2;
+    align-self:center;
     display:flex;
     align-items:center;
+    margin-inline:3px;
     gap:2px;
     color:var(--quiet);
   }
-  .connector:last-child {
-    left:calc(50% + var(--cloud-size) / 2 + 4px);
-    right:calc(-100% + var(--last-width) + 3px);
-  }
-  .joining .location:last-child .symbol { justify-items:center; }
-  .joining .location:last-child .location-label { justify-content:center; text-align:center; }
+  .connector:nth-child(2) { grid-column:2; }
+  .connector:nth-child(4) { grid-column:4; }
+  .joining { --last-width:var(--first-width); }
   .joining .location:first-child .symbol { color:var(--dim); }
-  .joining .connector:last-child { right:calc(-50% + var(--first-width) / 2 + 3px); }
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
   @media (max-width:420px) {
-    .location-label { margin-inline:0; text-wrap:balance; }
+    .location-label { text-wrap:balance; }
   }
 </style>
