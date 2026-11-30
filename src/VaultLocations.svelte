@@ -36,29 +36,28 @@
     </div>
   </figcaption>
 
-  <div class="locations">
+  <div class="locations" class:joining={receiving}>
     {#snippet connector()}
       <span class="connector" aria-hidden="true"><ArrowRightLeft size={24} strokeWidth={2} aria-hidden="true" /></span>
     {/snippet}
     <div class="location">
-      <div class="location-label">My device</div>
+      <div class="location-label">{receiving ? "My other device" : "My device"}</div>
       <div class="symbol"><VaultPictogram /></div>
     </div>
-    {#if receiving}
-      <div class="receiver-sync" aria-hidden="true"><ArrowRightLeft size={24} /></div>
-    {/if}
-    <div class="location" class:receiver-cloud={receiving}>
+    <div class="location">
       <div class="location-label">My cloud<span class="sr-only"> keeps the device copies in sync.</span></div>
       <div class="symbol">
-        {#if !receiving}{@render connector()}{/if}
+        {@render connector()}
         <VaultPictogram kind="cloud" />
-        {#if !receiving}{@render connector()}{/if}
+        {@render connector()}
       </div>
     </div>
-    {#if !receiving}
-      <div class="location">
-        <div class="location-label">My other devices</div>
-        <div class="symbol">
+    <div class="location">
+      <div class="location-label">{receiving ? "My device" : "My other devices"}</div>
+      <div class="symbol">
+        {#if receiving}
+          <VaultPictogram />
+        {:else}
           <div class="device-series" role="img" aria-label="Multiple devices can sync their own encrypted vault copies through my cloud">
             <VaultPictogram />
             <svg class="continuation" viewBox="0 0 15 3" fill="currentColor" aria-hidden="true">
@@ -68,9 +67,9 @@
             </svg>
             <span class="additional"><VaultPictogram /></span>
           </div>
-        </div>
+        {/if}
       </div>
-    {/if}
+    </div>
   </div>
 </figure>
 
@@ -176,16 +175,10 @@
     left:calc(50% + var(--cloud-size) / 2 + 4px);
     right:calc(-100% + var(--last-width) + 3px);
   }
-  .receiver-cloud { grid-area:1 / 3 / span 2; }
-  .receiver-sync {
-    grid-area:2 / 2;
-    display:flex;
-    align-items:center;
-    gap:2px;
-    color:var(--quiet);
-    margin-inline:calc(-100% + var(--first-width) + 4px) calc(-100% + var(--last-width) + 4px);
-  }
-  .receiver-sync::before, .receiver-sync::after,
+  .joining .location:last-child .symbol { justify-items:center; }
+  .joining .location:last-child .location-label { justify-content:center; text-align:center; }
+  .joining .location:first-child .symbol { color:var(--dim); }
+  .joining .connector:last-child { right:calc(-50% + var(--first-width) / 2 + 3px); }
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
   @media (max-width:420px) {
     .location-label { margin-inline:0; text-wrap:balance; }

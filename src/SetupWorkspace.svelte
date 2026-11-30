@@ -16,7 +16,7 @@
   const last = $derived(centers[centers.length - 1]);
 </script>
 
-<article class="workpiece" class:receiving aria-labelledby="vault-identity"
+<article class="workpiece" aria-labelledby="vault-identity"
   style:--step-position={position === undefined ? undefined : position * 100 + "%"}>
   <VaultLocations {receiving} />
 
@@ -89,9 +89,6 @@
   }
   .setup-panel {
     --marker:44px;
-  }
-  .receiving {
-    --last-width:calc(17 * var(--dot-pitch));
   }
   .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
   .progress {
