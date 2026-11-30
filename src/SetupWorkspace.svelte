@@ -18,7 +18,7 @@
     {#if heading}<h2>{heading}</h2>{/if}
     {#if current}
       <div class="step-pointer" aria-hidden="true"
-        data-source={current === 1 || current === 4 ? "device" : current === 3 ? "others" : "cloud"}
+        data-source={current === 2 || current === 5 ? "cloud" : "device"}
         style:--step-position={(current - 0.5) / 5}>
         <span class="pointer-tip"></span>
       </div>
@@ -102,7 +102,7 @@
     pointer-events:none;
   }
   .step-pointer[data-source="device"] { --source:calc(var(--end-track) / 2); }
-  .step-pointer[data-source="others"], .receiving .step-pointer[data-source="cloud"] { --source:calc(100% - var(--end-track) / 2); }
+  .receiving .step-pointer[data-source="cloud"] { --source:calc(100% - var(--end-track) / 2); }
   .step-pointer::before, .step-pointer::after, .pointer-tip { position:absolute; }
   .step-pointer::before, .step-pointer::after { content:""; }
   .step-pointer::before { left:var(--source); top:0; bottom:50%; border-left:2px solid; }
