@@ -1,65 +1,83 @@
 <script>
-  import ArrowRightLeft from "@lucide/svelte/icons/arrow-right-left";
+  import ArrowDownUp from "@lucide/svelte/icons/arrow-down-up";
   import VaultPictogram from "./VaultPictogram.svelte";
 
   let { members } = $props();
-  let width = $state(0);
   const devices = $derived([{ id:"first", name:"My device" }, ...members]);
-  const columns = $derived(Math.min(devices.length, width >= 570 ? 4 : width >= 400 ? 3 : 2));
   const rows = $derived.by(() => {
-    const result = [];
-    for (let i = 0; i < devices.length; i += columns) result.push(devices.slice(i, i + columns));
-    return result;
+    const pairs = [];
+    for (let i = 0; i < devices.length; i += 2) pairs.push(devices.slice(i, i + 2));
+    return pairs;
   });
 </script>
 
-<div class="cluster" bind:clientWidth={width} style:--columns={columns} role="group" aria-label="Linked devices syncing through my cloud">
+<div class="cluster" role="group" aria-label="Linked devices syncing through my cloud">
   <div class="cloud">
-    <VaultPictogram kind="cloud" />
     <span>My cloud</span>
+    <VaultPictogram kind="cloud" />
+    <ArrowDownUp class="sync" size={15} aria-hidden="true" />
   </div>
-  <div class="branches">
-    {#each rows as row}
-      <div class="branch" style:--occupied={row.length}>
-        {#each row as device (device.id)}
-          <div class="endpoint">
-            <VaultPictogram />
-            <span>{device.name}</span>
-          </div>
-        {/each}
-      </div>
-    {/each}
-    <span class="sync" aria-hidden="true"><ArrowRightLeft size={16} /></span>
-  </div>
+  {#each rows as row}
+    <div class="device-row" class:single={row.length === 1}>
+      {#if row.length === 2}
+        <svg class="fork" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0 C50 22 0 6 0 32 M50 0 C50 22 100 6 100 32"
+            fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" />
+        </svg>
+      {/if}
+      {#each row as device (device.id)}
+        <div class="endpoint">
+          <VaultPictogram />
+          <span>{device.name}</span>
+        </div>
+      {/each}
+    </div>
+  {/each}
 </div>
 
 <style>
   .cluster {
-    --cloud-column:clamp(70px,15vw,110px);
-    --lead:clamp(18px,4vw,40px);
-    --rail:var(--rule);
-    display:grid; grid-template-columns:var(--cloud-column) minmax(0,1fr);
-    align-items:start; column-gap:12px; margin:clamp(20px,4vw,32px) auto 0;
-    padding-block:10px; background:radial-gradient(ellipse closest-side,#232526,transparent);
+    --branch-height:32px;
+    width:min(100%, 440px);
+    margin:clamp(24px,4vw,40px) auto;
+    text-align:center;
+    color:var(--signal);
   }
-  .cloud { position:relative; display:grid; justify-items:center; gap:8px; }
-  .cloud span,.endpoint span { color:var(--ink); font-size:.9rem; font-weight:520; line-height:1.3; text-align:center; }
-  .branches { position:relative; padding-top:calc(var(--dot-pitch) * 5.5); }
-  .branch { position:relative; display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); padding-bottom:16px; }
-  .branch:last-of-type { padding-bottom:0; }
-  .branch:not(:last-of-type)::after { content:""; position:absolute; inset:0 auto 0 0; border-left:1px solid var(--rail); }
-  .branch::before {
-    content:""; position:absolute; top:0; left:0;
-    width:calc(100% * (var(--occupied) - .5) / var(--columns)); border-top:1px solid var(--rail);
+  .cloud, .endpoint {
+    display:grid;
+    align-content:start;
+    justify-items:center;
+    gap:8px;
   }
-  .sync {
-    position:absolute; right:100%; top:calc(var(--dot-pitch) * 5.5); transform:translateY(-50%);
-    width:calc((var(--cloud-column) - var(--dot-pitch) * 17) / 2 + 12px);
-    display:grid; justify-items:center; color:var(--quiet);
+  .cloud span, .endpoint span { font-size:.9rem; font-weight:520; line-height:1.35; }
+  .cloud { color:var(--quiet); }
+  .cloud :global(.sync) { margin-bottom:3px; color:var(--dim); }
+  .device-row {
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    padding-top:var(--branch-height);
   }
-  .sync::before { content:""; position:absolute; top:50%; width:100%; border-top:1px solid var(--rail); }
-  .sync :global(svg) { z-index:1; background:var(--canvas); }
-  .endpoint { display:grid; align-content:start; justify-items:center; min-width:0; padding-inline:3px; color:var(--signal); }
-  .endpoint::before { content:""; height:var(--lead); border-left:1px solid var(--rail); }
-  .endpoint span { max-width:100%; overflow-wrap:anywhere; margin-top:8px; }
+  .device-row:not(:last-child) { padding-bottom:16px; }
+  .device-row:not(:last-child)::before, .single::before {
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:50%;
+    border-left:1px solid var(--rule);
+  }
+  .fork {
+    position:absolute;
+    left:25%;
+    top:0;
+    width:50%;
+    height:var(--branch-height);
+    overflow:visible;
+    color:var(--rule);
+  }
+  .single { grid-template-columns:minmax(0,1fr); }
+  .single::before { height:var(--branch-height); }
+  .endpoint { padding-inline:8px; min-width:0; }
+  .endpoint span { max-width:100%; overflow-wrap:anywhere; }
 </style>
