@@ -25,7 +25,7 @@
     <div class="progress" class:active={current != null}>
       {#if current}
         <div class="step-pointer" aria-hidden="true"
-          data-source={current === 2 || current === 5 ? "cloud" : "device"}>
+          data-source={receiving ? "joining-group" : current === 2 ? "cloud" : "device"}>
           <span class="pointer-tip"></span>
         </div>
       {/if}
@@ -109,7 +109,7 @@
     pointer-events:none;
   }
   .step-pointer[data-source="device"] { --source:calc(var(--first-width) / 2); }
-  .receiving .step-pointer[data-source="cloud"] { --source:calc(100% - var(--last-width) / 2); }
+  .step-pointer[data-source="joining-group"] { --source:calc(100% * 5 / 6); }
   .step-pointer::before, .step-pointer::after, .pointer-tip { position:absolute; }
   .step-pointer::before, .step-pointer::after { content:""; }
   .step-pointer::before { left:var(--source); top:0; bottom:50%; border-left:2px solid; }
