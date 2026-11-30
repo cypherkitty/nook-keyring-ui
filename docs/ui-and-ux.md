@@ -1,25 +1,32 @@
 # Nook UI and UX
 
+Follow the [UI alignment requirements](ui-alignment.md) when changing component layout.
+
 Lead with **Keys, not accounts** and the device–cloud illustration. Place a small question-mark icon immediately to the right of the headline. Give it a 44px tap target and the accessible name **How Nook works**. Expand its description below, aligned with the headline’s left edge. Keep the introduction, divider and three icon-led lines together on the page background. Use spacing between the headline and the device–cloud illustration. Let the shading behind the devices fade into the page on all sides. Place the progress stepper below the illustration, then the current setup action in an action area spanning the two vaults. Show the linked-device count once the first device is set up.
 
 ## Minimal UI text
 
 **Filler UI copy is prohibited.** Use layout, icons and visible state changes first. Keep only the words needed to act or understand the result.
 
-- Carry three charcoal tones across the viewport. Give the architecture the darkest tone, the stepper the page tone and the current action the lightest tone. Fade the outer edges into the page. Draw the laptop, cloud and phone on a common dot grid with equal dot size and brightness. Use the same solid padlock inside both device screens to identify their offline copies. Connect the devices through the cloud with thin solid lines. Center two opposing solid-stroke arrows on each line, a shade dimmer than the devices. Align all three labels in one row above their symbols. The workspace header identifies the vault. Label the cloud **My cloud** throughout setup. Use provider branding in the storage picker.
-- Start setup below the illustration with the numbered steps. Leave clear space between the diagram and the borderless stepper. Use one downward arrow from the diagram’s lower edge to the current step. Remove it when all devices have joined. Align the action area’s left and right edges with the laptop’s left edge and the phone’s right edge. Center each outer step marker beneath its device. Center the cloud over the middle marker. Run a horizontal scale between the outer markers. Center the ticks on the markers’ midline and make every sixth tick twice as long. Fade the ticks with distance from the active marker. Once setup finishes, give the whole scale an even, muted tone. Start the action area with one divider. Reserve orange for a thin outline around the active step circle. Align the short neutral divider segment beneath it. Keep the vault visible beside the controls. Name the stage in the stepper and use the action verb on the button. Show the provider choices as soon as local setup finishes.
+- Keep the setup diagram, stepper and action area in one centered column up to 560px wide. Use 16px side gutters on narrow screens. Carry three charcoal tones through this column. Give the architecture the darkest tone, the stepper the page tone and the current action the lightest tone. Fade the outer edges into the page. Use one dotted portrait icon for every device, with a solid padlock centered between the short top and bottom marks. Scale the same artwork down beside labels. Draw the cloud on the same dot grid. Connect the devices through the cloud with thin solid lines. Center two opposing solid-stroke arrows on each line, a shade dimmer than the devices. Align all three labels in one row above their symbols. The workspace header identifies the vault. Label the cloud **My cloud** throughout setup. Use provider branding in the storage picker.
+- Start setup below the illustration with the numbered steps. Show the device labels once in the illustration. Show three steps on the inviting device with one downward arrow over its active marker. When the link opens, show the joining device’s current action directly. Label the source **Invite sender** and the joining device **My device**. Keep the numerals visible as steps earn checkmarks. Align the outer edges of the diagram, stepper and action area. Keep the inviting diagram’s cloud centered between the facing device outlines. Center the ticks on the markers’ midline and make every sixth tick twice as long. Fade the ticks with distance from the active marker. Hide the scale once setup finishes. Start the action area with one divider. Reserve orange for a thin outline around the active step circle. Align the short neutral divider segment beneath it. Keep the vault visible beside the controls. Name the stage in the stepper and use the action verb on the button. Show the provider choices as soon as local setup finishes.
 - Cut headings that repeat a button, paragraphs that narrate the interface and copy about later steps. In the setup example, remove **Start on this device** and its explanatory paragraph.
 - Keep essential action labels, field labels, errors and handoff instructions short. Give icon-only controls accessible names and pair meaningful color changes with a shape or label.
 
 ## Device setup
 
-Use **My device** for the device in hand and **My other device** for the one receiving the invitation. On the receiving screen, **My device** refers to the device opening the link. Pair device labels with familiar icons. Reserve the keyring metaphor for technical documentation.
+Use **My device** for the device in hand. In the architecture illustration, the sync line reaches a bright device icon under **My other devices**. Three horizontal dots lead to a muted copy of that icon, suggesting that more devices can join. On the receiving screen, **My device** refers to the device opening the link. Use saved names to distinguish devices in the cluster. Reserve the keyring metaphor for technical documentation.
 
-1. **Set up my device.** Setting up the device creates the default vault and its first offline copy. Once setup succeeds, the step reads “My device is ready.”
+1. **Set up my device.** Setting up the device creates the default vault and its first offline copy. Once setup succeeds, check step 01.
 2. **Cloud sync.** Offer Google Drive and Dropbox. Show the selected provider in setup.
-3. **Generate join link.** Once the link is ready, group back navigation and vault identity in an invitation header. Pair the QR code with the scan instruction, the selected provider and the secondary copy and preview actions. Show the URL for manual copying if clipboard access fails. Mark step 03 complete and show steps 04 and 05 beside the QR code. The device count stays at one.
-4. **Open the link on the other device.** A valid invitation completes step 04 on arrival. Use the same vault header, progress markers and action area. Show the receiving device and its cloud in the diagram.
-5. **Sign in to my cloud.** Use the step 02 provider picker and name the account to reuse. When the vault is found, offer **Save offline copy**. Show the device name and the completed step once its copy is saved.
+3. **Generate join link.** Keep the arrow above step 03 while creating or displaying the invitation. Once the link is ready, group back navigation and vault identity in an invitation header. Pair the QR code with the scan instruction, the selected provider and the secondary copy and preview actions. Show the URL for manual copying if clipboard access fails. Keep the first device on step 03 with its QR code and a checkmark for the generated link. Keep the QR code available until the join is confirmed. Open the second-device preview in a separate tab so the QR stays visible. Show “Scan with your other device to continue” beside the QR code.
+
+On the joining device
+
+1. **Set up my device.** The link opens device setup. Enter a device name and choose **Set up my device** to advance. Use the same vault header and action area. Show the inviting device on the left, the shared cloud in the middle and the receiving device on the right.
+2. **Sign in to my cloud.** Use the step 02 provider picker and name the account to reuse. When the vault is found, offer **Join vault**. Confirm with **Device linked**. Keep storage mechanics out of setup labels.
+
+The architecture illustration stays the same as devices join. After pairing, group the linked-device count and **Add device** beside the vault. On narrow screens, place both actions together below its name and sync provider. The linked-device count opens **My devices**, where each confirmed device appears by name. Center the cloud above the devices. Branch to two devices per row, with each saved name below its icon. Center a lone device on the final branch. **Back to vault** returns to the current setup action. Each invitation reuses step 03 on the inviting device and opens device setup on the joining device. Keep the count at the confirmed membership until the join finishes.
 
 ## Main-screen design
 
@@ -33,11 +40,11 @@ Use **My device** for the device in hand and **My other device** for the one rec
 ## Workspace actions and feedback
 
 - Before the second device joins, place a square, thinly outlined back button in the upper-left corner of the action panel with a left arrow, step 02 and “Back to cloud sync.” Show the two provider logos side by side with their names underneath. When revisiting storage, focus the current provider and attach a small check to its logo. Keeping the provider returns to step 03 with its existing join link.
-- Ask for confirmation before resetting the workspace.
+- Once setup begins, show **Reset workspace** in the first device’s header. One click clears saved setup progress and returns focus to **Set up my device**.
 - Show **This session only** if setup progress cannot be saved.
 
 ## Checks for setup changes
 
 - Exercise setup, cloud selection, link generation and joining on mobile and desktop.
 - Reload after vault creation and after connecting storage. Each reload should restore the current action.
-- Verify the member count advances **0 → 1 → 1 → 2** and both linked devices show the same vault name. Verify step 04 opens from both the QR destination and the preview. Exercise step 05 with the matching provider and a mismatched one.
+- Verify the member count advances **0 → 1 → 1 → 2** and both linked devices show the same vault name. Verify device setup opens from both the QR destination and the preview. Exercise cloud sign-in with the matching provider and a mismatched one.

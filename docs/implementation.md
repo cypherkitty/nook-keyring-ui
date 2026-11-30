@@ -1,12 +1,12 @@
 # Prototype implementation
 
 - **Runtime** — the app runs in the browser and uses Svelte with shadcn-svelte controls.
-- **Simulation** — one browser demonstrates one vault and its first two devices. Device key generation, encryption, cloud sign-in and cross-device transfer are outside the scope of the prototype. Google Drive and Dropbox are simulated choices. Matching the first device’s provider stands in for connecting the same account.
+- **Simulation** — one browser demonstrates one vault and its linked devices. Device key generation, encryption, cloud sign-in and cross-device transfer are outside the scope of the prototype. Google Drive and Dropbox are simulated choices. Matching the first device’s provider stands in for connecting the same account.
 - **Setup** — derives the stage from saved fields and handles user actions. [App.svelte](../src/App.svelte)
-- **Setup screens** — both devices share the same diagram, numbered stepper and action layout. The sender shows steps 01–03. An invitation opens the receiver at step 05 with 04 already complete. [SetupWorkspace.svelte](../src/SetupWorkspace.svelte)
+- **Setup screens** — Both devices share the diagram and action layout. The sender has three steps and stays on 03 with its QR code until the workspace records a new member. Opening the link shows local device setup followed by cloud sign-in. The receiver keeps its prepared name in session storage for that invitation. Only joining writes membership to the workspace. [SetupWorkspace.svelte](../src/SetupWorkspace.svelte)
 - **Vault locations** — the diagram illustrates offline copies and encrypted sync. The separate setup panel reads saved workspace state. [VaultLocations.svelte](../src/VaultLocations.svelte)
+- **My devices** — the linked-device count opens a dedicated view of confirmed members at `#devices`. [MyDevices.svelte](../src/MyDevices.svelte)
 - **Join links** — generating a link saves an invitation ID with the selected provider. The URL fragment carries those two values. The QR code is generated in the browser and encodes the same URL as the copy button. On loopback hosts, both use the live prototype so a phone can reach it. The preview opens on the current deployment. Opening it in the same browser exercises the full handoff. In a fresh browser it opens a standalone demo of receiving the default vault. Separate browsers maintain independent demo state. [SecondDevice.svelte](../src/SecondDevice.svelte)
 - **Vault copies** — the receiver shows the discovered vault by name, then confirms the copy is available offline once the device joins. [VaultCopy.svelte](../src/VaultCopy.svelte)
-- **Dialogs** — confirm workspace resets. [SetupDialog.svelte](../src/SetupDialog.svelte)
-- **Persistence** — saves the vault name, account label, invitation ID and second device name in browser local storage. Each deployment path has its own workspace. [workspace.js](../src/workspace.js)
+- **Persistence** — saves the vault name, provider, pending invitation and a list of named members identified by their used invitations in browser local storage. Earlier single-device entries load into the member list. Each deployment path has its own workspace. [workspace.js](../src/workspace.js)
 - **Resume** — reload restores the saved stage. Storage events update other tabs on the same deployment.

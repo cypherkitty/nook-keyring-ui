@@ -6,7 +6,7 @@
   import LockKeyhole from "@lucide/svelte/icons/lock-keyhole";
   import VaultPictogram from "./VaultPictogram.svelte";
 
-  let { receiving = false } = $props();
+  let { receiving = false, sourceLabel } = $props();
   let expanded = $state(false);
 </script>
 
@@ -36,30 +36,40 @@
     </div>
   </figcaption>
 
-  <div class="locations">
+  <div class="locations" class:joining={receiving}>
     {#snippet connector()}
       <span class="connector" aria-hidden="true"><ArrowRightLeft size={24} strokeWidth={2} aria-hidden="true" /></span>
     {/snippet}
-    {#snippet device(label, kind)}
-      <div class="location">
-        <div class="location-label">{label}</div>
-        <div class="symbol"><VaultPictogram {kind} /></div>
-      </div>
-    {/snippet}
-
-    {@render device("My device", receiving ? "phone" : "laptop")}
-    {#if receiving}
-      <div class="receiver-sync" aria-hidden="true"><ArrowRightLeft size={24} /></div>
-    {/if}
-    <div class="location" class:receiver-cloud={receiving}>
-      <div class="location-label">My cloud<span class="sr-only"> keeps both device copies in sync.</span></div>
+    <div class="location">
+      <div class="location-label">{sourceLabel}</div>
+      <div class="symbol"><VaultPictogram /></div>
+    </div>
+    {@render connector()}
+    <div class="location">
+      <div class="location-label">My cloud<span class="sr-only"> keeps the device copies in sync.</span></div>
       <div class="symbol">
-        {#if !receiving}{@render connector()}{/if}
         <VaultPictogram kind="cloud" />
-        {#if !receiving}{@render connector()}{/if}
       </div>
     </div>
-    {#if !receiving}{@render device("My other device", "phone")}{/if}
+    {@render connector()}
+    <div class="location">
+      <div class="location-label">{receiving ? "My device" : "My other devices"}</div>
+      <div class="symbol">
+        {#if receiving}
+          <VaultPictogram />
+        {:else}
+          <div class="device-series" role="img" aria-label="Multiple devices can sync their own encrypted vault copies through my cloud">
+            <VaultPictogram />
+            <svg class="continuation" viewBox="0 0 15 3" fill="currentColor" aria-hidden="true">
+              <circle cx="1.5" cy="1.5" r="1.3" />
+              <circle cx="7.5" cy="1.5" r="1.3" />
+              <circle cx="13.5" cy="1.5" r="1.3" />
+            </svg>
+            <span class="additional"><VaultPictogram /></span>
+          </div>
+        {/if}
+      </div>
+    </div>
   </div>
 </figure>
 
@@ -102,7 +112,7 @@
   .locations {
     --cloud-size:calc(17 * var(--dot-pitch));
     display:grid;
-    grid-template-columns:var(--setup-columns);
+    grid-template-columns:var(--first-width) minmax(0,1fr) var(--cloud-size) minmax(0,1fr) var(--last-width);
     grid-template-rows:auto auto;
     row-gap:10px;
     margin-top:clamp(18px,2.5vw,28px);
@@ -113,6 +123,7 @@
   .location {
     min-width:0;
     display:grid;
+    grid-template-columns:minmax(0,1fr);
     grid-row:span 2;
     grid-template-rows:subgrid;
   }
@@ -121,8 +132,11 @@
     justify-content:center;
     align-items:center;
     align-self:end;
+    overflow-wrap:anywhere;
     gap:5px;
-    padding-inline:2px;
+    width:max-content;
+    max-width:clamp(76px,25vw,155px);
+    justify-self:center;
     color:var(--quiet);
     font-size:.875rem;
     font-weight:500;
@@ -132,31 +146,38 @@
     position:relative;
     grid-row:2;
     display:grid;
+    grid-template-columns:minmax(0,1fr);
     place-items:center;
     color:var(--signal);
   }
+  .location:first-child { grid-column:1; }
+  .location:nth-child(3) { grid-column:3; }
+  .location:last-child { grid-column:5; }
+  .location:first-child .location-label { justify-self:start; text-align:start; }
+  .location:last-child .location-label { justify-self:end; text-align:end; }
+  .device-series {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:var(--last-width);
+  }
+  .continuation { width:calc(5 * var(--dot-pitch)); color:var(--quiet); }
+  .additional { display:flex; color:var(--dim); }
   .connector {
-    position:absolute;
-    left:calc(3px - var(--first-inset));
-    right:calc(50% + var(--cloud-size) / 2 + 4px);
+    grid-row:2;
+    align-self:center;
     display:flex;
     align-items:center;
+    margin-inline:3px;
     gap:2px;
     color:var(--quiet);
   }
-  .connector:last-child {
-    left:calc(50% + var(--cloud-size) / 2 + 4px);
-    right:calc(3px - var(--last-inset));
-  }
-  .receiver-cloud { grid-area:1 / 3 / span 2; }
-  .receiver-sync {
-    grid-area:2 / 2;
-    display:flex;
-    align-items:center;
-    gap:2px;
-    color:var(--quiet);
-    margin-inline:calc(4px - var(--first-inset)) calc(4px - var(--last-inset));
-  }
-  .receiver-sync::before, .receiver-sync::after,
+  .connector:nth-child(2) { grid-column:2; }
+  .connector:nth-child(4) { grid-column:4; }
+  .joining { --last-width:var(--first-width); }
+  .joining .location:first-child .symbol { color:var(--dim); }
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
+  @media (max-width:420px) {
+    .location-label { text-wrap:balance; }
+  }
 </style>

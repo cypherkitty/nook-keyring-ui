@@ -1,38 +1,43 @@
 <script>
+  import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import Check from "@lucide/svelte/icons/check";
   import VaultLocations from "./VaultLocations.svelte";
 
-  let { steps, activeStep, receiving = false, heading = "", action, actionStep = activeStep, footer } = $props();
-  const firstStep = $derived(receiving ? 4 : 1);
+  let { current = null, completed = 0, receiving = false, heading = "", action, footer } = $props();
+  const sourceLabel = $derived(receiving ? "Invite sender" : "My device");
+  const steps = ["Set up device", "Add cloud", "Invite device"];
+  const fraction = $derived(current == null ? undefined : (current - 1) / (steps.length - 1));
 </script>
 
-<article class="workpiece" class:receiving aria-labelledby="vault-identity">
-  <VaultLocations {receiving} />
+<article class="workpiece" aria-labelledby="vault-identity"
+  style:--step-position={fraction === undefined ? undefined : `calc(var(--marker) / 2 + (100% - var(--marker)) * ${fraction})`}>
+  <VaultLocations {receiving} {sourceLabel} />
 
   <section class="setup-panel" id="location-cloud" tabindex="-1" aria-label={heading || "Device setup"}>
     {#if heading}<h2>{heading}</h2>{/if}
-    <ol class="steps" start={firstStep} aria-label="Setup progress" style:--tick-focus={activeStep === null ? undefined : activeStep * 100 / (steps.length - 1) + "%"}>
-      {#each steps as step, i}
-        {@const done = step.complete && i !== activeStep}
-        <li class:done aria-current={i === activeStep ? "step" : undefined}>
-          {#if i === activeStep}<span class="step-pointer" aria-hidden="true"></span>{/if}
-          <span class="marker" aria-hidden="true">
-            {#if done && !receiving}
-              <Check size={18} />
-            {:else}
-              0{firstStep + i}
-              {#if done}<Check class="badge" size={14} />{/if}
+    {#if current != null}
+      <ol class="journey steps" aria-label="Setup progress"
+        style:--tick-focus={fraction * 100 + "%"}>
+        {#each steps as label, i}
+          {@const number = i + 1}
+          <li style:grid-column={2 * i + 1} aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
+            {#if number === current}
+              <ArrowDown class="step-pointer" size={20} aria-hidden="true" />
             {/if}
-          </span>
-          <span>{step.label}</span>
-          {#if done}<span class="sr-only">Complete</span>{/if}
-        </li>
-      {/each}
-    </ol>
+            <span class="marker">
+              <span class="sr-only">Step </span>0{number}
+              {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
+            </span>
+            <span class="caption">{label}</span>
+            {#if number <= completed}<span class="sr-only">Complete</span>{/if}
+          </li>
+        {/each}
+      </ol>
+    {/if}
   </section>
 
   {#if action}
-    <section class="dock" data-anchored={actionStep !== null ? "" : undefined} style:--position={actionStep === null ? undefined : actionStep / (steps.length - 1)} aria-label="Current setup action">
+    <section class="dock" data-anchored={current != null ? "" : undefined} aria-label="Current setup action">
       {@render action()}
     </section>
   {/if}
@@ -41,51 +46,39 @@
 
 <style>
   .workpiece {
-    --dot-pitch:clamp(3px,.55vw,3.5px);
-    --first-width:calc(21 * var(--dot-pitch));
-    --last-width:calc(11 * var(--dot-pitch));
-    --end-track:clamp(92px,20vw,132px);
-    --first-inset:calc((var(--end-track) - var(--first-width)) / 2);
-    --last-inset:calc((var(--end-track) - var(--last-width)) / 2);
-    --setup-columns:var(--end-track) minmax(0,1fr) var(--end-track);
-    container-type:inline-size;
+    --dot-pitch:clamp(2.6px,.7vw,3.5px);
+    --first-width:calc(11 * var(--dot-pitch));
+    /* Two devices, five columns of dots and two two-column gaps. */
+    --last-width:calc(2 * var(--first-width) + 9 * var(--dot-pitch));
+    --marker:44px;
     display:grid;
-    grid-template-columns:minmax(0, min(704px, 100% - 32px));
+    grid-template-columns:minmax(0, min(560px, 100% - 32px));
     justify-content:center;
     margin:clamp(12px,2vw,20px) auto clamp(24px,6vh,68px);
   }
-  .dock::after {
-    content:"";
+  .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
+  .journey { margin-top:20px; }
+  .steps li :global(.step-pointer) {
     position:absolute;
-    z-index:-1;
-    inset-block:0;
-    left:calc(50% + (var(--last-inset) - var(--first-inset)) / 2);
-    width:100cqw;
+    bottom:calc(100% + 6px);
+    left:50%;
     transform:translateX(-50%);
+    color:var(--quiet);
     pointer-events:none;
   }
-  .setup-panel {
-    --marker:44px;
-    --diagram-gap:clamp(28px,5vh,44px);
-    margin-top:var(--diagram-gap);
-  }
-  .receiving {
-    --first-width:calc(11 * var(--dot-pitch));
-    --last-width:calc(17 * var(--dot-pitch));
-  }
-  .receiving .steps li:last-child { grid-column:3; }
-  .marker :global(.badge) { position:absolute; right:-2px; bottom:-2px; background:var(--canvas); border-radius:50%; }
-  .setup-panel h2 { margin:0 0 16px; font-size:1.12rem; font-weight:560; }
-  .steps {
+  .journey {
     position:relative;
     display:grid;
-    grid-template-columns:var(--setup-columns);
+    grid-template-columns:repeat(2, var(--marker) minmax(0,1fr)) var(--marker);
   }
-  .steps::before {
+  .caption { width:max-content; max-width:min(27vw, 14ch); }
+  .steps li:first-child .caption { align-self:start; text-align:start; }
+  .steps li:last-child .caption { align-self:end; text-align:end; }
+  .journey::before {
     content:"";
     position:absolute;
     pointer-events:none;
-    inset-inline:calc(var(--end-track) / 2);
+    inset-inline:calc(var(--marker) / 2);
     top:calc(var(--marker) / 2 - 7px);
     height:14px;
     --tick-spacing:8px;
@@ -96,7 +89,7 @@
         center / 100% 7px no-repeat;
     opacity:.4;
   }
-  .steps:has([aria-current="step"])::before {
+  .journey:has([aria-current="step"])::before {
     opacity:1;
     mask-image:linear-gradient(90deg,
       #0002 calc(var(--tick-focus) - 85%),
@@ -105,28 +98,8 @@
       #0004 calc(var(--tick-focus) + 45%),
       #0002 calc(var(--tick-focus) + 85%));
   }
-  .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; padding-inline:4px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
-  .step-pointer {
-    position:absolute;
-    left:50%;
-    top:calc(0px - var(--diagram-gap));
-    height:calc(var(--diagram-gap) - 6px);
-    width:2px;
-    transform:translateX(-50%);
-    background:var(--quiet);
-    pointer-events:none;
-  }
-  .step-pointer::after {
-    content:"";
-    position:absolute;
-    left:50%;
-    bottom:0;
-    width:9px;
-    height:9px;
-    border:solid var(--quiet);
-    border-width:0 2px 2px 0;
-    transform:translateX(-50%) rotate(45deg);
-  }
+  .steps li { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; color:var(--quiet); font-size:.86rem; line-height:1.35; overflow-wrap:anywhere; }
+  .marker :global(.badge) { position:absolute; right:-2px; bottom:-2px; background:var(--canvas); color:var(--ink); border-radius:50%; stroke-width:3; }
   .marker { box-shadow:0 0 0 6px var(--canvas); position:relative; display:grid; place-items:center; width:var(--marker); height:var(--marker); border-radius:50%; border:1px solid var(--rule); background:var(--canvas); font:400 .82rem var(--mono); }
   .steps [aria-current] { color:var(--ink); font-weight:560; }
   .steps [aria-current="step"] .marker { border:2px solid #fc6701; background:var(--signal); color:var(--canvas); }
@@ -135,33 +108,37 @@
   .dock {
     position:relative;
     isolation:isolate;
-    --track-length:calc(100% - (var(--first-width) + var(--last-width)) / 2);
-    --anchor:calc(var(--first-width) / 2 + var(--position) * var(--track-length));
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
     gap:20px;
     align-items:center;
     margin-top:20px;
-    margin-inline:var(--first-inset) var(--last-inset);
     border-top:1px solid var(--rule);
     padding:20px 0 8px;
   }
   .dock::after {
-    inset-block:0 -16px;
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0 0 -16px;
+    pointer-events:none;
+    mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent);
     background:linear-gradient(to bottom, #343638, #323436 calc(100% - 24px), transparent);
   }
 
   .dock[data-anchored]::before {
     content:"";
     position:absolute;
-    left:var(--anchor);
+    left:var(--step-position);
     top:-1px;
     transform:translateX(-50%);
-    width:40px;
+    width:min(40px,var(--marker));
     height:2px;
     background:var(--signal);
   }
   @media (max-width:540px) {
+    .workpiece { --marker:32px; }
+    .steps li { font-size:.76rem; text-wrap:balance; }
     .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:16px 4px; }
 
     .dock :global(.primary) { width:100%; }

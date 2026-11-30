@@ -1,27 +1,25 @@
 <script>
   import { onMount, tick } from "svelte";
-  import More from "@lucide/svelte/icons/ellipsis";
-  import { Button } from "$lib/components/ui/button";
+  import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
   import { createInvite, inviteProvider } from "./join-link.js";
   import SecondDevice from "./SecondDevice.svelte";
+  import MyDevices from "./MyDevices.svelte";
   import Keyring from "./Keyring.svelte";
-  import SetupDialog from "./SetupDialog.svelte";
   import { emptyWorkspace, readWorkspace, storageKey, writeWorkspace } from "./workspace.js";
 
   let workspace = $state(readWorkspace());
   let route = $state(location.hash);
+  const devicesView = $derived(route === "#devices");
   const inviteRoute = $derived(route.startsWith("#join/"));
   const token = $derived(inviteRoute ? route.slice(6) : "");
   const phoneView = $derived(inviteRoute || route === "#second-device" || route === "#keyring/phone-preview");
   let sessionOnly = $state(false);
-  let dialogOpen = $state(false);
-  let opener;
-  let options = $state(null);
-  let optionsButton = $state(null);
-  const { vault, account, device, invite } = $derived(workspace);
+  const { vault, account, members, invite } = $derived(workspace);
   const demoProvider = $derived(inviteProvider(token));
-  const canReceive = $derived(inviteRoute ? !!demoProvider && (!vault || invite === token) : !!(invite || device));
-  const stage = $derived(!vault ? "ready" : !account ? "local" : !device ? "cloud" : "linked");
+  const invitation = $derived(inviteRoute ? token : invite || members.at(-1)?.id || "");
+  const joinedMember = $derived(members.find(member => member.id === invitation));
+  const canReceive = $derived(inviteRoute ? !!demoProvider && (!vault || invite === token || !!joinedMember) : !!invitation);
+  const stage = $derived(!vault ? "ready" : !account ? "local" : members.length ? "linked" : "cloud");
   async function focusSection(id) {
     await tick();
     const heading = document.getElementById(id);
@@ -35,6 +33,8 @@
     route = location.hash;
     if (phoneView) return focusSection(canReceive ? "vault-identity" : "second-device-title");
     switch (location.hash) {
+      case "#devices":
+        return focusSection("devices-title");
       case "#keyring/cloud":
       case "#keyring/device":
         return focusSection(location.hash.endsWith("/cloud") && account ? "location-cloud" : "vault-identity");
@@ -54,13 +54,9 @@
 
   function syncWorkspace(event) {
     if (event.key !== storageKey && event.key !== null) return;
-    const previous = workspace;
     workspace = readWorkspace();
     sessionOnly = false;
-    if (previous.vault === workspace.vault && previous.account === workspace.account && previous.device === workspace.device && previous.invite === workspace.invite) return;
-    dialogOpen = false;
-    opener = null;
-    if (!workspace.vault && !phoneView) {
+    if (!workspace.vault && !phoneView && !devicesView) {
       route = "";
       history.replaceState(null, "", location.pathname + location.search);
     }
@@ -74,16 +70,17 @@
 
   function linkDevice(name, connectedAccount) {
     const current = sessionOnly ? workspace : readWorkspace();
-    if (inviteRoute && demoProvider && !current.vault && connectedAccount === demoProvider) {
-      save({ vault: "Personal vault", account: demoProvider, device: name, invite: token });
-      focusSection("join-result");
-      return;
-    }
-    if ((inviteRoute && current.invite !== token) || !phoneView || !current.vault || current.account !== connectedAccount || current.device) {
+    const standalone = inviteRoute && !current.vault && demoProvider === connectedAccount;
+    if (!phoneView || !invitation || (!standalone && (current.invite !== invitation || current.account !== connectedAccount))) {
       workspace = current;
       return;
     }
-    save({ ...current, device: name });
+    save({
+      vault: current.vault || "Personal vault",
+      account: connectedAccount,
+      members: [...current.members, { id: invitation, name }],
+      invite: ""
+    });
     focusSection("join-result");
   }
 
@@ -94,32 +91,30 @@
   }
 
   function generateLink() {
-    if (!account || device || invite) return;
-    save({ ...workspace, invite: createInvite(account) });
+    const current = sessionOnly ? workspace : readWorkspace();
+    if (!current.account) return;
+    if (current.invite) workspace = current;
+    else save({ ...current, invite: createInvite(current.account) });
     focusSection("join-qr");
   }
 
-  function openReset() {
-    options.hidePopover();
-    opener = optionsButton;
-    dialogOpen = true;
+  function cancelInvite() {
+    const current = sessionOnly ? workspace : readWorkspace();
+    if (current.invite === invite) save({ ...current, invite: "" });
+    else workspace = current;
+    focusSection("add-device");
   }
 
-  function closeDialog(value) {
-    if (!opener) return;
-    if (value === null) {
-      opener.focus();
-    } else {
-      save(emptyWorkspace());
-      route = "";
-      history.replaceState(null, "", location.pathname + location.search);
-      focusSection("set-up-device");
-    }
+  function resetWorkspace() {
+    save(emptyWorkspace());
+    route = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    focusSection("set-up-device");
   }
 </script>
 
 <svelte:window onhashchange={followLink} onstorage={syncWorkspace} />
-<svelte:head><title>{phoneView ? "Link my device" : vault ? vault : "Set up my device"} · Nook</title></svelte:head>
+<svelte:head><title>{devicesView ? "My devices" : phoneView ? "Link my device" : vault ? vault : "Set up my device"} · Nook</title></svelte:head>
 
 <header class="masthead">
   <div class="header-inner">
@@ -130,25 +125,24 @@
     <div class="header-actions">
       {#if sessionOnly}<span class="session-status" role="status">This session only</span>{/if}
       {#if vault && !phoneView}
-        <Button variant="ghost" size="icon" class="utility-button" aria-label="Workspace actions"
-          popovertarget="workspace-options" bind:ref={optionsButton}><More aria-hidden="true" /></Button>
-        <div id="workspace-options" class="workspace-options" popover="auto" bind:this={options}>
-          <button type="button" onclick={openReset}>Reset workspace…</button>
-        </div>
+        <button class="workspace-reset" type="button" onclick={resetWorkspace}>
+          <RotateCcw size={15} aria-hidden="true" />
+          Reset workspace
+        </button>
       {/if}
     </div>
   </div>
 </header>
 
 <main class="workbench" data-stage={stage} aria-labelledby="vault-identity">
-  {#if phoneView}
-    {#key [route, account].join(":")}
-      <SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} {device}
-        available={canReceive} showBack={!!vault} onJoin={linkDevice} />
+  {#if devicesView}
+    <MyDevices {vault} {account} {members} />
+  {:else if phoneView}
+    {#key [route, account, invitation].join(":")}
+      <SecondDevice vault={vault || "Personal vault"} account={account || demoProvider} device={joinedMember?.name} count={members.length + 1}
+        {invitation} available={canReceive} showBack={!!vault} onJoin={linkDevice} />
     {/key}
   {:else}
-    <Keyring {vault} {account} {device} {invite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
+    <Keyring {vault} {account} {invite} {members} onCancelInvite={cancelInvite} onGenerate={generateLink} onSetup={setUpDevice} onConnect={connectStorage} />
   {/if}
 </main>
-
-<SetupDialog bind:open={dialogOpen} onReturn={closeDialog} />
