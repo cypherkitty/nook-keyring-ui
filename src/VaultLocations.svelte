@@ -149,6 +149,12 @@
     place-items:center;
     color:var(--signal);
   }
+  .location:first-child .symbol { justify-items:start; }
+  .location:last-child .symbol { justify-items:end; }
+  .location:first-child .location-label,
+  .location:last-child .location-label { margin-inline:0; }
+  .location:first-child .location-label { justify-content:start; text-align:start; }
+  .location:last-child .location-label { justify-content:end; text-align:end; }
   .device-series {
     display:flex;
     align-items:center;
@@ -159,7 +165,7 @@
   .additional { display:flex; color:var(--dim); }
   .connector {
     position:absolute;
-    left:calc(-50% + var(--first-width) / 2 + 3px);
+    left:calc(-100% + var(--first-width) + 3px);
     right:calc(50% + var(--cloud-size) / 2 + 4px);
     display:flex;
     align-items:center;
@@ -168,7 +174,7 @@
   }
   .connector:last-child {
     left:calc(50% + var(--cloud-size) / 2 + 4px);
-    right:calc(-50% + var(--last-width) / 2 + 3px);
+    right:calc(-100% + var(--last-width) + 3px);
   }
   .receiver-cloud { grid-area:1 / 3 / span 2; }
   .receiver-sync {
@@ -177,7 +183,7 @@
     align-items:center;
     gap:2px;
     color:var(--quiet);
-    margin-inline:calc(-50% + var(--first-width) / 2 + 4px) calc(-50% + var(--last-width) / 2 + 4px);
+    margin-inline:calc(-100% + var(--first-width) + 4px) calc(-100% + var(--last-width) + 4px);
   }
   .receiver-sync::before, .receiver-sync::after,
   .connector::before, .connector::after { content:""; flex:1; height:1px; background:var(--rule); }
