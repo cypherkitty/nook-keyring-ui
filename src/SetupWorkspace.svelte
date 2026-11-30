@@ -51,21 +51,10 @@
     /* Two devices, five columns of dots and two two-column gaps. */
     --last-width:calc(2 * var(--first-width) + 9 * var(--dot-pitch));
     --marker:44px;
-    container-type:inline-size;
     display:grid;
-    grid-template-columns:minmax(0, min(704px, 100% - 32px));
+    grid-template-columns:minmax(0, min(560px, 100% - 32px));
     justify-content:center;
     margin:clamp(12px,2vw,20px) auto clamp(24px,6vh,68px);
-  }
-  .dock::after {
-    content:"";
-    position:absolute;
-    z-index:-1;
-    inset-block:0;
-    left:50%;
-    width:100cqw;
-    transform:translateX(-50%);
-    pointer-events:none;
   }
   .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
   .journey { margin-top:20px; }
@@ -128,7 +117,12 @@
     padding:20px 0 8px;
   }
   .dock::after {
-    inset-block:0 -16px;
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0 0 -16px;
+    pointer-events:none;
+    mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent);
     background:linear-gradient(to bottom, #343638, #323436 calc(100% - 24px), transparent);
   }
 
