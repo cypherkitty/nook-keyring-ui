@@ -1,7 +1,6 @@
 <script>
   import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import Check from "@lucide/svelte/icons/check";
-  import VaultPictogram from "./VaultPictogram.svelte";
   import VaultLocations from "./VaultLocations.svelte";
 
   let { current, completed, receiving = false, heading = "", action, footer } = $props();
@@ -29,27 +28,23 @@
         style:--first-marker={first * 100 + "%"} style:--last-marker={last * 100 + "%"}
         style:--tick-focus={position === undefined ? undefined : (position - first) / (last - first) * 100 + "%"}>
         {#each groups as group}
-          <div class="phase" style:--span={group.span} style:--count={group.labels.length}>
-            <h3 class:current-group={current >= group.start && current < group.start + group.labels.length}>
-              <VaultPictogram compact />{group.label}
-            </h3>
-            <ol class="steps" start={group.start} aria-label={group.label}>
-              {#each group.labels as label, i}
-                {@const number = group.start + i}
-                <li aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
-                  {#if number === current}
-                    <ArrowDown class="step-pointer" size={20} aria-hidden="true" />
-                  {/if}
-                  <span class="marker">
-                    <span class="sr-only">Step </span>0{number}
-                    {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
-                  </span>
-                  <span>{label}</span>
-                  {#if number <= completed}<span class="sr-only">Complete</span>{/if}
-                </li>
-              {/each}
-            </ol>
-          </div>
+          <ol class="steps" start={group.start} aria-label={group.label}
+            style:--span={group.span} style:--count={group.labels.length}>
+            {#each group.labels as label, i}
+              {@const number = group.start + i}
+              <li aria-current={number === current ? "step" : undefined} class:done={number <= completed}>
+                {#if number === current}
+                  <ArrowDown class="step-pointer" size={20} aria-hidden="true" />
+                {/if}
+                <span class="marker">
+                  <span class="sr-only">Step </span>0{number}
+                  {#if number <= completed}<Check class="badge" size={12} aria-hidden="true" />{/if}
+                </span>
+                <span>{label}</span>
+                {#if number <= completed}<span class="sr-only">Complete</span>{/if}
+              </li>
+            {/each}
+          </ol>
         {/each}
       </div>
     </div>
@@ -90,12 +85,7 @@
     --marker:44px;
   }
   .setup-panel h2 { margin:0 0 14px; font-size:1.12rem; font-weight:560; }
-  .progress {
-    position:relative;
-    --group-height:30px;
-    --step-gap:12px;
-  }
-  .progress.active { --step-gap:32px; }
+  .progress.active { padding-top:20px; }
   .steps li :global(.step-pointer) {
     position:absolute;
     bottom:calc(100% + 6px);
@@ -109,29 +99,13 @@
     display:grid;
     grid-template-columns:var(--setup-columns);
   }
-  .phase { grid-column:span var(--span); min-width:0; display:grid; grid-template-rows:var(--group-height) auto; row-gap:var(--step-gap); }
-  .phase h3 {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    height:var(--group-height);
-    margin:0 4px;
-    border-bottom:1px solid var(--rule);
-    font-size:.78rem;
-    font-weight:500;
-    color:var(--dim);
-  }
-  .phase h3.current-group { color:var(--ink); border-color:var(--quiet); }
-  .phase:first-child h3 { margin-inline-start:0; }
-  .phase:last-child h3 { margin-inline-end:0; }
-  .steps { display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
+  .steps { grid-column:span var(--span); min-width:0; display:grid; grid-template-columns:repeat(var(--count), minmax(0,1fr)); }
   .journey::before {
     content:"";
     position:absolute;
     pointer-events:none;
     inset-inline:var(--first-marker) calc(100% - var(--last-marker));
-    top:calc(var(--group-height) + var(--step-gap) + var(--marker) / 2 - 7px);
+    top:calc(var(--marker) / 2 - 7px);
     height:14px;
     --tick-spacing:8px;
     background:
@@ -189,10 +163,6 @@
     .dock { grid-template-columns:minmax(0,1fr); gap:16px; padding-block:16px 4px; }
 
     .dock :global(.primary) { width:100%; }
-  }
-  @media (max-width:420px) {
-    .phase h3 { margin-inline:2px; font-size:.75rem; text-align:center; line-height:1.15; }
-    .phase h3 :global(svg) { display:none; }
   }
   .dock :global(.primary) { min-height:44px; padding:10px 20px; background:var(--signal); color:var(--canvas); font-weight:600; }
 </style>
