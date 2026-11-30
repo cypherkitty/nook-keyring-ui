@@ -5,7 +5,7 @@
   import VaultLocations from "./VaultLocations.svelte";
 
   let { current, completed, receiving = false, heading = "", action, footer } = $props();
-  const sourceLabel = $derived(receiving ? "Device that created the link" : "My device");
+  const sourceLabel = $derived(receiving ? "Invite sender" : "My device");
   const groups = $derived([
     { label: sourceLabel, start: 1, column: 0, span: 2, labels: ["Set up", "Add cloud", "Create link"] },
     { label: receiving ? "My device" : "My other device", start: 4, column: 2, span: 1, labels: ["Set up", "Join vault"] }
