@@ -1,6 +1,8 @@
 <script>
   import { tick } from "svelte";
   import ArrowRight from "@lucide/svelte/icons/arrow-right";
+  import MonitorSmartphone from "@lucide/svelte/icons/monitor-smartphone";
+  import Plus from "@lucide/svelte/icons/plus";
   import ArrowLeft from "@lucide/svelte/icons/arrow-left";
   import JoinLinkActions from "./JoinLinkActions.svelte";
   import VaultCopy from "./VaultCopy.svelte";
@@ -33,6 +35,14 @@
   }
 </script>
 
+{#snippet deviceLink()}
+  <a class="device-link" href="#devices" aria-label={"View my devices, " + count + " linked"}>
+    {#if joinedName}<MonitorSmartphone size={16} aria-hidden="true" />{/if}
+    <span>{count} {count === 1 ? "device" : "devices"} linked</span>
+    {#if !joinedName}<ArrowRight size={16} aria-hidden="true" />{/if}
+  </a>
+{/snippet}
+
 {#snippet action()}
   {#snippet inviteNavigation()}
     {#if count > 1}
@@ -48,7 +58,12 @@
   {#if joinedName}
     <div class="vault-toolbar">
       <VaultCopy {vault} caption={"Syncs through " + account} />
-      <button class="primary" id="add-device" onclick={onGenerate}>Add device</button>
+      <div class="vault-actions">
+        {@render deviceLink()}
+        <button class="primary" id="add-device" onclick={onGenerate}>
+          <Plus size={16} aria-hidden="true" />Add device
+        </button>
+      </div>
     </div>
   {:else if waiting}
     {#key url}<JoinLinkActions {url} {vault} {account} {inviteNavigation} />{/key}
@@ -69,22 +84,38 @@
   {/if}
 {/snippet}
 
-{#snippet footer()}
-  <a class="device-link" href="#devices" aria-label={"View my devices, " + count + " linked"}>
-    <span>{count} {count === 1 ? "device" : "devices"} linked</span>
-    <ArrowRight size={16} aria-hidden="true" />
-  </a>
-{/snippet}
 <SetupWorkspace {current} completed={joinedName ? 5 : waiting ? 3 : current - 1}
-  {action} footer={vault ? footer : undefined} />
+  {action} footer={vault && !joinedName ? deviceLink : undefined} />
 
 <style>
   .device-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--quiet); font:500 .875rem var(--sans); }
   .device-link:is(:hover,:focus-visible) { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
-  .vault-toolbar { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-  .vault-toolbar button.primary { width:auto; flex:none; }
+  .vault-toolbar {
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:16px;
+    --vault-mark-size:36px;
+    --vault-gap:10px;
+  }
+  .vault-actions { display:flex; align-items:center; gap:clamp(16px,3vw,24px); }
+  .vault-actions .device-link span { text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:4px; }
+  .vault-actions button.primary {
+    width:auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding-inline:14px;
+    white-space:nowrap;
+  }
   .controls { min-width:0; text-align:right; }
-  @media (max-width:540px) { .controls { text-align:left; } }
+  @media (max-width:540px) {
+    .controls { text-align:left; }
+    .vault-toolbar { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .vault-actions { justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  }
   .back-step {
     display:flex;
     align-items:center;
